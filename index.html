@@ -581,8 +581,9 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
             <button id="reviewListenStop" class="continuous-stop" type="button" aria-label="복습 듣기 종료" disabled>■ 종료</button>
           </div>
           <div class="review-restart-row"><button id="reviewListenRestart" type="button" aria-label="첫 복습 문장으로 돌아가기">⏮ 처음으로</button></div>
+          <label class="continuous-repeat" style="display:inline-flex;margin-top:12px"><input id="reviewKeepAwake" type="checkbox" checked /> <span>재생 중 화면 켜짐 유지</span></label>
           <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option><option value="many">한 문장 많이 듣기</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
-          <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 선택한 문장을 계속 들어. 한 문장 많이 듣기: 문장마다 한국어 → 영어를 10회 듣고 다음 문장으로 넘어가.</p>
+          <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 선택한 문장을 계속 들어. 한 문장 많이 듣기: 문장마다 한국어 → 영어를 10회 듣고 다음 문장으로 넘어가. 화면 켜짐 유지는 자동 잠금을 방지하지만 수동 잠금이나 다른 앱 전환 후 음성 재생을 보장하지 않아.</p>
           <p id="reviewListenStatus" class="continuous-status" role="status" aria-live="polite">복습 듣기를 누르면 체크한 문장만 반복해서 읽어 줘.</p>
         </section>
         <section class="stats" aria-label="학습 현황"><div class="stat"><span>학습 중인 카드</span><strong id="totalCount">—</strong><small>제외한 문장 제외</small></div><div class="stat"><span>외운 문장</span><strong id="masteredCount">0</strong><small>내가 말할 수 있는 문장</small></div><div class="stat"><span>다시 복습</span><strong id="reviewCount">0</strong><small>헷갈리는 문장</small></div><div class="stat stat-progress"><span>전체 진행률</span><strong id="progressPercent">0%</strong><div class="overall-progress"><span id="overallProgressFill"></span></div></div></section>
@@ -1783,6 +1784,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       repeatCount:Number.isInteger(Number(old.listen?.repeatCount)) && Number(old.listen?.repeatCount)>=1 && Number(old.listen?.repeatCount)<=99 ? Number(old.listen.repeatCount) : 1,
       reviewRepeatCount:Number.isInteger(Number(old.listen?.reviewRepeatCount)) && Number(old.listen?.reviewRepeatCount)>=1 && Number(old.listen?.reviewRepeatCount)<=99 ? Number(old.listen.reviewRepeatCount) : 1,
       reviewMode:['single','many'].includes(old.listen?.reviewMode)?old.listen.reviewMode:'all',
+      reviewKeepAwake:old.listen?.reviewKeepAwake!==false,
       reviewSpeed:[0.75,0.85,1,1.15,1.25].includes(Number(old.listen?.reviewSpeed)) ? Number(old.listen.reviewSpeed) : 1,
       speed:[0.85,1,1.15].includes(Number(old.listen?.speed)) ? Number(old.listen.speed) : 1,
       gapSeconds:Number.isInteger(Number(old.listen?.gapSeconds)) && Number(old.listen?.gapSeconds)>=0 && Number(old.listen?.gapSeconds)<=30 ? Number(old.listen.gapSeconds) : 0,
@@ -1830,6 +1832,30 @@ window.OPIC_CARD_TOPIC_MAP = {
   let recordingLoadId = 0;
   let recordingDbPromise = null;
   const continuous = {playlist:'all',queue:[],index:state.listen.index,round:1,phase:'ko',englishPass:0,pairPass:1,status:'idle',token:0,notice:'',audioToken:-1,watchdog:null,delayTimer:null,waiting:false,recoverOnVisible:false};
+  let reviewWakeLock=null;
+  let reviewWakeLockPending=false;
+  function syncReviewWakeLock() {
+    const needed=continuous.playlist==='review' && continuous.status==='playing' && state.listen.reviewKeepAwake && !document.hidden;
+    if (!needed) {
+      if (reviewWakeLock) {
+        const lock=reviewWakeLock;
+        reviewWakeLock=null;
+        lock.release().catch(()=>{});
+      }
+      return;
+    }
+    if (reviewWakeLock || reviewWakeLockPending || !navigator.wakeLock?.request) return;
+    reviewWakeLockPending=true;
+    navigator.wakeLock.request('screen').then(lock=>{
+      reviewWakeLockPending=false;
+      if (continuous.playlist!=='review' || continuous.status!=='playing' || !state.listen.reviewKeepAwake || document.hidden) {
+        lock.release().catch(()=>{});
+        return;
+      }
+      reviewWakeLock=lock;
+      lock.addEventListener('release',()=>{if (reviewWakeLock===lock) reviewWakeLock=null;});
+    }).catch(()=>{reviewWakeLockPending=false;});
+  }
   const dateStamp = () => {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
@@ -1880,7 +1906,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     try {
       localStorage.setItem(storeKey, JSON.stringify({
         schema:4, visibilityFixV1:true, known:[...state.known], review:[...state.review], reviewChecks:state.reviewChecks,overrides:state.overrides,saved:[...state.saved], voiceKey:state.voiceKey,
-        listen:{index:state.listen.index,reviewIndex:state.listen.reviewIndex,repeat:state.listen.repeat,reviewRepeat:state.listen.reviewRepeat,repeatCount:state.listen.repeatCount,reviewRepeatCount:state.listen.reviewRepeatCount,reviewMode:state.listen.reviewMode,reviewSpeed:state.listen.reviewSpeed,speed:state.listen.speed,gapSeconds:state.listen.gapSeconds,repeatGapSeconds:state.listen.repeatGapSeconds,reviewGapSeconds:state.listen.reviewGapSeconds,reviewRepeatGapSeconds:state.listen.reviewRepeatGapSeconds},
+        listen:{index:state.listen.index,reviewIndex:state.listen.reviewIndex,repeat:state.listen.repeat,reviewRepeat:state.listen.reviewRepeat,repeatCount:state.listen.repeatCount,reviewRepeatCount:state.listen.reviewRepeatCount,reviewMode:state.listen.reviewMode,reviewKeepAwake:state.listen.reviewKeepAwake,reviewSpeed:state.listen.reviewSpeed,speed:state.listen.speed,gapSeconds:state.listen.gapSeconds,repeatGapSeconds:state.listen.repeatGapSeconds,reviewGapSeconds:state.listen.reviewGapSeconds,reviewRepeatGapSeconds:state.listen.reviewRepeatGapSeconds},
         hidden:[...state.hidden], custom:state.custom, daily:state.daily,templateView:state.templateView,
         position:{category:state.category,sourceFilter:state.sourceFilter,mode:state.mode,query:state.query,index:state.index,cardId:currentCard()?.id || null},
         updatedAt:new Date().toISOString()
@@ -2076,6 +2102,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     renderPlaylist('review');
     $('continuousRepeat').checked = state.listen.repeat;
     $('reviewListenRepeat').checked = state.listen.reviewRepeat;
+    $('reviewKeepAwake').checked = state.listen.reviewKeepAwake;
     $('continuousLoopCount').disabled=state.listen.repeat;
     $('reviewListenLoopCount').disabled=state.listen.reviewRepeat;
     $('continuousSpeed').value = String(state.listen.speed);
@@ -2088,6 +2115,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     if (document.activeElement!==$('reviewListenLoopCount')) $('reviewListenLoopCount').value = String(state.listen.reviewRepeatCount);
     renderFloatingListener();
     updateMediaSession();
+    syncReviewWakeLock();
   }
 
   // 긴 페이지를 스크롤하거나 다른 학습 탭으로 이동해도 조작할 수 있는 재생기.
@@ -3489,6 +3517,11 @@ window.OPIC_CARD_TOPIC_MAP = {
   $('reviewListenRestart').addEventListener('click',restartReviewListener);
   $('reviewListenNext').addEventListener('click',()=>skipContinuous(1,'review'));
   $('reviewListenStop').addEventListener('click',()=>stopContinuous('review'));
+  $('reviewKeepAwake').addEventListener('change',event=>{
+    state.listen.reviewKeepAwake=event.target.checked;
+    persist();
+    syncReviewWakeLock();
+  });
   $('reviewListenMode').addEventListener('change',event=>{
     const mode=event.target.value;
     if (!['all','single','many'].includes(mode)) return;
@@ -3680,6 +3713,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     },900);
   }
   document.addEventListener('visibilitychange',()=>{
+    syncReviewWakeLock();
     if (document.hidden) continuousWentBackground=true;
     else {
       if (currentCard()) renderReviewVerification(currentCard());
