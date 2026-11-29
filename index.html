@@ -220,6 +220,7 @@ html:not(.opic-locked) .opic-entry-gate{display:none!important}
 .continuous-loop-count input:disabled{opacity:.45;background:#eef0f4}
 .review-listen-options{flex-wrap:wrap;align-items:flex-start;gap:12px 20px}
 .review-listen-options .continuous-timing{justify-content:flex-end}
+.review-restart-row{display:flex;justify-content:flex-end;margin-top:8px}.review-restart-row button{min-height:44px;padding:8px 15px;border:1px solid #c9e5dc;border-radius:11px;background:#fff;color:#247d68;font-size:12px;font-weight:850;cursor:pointer}.review-restart-row button:disabled{opacity:.42;cursor:not-allowed}
 .footer{margin-top:60px}
 @media(max-width:1200px){.page-heading{align-items:start}.page-quick-actions{justify-content:flex-start}}
 @media(max-width:950px){.sidebar{display:none}.app-shell{display:block}.main-content{padding:0 20px 94px}.topbar{padding:20px 0 14px}.mobile-page-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;padding:8px 12px max(9px,env(safe-area-inset-bottom));border-top:1px solid #e3e7f0;box-shadow:0 -9px 25px rgba(40,50,88,.06);background:rgba(255,255,255,.98)}.mobile-page-nav a{display:grid;justify-items:center;gap:4px;text-align:center;text-decoration:none;border-radius:9px;color:#939cb1;padding:6px 0;font-size:10px;font-weight:850}.mobile-page-nav a>span{font-size:20px;line-height:1.3}.mobile-page-nav a.active{color:#4f63c1;background:#f0f3ff}.page-heading{margin:16px 0 22px}.page-heading h1{font-size:30px}.page-heading p{font-size:11px}.topic-panel{padding:17px 15px}.topic-chip-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}.topic-chip-row .category-button{flex:none}.topic-panel-heading{display:block}.topic-panel-heading>span{display:block;margin-top:4px}.practice-section .toolbar{display:block}.study-search-row{margin-top:11px}}
@@ -579,6 +580,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
             <button id="reviewListenNext" class="continuous-skip" type="button" aria-label="다음 복습 문장"><span>다음</span> ⏭</button>
             <button id="reviewListenStop" class="continuous-stop" type="button" aria-label="복습 듣기 종료" disabled>■ 종료</button>
           </div>
+          <div class="review-restart-row"><button id="reviewListenRestart" type="button" aria-label="첫 복습 문장으로 돌아가기">⏮ 처음으로</button></div>
           <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
           <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 한국어와 영어를 번갈아 읽어 줘.</p>
           <p id="reviewListenStatus" class="continuous-status" role="status" aria-live="polite">복습 듣기를 누르면 체크한 문장만 반복해서 읽어 줘.</p>
@@ -2050,6 +2052,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     $(`${prefix}Prev`).disabled = !total;
     $(`${prefix}Next`).disabled = !total;
     if (playlist==='review') {
+      $('reviewListenRestart').disabled=!total;
       $('reviewListenSentence').hidden=!total;
       $('reviewListenEmpty').hidden=!!total;
       $('reviewListenCountLabel').textContent=state.listen.reviewMode==='single'?'문장 반복 횟수':'목록 재생 횟수';
@@ -2360,6 +2363,25 @@ window.OPIC_CARD_TOPIC_MAP = {
     if (!wasPlaying) continuous.status='idle';
     if (!wasPlaying) continuous.round=1;
     continuous.queue=queue;
+    persist();
+    if (wasPlaying) playContinuousStage(); else renderContinuous();
+  }
+
+  function restartReviewListener() {
+    selectContinuousPlaylist('review');
+    const wasPlaying=continuous.status==='playing';
+    const wasPaused=continuous.status==='paused';
+    const queue=wasPlaying||wasPaused?continuous.queue:playlistCards('review');
+    if (!queue.length) return;
+    cancelContinuousMedia();
+    continuous.queue=queue;
+    continuous.index=0;
+    continuous.round=1;
+    continuous.phase='ko';
+    continuous.englishPass=0;
+    continuous.notice='';
+    continuous.status=wasPlaying?'playing':wasPaused?'paused':'idle';
+    storePlaylistIndex();
     persist();
     if (wasPlaying) playContinuousStage(); else renderContinuous();
   }
@@ -3452,6 +3474,7 @@ window.OPIC_CARD_TOPIC_MAP = {
   $('continuousStop').addEventListener('click',()=>stopContinuous('all'));
   $('reviewListenToggle').addEventListener('click',()=>toggleContinuous('review'));
   $('reviewListenPrev').addEventListener('click',()=>skipContinuous(-1,'review'));
+  $('reviewListenRestart').addEventListener('click',restartReviewListener);
   $('reviewListenNext').addEventListener('click',()=>skipContinuous(1,'review'));
   $('reviewListenStop').addEventListener('click',()=>stopContinuous('review'));
   $('reviewListenMode').addEventListener('change',event=>{
