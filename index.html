@@ -581,8 +581,8 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
             <button id="reviewListenStop" class="continuous-stop" type="button" aria-label="복습 듣기 종료" disabled>■ 종료</button>
           </div>
           <div class="review-restart-row"><button id="reviewListenRestart" type="button" aria-label="첫 복습 문장으로 돌아가기">⏮ 처음으로</button></div>
-          <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
-          <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 한국어와 영어를 번갈아 읽어 줘.</p>
+          <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option><option value="many">한 문장 많이 듣기</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
+          <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 선택한 문장을 계속 들어. 한 문장 많이 듣기: 문장마다 한국어 → 영어를 10회 듣고 다음 문장으로 넘어가.</p>
           <p id="reviewListenStatus" class="continuous-status" role="status" aria-live="polite">복습 듣기를 누르면 체크한 문장만 반복해서 읽어 줘.</p>
         </section>
         <section class="stats" aria-label="학습 현황"><div class="stat"><span>학습 중인 카드</span><strong id="totalCount">—</strong><small>제외한 문장 제외</small></div><div class="stat"><span>외운 문장</span><strong id="masteredCount">0</strong><small>내가 말할 수 있는 문장</small></div><div class="stat"><span>다시 복습</span><strong id="reviewCount">0</strong><small>헷갈리는 문장</small></div><div class="stat stat-progress"><span>전체 진행률</span><strong id="progressPercent">0%</strong><div class="overall-progress"><span id="overallProgressFill"></span></div></div></section>
@@ -1782,7 +1782,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       reviewRepeat:old.listen?.reviewRepeat !== false,
       repeatCount:Number.isInteger(Number(old.listen?.repeatCount)) && Number(old.listen?.repeatCount)>=1 && Number(old.listen?.repeatCount)<=99 ? Number(old.listen.repeatCount) : 1,
       reviewRepeatCount:Number.isInteger(Number(old.listen?.reviewRepeatCount)) && Number(old.listen?.reviewRepeatCount)>=1 && Number(old.listen?.reviewRepeatCount)<=99 ? Number(old.listen.reviewRepeatCount) : 1,
-      reviewMode:old.listen?.reviewMode==='single'?'single':'all',
+      reviewMode:['single','many'].includes(old.listen?.reviewMode)?old.listen.reviewMode:'all',
       reviewSpeed:[0.75,0.85,1,1.15,1.25].includes(Number(old.listen?.reviewSpeed)) ? Number(old.listen.reviewSpeed) : 1,
       speed:[0.85,1,1.15].includes(Number(old.listen?.speed)) ? Number(old.listen.speed) : 1,
       gapSeconds:Number.isInteger(Number(old.listen?.gapSeconds)) && Number(old.listen?.gapSeconds)>=0 && Number(old.listen?.gapSeconds)<=30 ? Number(old.listen.gapSeconds) : 0,
@@ -1829,7 +1829,7 @@ window.OPIC_CARD_TOPIC_MAP = {
   let recordingUrl = null;
   let recordingLoadId = 0;
   let recordingDbPromise = null;
-  const continuous = {playlist:'all',queue:[],index:state.listen.index,round:1,phase:'ko',englishPass:0,status:'idle',token:0,notice:'',audioToken:-1,watchdog:null,delayTimer:null,waiting:false,recoverOnVisible:false};
+  const continuous = {playlist:'all',queue:[],index:state.listen.index,round:1,phase:'ko',englishPass:0,pairPass:1,status:'idle',token:0,notice:'',audioToken:-1,watchdog:null,delayTimer:null,waiting:false,recoverOnVisible:false};
   const dateStamp = () => {
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
@@ -2028,6 +2028,7 @@ window.OPIC_CARD_TOPIC_MAP = {
   }
 
   const singleReview = () => continuous.playlist==='review' && state.listen.reviewMode==='single';
+  const manyReview = () => continuous.playlist==='review' && state.listen.reviewMode==='many';
 
   function renderPlaylist(playlist) {
     const prefix=playlist==='review'?'reviewListen':'continuous';
@@ -2044,7 +2045,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     const label = $(`${prefix}Stage`);
     label.dataset.lang = status === 'playing' && !continuous.waiting ? continuous.phase : '';
     label.textContent = status === 'playing' && continuous.waiting ? '잠시 대기 중'
-      : status === 'playing' ? (continuous.phase === 'ko' ? '한국어 읽는 중' : singleReview() && playlist==='review' ? '영어 읽는 중' : `영어 ${continuous.englishPass}/3회 읽는 중`)
+      : status === 'playing' ? (manyReview() && playlist==='review' ? `${continuous.pairPass}/10회 · ${continuous.phase==='ko'?'한국어':'영어'} 읽는 중` : continuous.phase === 'ko' ? '한국어 읽는 중' : singleReview() && playlist==='review' ? '영어 읽는 중' : `영어 ${continuous.englishPass}/3회 읽는 중`)
       : status === 'paused' ? '일시정지' : status === 'done' ? '완료' : '준비';
     $(`${prefix}Toggle`).textContent = status === 'playing' ? '⏸ 일시정지' : status === 'paused' ? '▶ 이어 듣기' : playlist==='review'?'▶ 복습 듣기 시작':'▶ 전체 듣기 시작';
     $(`${prefix}Toggle`).disabled = !total;
@@ -2056,14 +2057,14 @@ window.OPIC_CARD_TOPIC_MAP = {
       $('reviewListenSentence').hidden=!total;
       $('reviewListenEmpty').hidden=!!total;
       $('reviewListenCountLabel').textContent=state.listen.reviewMode==='single'?'문장 반복 횟수':'목록 재생 횟수';
-      $('reviewRepeatGapLabel').hidden=state.listen.reviewMode==='single';
+      $('reviewRepeatGapLabel').hidden=state.listen.reviewMode!=='all';
       $('reviewListenMode').value=state.listen.reviewMode;
       $('reviewListenSpeed').value=String(state.listen.reviewSpeed);
     }
     $(`${prefix}Status`).textContent = status==='idle' && continuous.playlist!==playlist && ['playing','paused'].includes(continuous.status)
       ? '다른 목록을 듣는 중이야. 여기를 시작하면 그 재생은 멈춰.'
       : status==='playing' && continuous.notice ? continuous.notice
-      : status==='playing' ? `${playlistRepeats()?`${continuous.round}회차 · 무한 반복`:`${continuous.round}/${playlistCount()}회차`} · ${index+1}번째 문장 · ${continuous.phase==='ko'?'한국어':singleReview()?'영어':`영어 ${continuous.englishPass}/3회`}를 듣고 있어.`
+      : status==='playing' ? `${playlistRepeats()?`${continuous.round}회차 · 무한 반복`:`${continuous.round}/${playlistCount()}회차`} · ${index+1}번째 문장 · ${manyReview()?`${continuous.pairPass}/10회 ${continuous.phase==='ko'?'한국어':'영어'}`:continuous.phase==='ko'?'한국어':singleReview()?'영어':`영어 ${continuous.englishPass}/3회`}를 듣고 있어.`
       : status==='paused' ? '잠시 멈췄어. 이어 듣기를 누르면 현재 언어부터 다시 들려줘.'
       : status==='done' ? (playlist==='review'?'복습 목록을 모두 들었어. 다시 시작할 수 있어.':'모든 문장을 들었어! 다시 시작하면 첫 문장부터 재생돼.')
       : playlist==='review' ? (total?'복습 문장을 계속 반복할 수 있어.':'복습 카드에서 ↺ 다시 보기를 체크해 줘.')
@@ -2113,7 +2114,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       if (card && typeof window.MediaMetadata==='function') {
         navigator.mediaSession.metadata=new window.MediaMetadata({
           title:card.ko,artist:continuous.playlist==='review'?'오픽 IM3 · 복습 듣기':'오픽 IM3 · 전체 듣기',
-          album:singleReview()?'한국어 · 영어 번갈아 반복':'한국어 1회 · 영어 3회'
+          album:manyReview()?'문장당 한국어 · 영어 10회':singleReview()?'한국어 · 영어 번갈아 반복':'한국어 1회 · 영어 3회'
         });
       }
     } catch { /* 브라우저에서 미디어 세션을 지원하지 않는 경우 */ }
@@ -2180,12 +2181,16 @@ window.OPIC_CARD_TOPIC_MAP = {
         continuous.notice='';
         persist();renderContinuous();return;
       }
-    } else if (continuous.englishPass<3) {
+    } else if (manyReview() && continuous.pairPass<10) {
+      continuous.pairPass++;
+      continuous.phase='ko';
+    } else if (!manyReview() && continuous.englishPass<3) {
       continuous.englishPass++;
     } else if (continuous.index+1<continuous.queue.length) {
       continuous.index++;
       continuous.phase='ko';
       continuous.englishPass=0;
+      continuous.pairPass=1;
       storePlaylistIndex();
       persist();
     } else if (playlistRepeats() || continuous.round<playlistCount()) {
@@ -2193,6 +2198,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       continuous.index=0;
       continuous.phase='ko';
       continuous.englishPass=0;
+      continuous.pairPass=1;
       storePlaylistIndex();
       persist();
     } else {
@@ -2299,6 +2305,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     continuous.round=1;
     continuous.phase='ko';
     continuous.englishPass=0;
+    continuous.pairPass=1;
     continuous.status='idle';
     continuous.notice='';
   }
@@ -2313,6 +2320,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     continuous.index=retainedIndex>=0?retainedIndex:0;
     continuous.phase='ko';
     continuous.englishPass=0;
+    continuous.pairPass=1;
     continuous.round=1;
     continuous.status='idle';
     continuous.notice='복습 목록이 변경되어 선택된 문장으로 다시 준비했어.';
@@ -2336,6 +2344,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       continuous.round=1;
       continuous.phase='ko';
       continuous.englishPass=0;
+      continuous.pairPass=1;
     }
     // 개별 카드에서 재생 중이던 영어 음성을 먼저 중지합니다.
     $('cardAudio').pause();
@@ -2358,6 +2367,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     continuous.index=(index+direction+queue.length)%queue.length;
     continuous.phase='ko';
     continuous.englishPass=0;
+    continuous.pairPass=1;
     continuous.notice='';
     storePlaylistIndex();
     if (!wasPlaying) continuous.status='idle';
@@ -2379,6 +2389,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     continuous.round=1;
     continuous.phase='ko';
     continuous.englishPass=0;
+    continuous.pairPass=1;
     continuous.notice='';
     continuous.status=wasPlaying?'playing':wasPaused?'paused':'idle';
     storePlaylistIndex();
@@ -2394,6 +2405,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     continuous.recoverOnVisible=false;
     continuous.phase='ko';
     continuous.englishPass=0;
+    continuous.pairPass=1;
     continuous.notice='';
     persist();
     renderContinuous();
@@ -3479,11 +3491,11 @@ window.OPIC_CARD_TOPIC_MAP = {
   $('reviewListenStop').addEventListener('click',()=>stopContinuous('review'));
   $('reviewListenMode').addEventListener('change',event=>{
     const mode=event.target.value;
-    if (!['all','single'].includes(mode)) return;
+    if (!['all','single','many'].includes(mode)) return;
     if (continuous.playlist==='review' && ['playing','paused'].includes(continuous.status)) {
       cancelContinuousMedia();
       continuous.status='idle';
-      continuous.phase='ko';continuous.englishPass=0;continuous.round=1;
+      continuous.phase='ko';continuous.englishPass=0;continuous.pairPass=1;continuous.round=1;
       continuous.notice='반복 모드를 변경했어. 재생을 눌러 시작해 줘.';
     }
     state.listen.reviewMode=mode;
