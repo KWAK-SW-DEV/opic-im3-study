@@ -501,7 +501,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
         <div class="compact-study-heading"><div><span class="eyebrow eyebrow-accent">01 — STUDY</span><h1 id="studyHeading">문장 연습</h1></div><div class="study-heading-tools"><button class="compact-help" id="androidHelpButton" type="button" title="갤럭시 녹음 및 설치 방법" aria-label="갤럭시 녹음 및 설치 방법">?</button><button class="compact-shuffle" id="shuffleButton" type="button" title="카드 순서 섞기" aria-label="카드 순서 섞기">⇄</button></div></div>
         <section class="practice-section" id="practiceSection" aria-label="문장 플래시카드">
           <div class="compact-study-controls"><label class="topic-picker">학습 주제<select id="topicSelect" aria-label="학습 주제 선택"></select></label><div class="mode-tabs" id="modeTabs" role="group" aria-label="학습 방식"><button class="mode-tab active" data-mode="all" aria-pressed="true">전체</button><button class="mode-tab" data-mode="priority" aria-pressed="false">★ 우선</button><button class="mode-tab" data-mode="core" aria-pressed="false">핵심</button><button class="mode-tab" data-mode="variation" aria-pressed="false">응용</button><button class="mode-tab" data-mode="review" aria-pressed="false">복습 <span id="tabReviewCount">0</span></button><button class="mode-tab" data-mode="saved" aria-pressed="false">☆ 저장</button></div></div>
-          <details class="compact-advanced"><summary>⌕ 검색·출처 필터</summary><div class="study-search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="문장 검색" aria-label="학습 문장 검색" /></label><label class="source-select-label">문장 출처<select id="sourceFilter" aria-label="문장 출처 필터"><option value="all">모든 출처</option><option value="lecture">첨부 강의 표현</option><option value="original">직접 제작 예문</option><option value="template">만능 템플릿 예문</option><option value="custom">내가 추가한 문장</option></select></label></div></details>
+          <details class="compact-advanced"><summary>⌕ 검색·출처 필터</summary><div class="study-search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="searchInput" placeholder="문장 검색" aria-label="학습 문장 검색" /></label><label class="source-select-label">문장 출처<select id="sourceFilter" aria-label="문장 출처 필터"><option value="all">모든 출처</option><option value="lecture">첨부 강의 표현</option><option value="original">직접 제작 예문</option><option value="template">만능 템플릿 예문</option><option value="notes">오픽 필기 문장</option><option value="custom">내가 추가한 문장</option></select></label></div></details>
           <div class="study-notice-row"><p class="study-notice" id="studyNotice" aria-live="polite"></p><button type="button" id="showAllCardsButton" class="show-all-cards">전체 문장 보기 ↗</button></div>
           <div id="deckArea" class="deck-area"><div class="deck-topline"><div class="deck-tag" id="deckTag">문장 학습</div><div class="deck-counter"><span id="cardNumber">01</span> / <span id="filteredTotal">00</span></div></div><div class="deck-progress"><span id="deckProgressFill"></span></div>
             <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="카드를 누르면 영어 정답이 표시됩니다" aria-expanded="false">
@@ -1265,6 +1265,10 @@ window.OPIC_CATEGORIES = [
   {id:'staycation',name:'집 휴가',number:'10',group:'survey'},
   {id:'cafe',name:'카페',number:'11',group:'survey'},
   {id:'beach',name:'해변',number:'12',group:'survey'},
+  {id:'tv',name:'TV·예능',number:'TV',group:'extra'},
+  {id:'cycling',name:'자전거',number:'🚲',group:'extra'},
+  {id:'cooking',name:'요리·음식',number:'🍽',group:'extra'},
+  {id:'sports',name:'스포츠',number:'⚾',group:'extra'},
   {id:'roleplay',name:'롤플레이·질문',number:'↗',group:'extra'},
   {id:'general',name:'공통 만능 표현',number:'✦',group:'extra'},
   {id:'optional',name:'선택 외 참고',number:'＋',group:'extra'}
@@ -1677,6 +1681,1011 @@ window.OPIC_CARD_TOPIC_MAP = {
 
 </script>
 <script>
+/* handwritten-notes.js — 2026-12-01 필기 사진의 문장. 기존 카드 ID는 유지합니다. */
+(() => {
+  const notes = [
+  [
+    "general",
+    "There are several reasons for my preference.",
+    "내가 그것을 선호하는 데는 몇 가지 이유가 있어.",
+    "214701"
+  ],
+  [
+    "home",
+    "It gave my home a new atmosphere.",
+    "그것 덕분에 집 분위기가 새로워졌어.",
+    "214701"
+  ],
+  [
+    "home",
+    "I have a comfortable bed.",
+    "나는 편안한 침대가 있어.",
+    "214701"
+  ],
+  [
+    "home",
+    "I bought a brand-new sofa.",
+    "새 소파를 샀어.",
+    "214701"
+  ],
+  [
+    "general",
+    "It was worth the money.",
+    "그것은 돈을 쓸 만한 가치가 있었어.",
+    "214701"
+  ],
+  [
+    "home",
+    "I live in an apartment near the station.",
+    "나는 역 근처 아파트에 살아.",
+    "214715"
+  ],
+  [
+    "home",
+    "My house is clean and cozy.",
+    "우리 집은 깨끗하고 아늑해.",
+    "214715"
+  ],
+  [
+    "home",
+    "My house has white walls and marble floors.",
+    "우리 집에는 흰 벽과 대리석 바닥이 있어.",
+    "214715"
+  ],
+  [
+    "optional",
+    "My favorite dentist's office is on the second floor.",
+    "내가 자주 가는 치과는 2층에 있어.",
+    "214715"
+  ],
+  [
+    "home",
+    "There are three bedrooms in my house.",
+    "우리 집에는 침실이 세 개 있어.",
+    "214715"
+  ],
+  [
+    "home",
+    "It also has two bathrooms, a kitchen, and a living room.",
+    "욕실 두 개와 주방, 거실도 있어.",
+    "214715"
+  ],
+  [
+    "home",
+    "The living room has a balcony with a great view of the mountains.",
+    "거실에는 산이 잘 보이는 발코니가 있어.",
+    "214715"
+  ],
+  [
+    "home",
+    "I've lived here all my life.",
+    "나는 평생 이곳에서 살았어.",
+    "214722"
+  ],
+  [
+    "general",
+    "It's a perfect fit for me.",
+    "그것은 나에게 딱 맞아.",
+    "214722"
+  ],
+  [
+    "home",
+    "I have a desk, a chair, and a bed in my room.",
+    "내 방에는 책상과 의자, 침대가 있어.",
+    "214722"
+  ],
+  [
+    "home",
+    "I recently redecorated my room.",
+    "최근에 내 방을 새로 꾸몄어.",
+    "214722"
+  ],
+  [
+    "home",
+    "It made the room more stylish.",
+    "그 덕분에 방이 더 멋져졌어.",
+    "214722"
+  ],
+  [
+    "home",
+    "I usually spend time with my family on weekends.",
+    "나는 보통 주말에 가족과 시간을 보내.",
+    "214722"
+  ],
+  [
+    "home",
+    "I usually prepare dinner at home.",
+    "나는 보통 집에서 저녁을 준비해.",
+    "214722"
+  ],
+  [
+    "home",
+    "Let's talk about my bedroom.",
+    "내 침실에 대해 이야기해 볼게.",
+    "214729"
+  ],
+  [
+    "home",
+    "My room is also very large.",
+    "내 방도 꽤 넓어.",
+    "214729"
+  ],
+  [
+    "home",
+    "I like my room a lot.",
+    "나는 내 방이 정말 좋아.",
+    "214729"
+  ],
+  [
+    "general",
+    "I'm very busy during the week.",
+    "나는 평일에 매우 바빠.",
+    "214729"
+  ],
+  [
+    "general",
+    "We often talk about current events.",
+    "우리는 시사 이야기를 자주 해.",
+    "214729"
+  ],
+  [
+    "home",
+    "I help my wife cook, and my daughter does the dishes.",
+    "나는 아내의 요리를 돕고 딸은 설거지를 해.",
+    "214729"
+  ],
+  [
+    "home",
+    "I purchased a brand-new couch and a matching chair.",
+    "나는 새 소파와 어울리는 의자를 샀어.",
+    "214729"
+  ],
+  [
+    "home",
+    "I put up new curtains in the room.",
+    "나는 방에 새 커튼을 달았어.",
+    "214735"
+  ],
+  [
+    "park",
+    "My home is very close to the park.",
+    "우리 집은 공원과 아주 가까워.",
+    "214735"
+  ],
+  [
+    "home",
+    "There are many apartment buildings in my neighborhood.",
+    "우리 동네에는 아파트 건물이 많아.",
+    "214735"
+  ],
+  [
+    "home",
+    "There is a bank and a supermarket nearby.",
+    "근처에는 은행과 슈퍼마켓이 있어.",
+    "214735"
+  ],
+  [
+    "home",
+    "I live in the southern part of the province.",
+    "나는 그 지역의 남쪽에 살아.",
+    "214735"
+  ],
+  [
+    "home",
+    "My home is very close to the station.",
+    "우리 집은 역에서 아주 가까워.",
+    "214735"
+  ],
+  [
+    "home",
+    "There are parks, banks, and a department store in my neighborhood.",
+    "우리 동네에는 공원과 은행, 백화점이 있어.",
+    "214745"
+  ],
+  [
+    "home",
+    "My neighborhood is nice.",
+    "우리 동네는 좋아.",
+    "214745"
+  ],
+  [
+    "home",
+    "I think my neighbors are friendly.",
+    "내 이웃들은 친절한 것 같아.",
+    "214745"
+  ],
+  [
+    "home",
+    "I recently had a memorable experience in my neighborhood.",
+    "최근에 동네에서 기억에 남는 일을 겪었어.",
+    "214745"
+  ],
+  [
+    "general",
+    "It was about a month ago.",
+    "그건 약 한 달 전 일이었어.",
+    "214745"
+  ],
+  [
+    "home",
+    "When I was young, there weren't many buildings in my neighborhood.",
+    "어렸을 때는 우리 동네에 건물이 많지 않았어.",
+    "214745"
+  ],
+  [
+    "home",
+    "I had to take a bus to the nearest city when I needed to buy something.",
+    "무언가 사려면 가장 가까운 도시까지 버스를 타야 했어.",
+    "214745"
+  ],
+  [
+    "home",
+    "A few years ago, an outlet mall was built near my house.",
+    "몇 년 전에 우리 집 근처에 아울렛이 생겼어.",
+    "214752"
+  ],
+  [
+    "movie",
+    "I like action movies the best.",
+    "나는 액션 영화를 가장 좋아해.",
+    "214752"
+  ],
+  [
+    "movie",
+    "I like them because they help me relieve stress.",
+    "액션 영화가 스트레스 해소에 도움이 돼서 좋아해.",
+    "214752"
+  ],
+  [
+    "movie",
+    "The most memorable movie I've seen is Parasite.",
+    "내가 본 영화 중 가장 기억에 남는 것은 기생충이야.",
+    "214752"
+  ],
+  [
+    "movie",
+    "He is my favorite actor because he is very handsome.",
+    "그는 아주 잘생겨서 내가 가장 좋아하는 배우야.",
+    "214752"
+  ],
+  [
+    "movie",
+    "I felt excited while watching the movie.",
+    "영화를 보는 동안 신이 났어.",
+    "214752"
+  ],
+  [
+    "movie",
+    "I usually go to the restroom before the movie starts.",
+    "나는 보통 영화가 시작하기 전에 화장실에 가.",
+    "214759"
+  ],
+  [
+    "movie",
+    "After the movie, I usually grab a bite to eat.",
+    "영화가 끝나면 보통 간단히 밥을 먹어.",
+    "214759"
+  ],
+  [
+    "movie",
+    "I like many actors, but I like Gong Yoo the best.",
+    "좋아하는 배우가 많지만 공유를 가장 좋아해.",
+    "214759"
+  ],
+  [
+    "movie",
+    "The movie theater is close to my house.",
+    "영화관은 우리 집과 가까워.",
+    "214759"
+  ],
+  [
+    "movie",
+    "I go there on a regular basis.",
+    "나는 그곳에 정기적으로 가.",
+    "214759"
+  ],
+  [
+    "movie",
+    "Watching movies is a great stress reliever.",
+    "영화를 보는 것은 스트레스 해소에 정말 좋아.",
+    "214759"
+  ],
+  [
+    "park",
+    "There are many trees and flowers in the park.",
+    "공원에는 나무와 꽃이 많아.",
+    "214809"
+  ],
+  [
+    "park",
+    "The park has playgrounds and lots of things to do.",
+    "공원에는 놀이터와 즐길 거리가 많아.",
+    "214809"
+  ],
+  [
+    "park",
+    "People have picnics and walk along the riverside there.",
+    "사람들은 그곳에서 소풍을 하고 강변을 걸어.",
+    "214809"
+  ],
+  [
+    "park",
+    "The park is very large and beautiful.",
+    "그 공원은 매우 넓고 아름다워.",
+    "214809"
+  ],
+  [
+    "park",
+    "I like to walk along the riverside at the park.",
+    "나는 공원에서 강변을 따라 걷는 것을 좋아해.",
+    "214809"
+  ],
+  [
+    "park",
+    "When I go to the park, I usually bring a water bottle and a mat.",
+    "공원에 갈 때는 보통 물병과 돗자리를 챙겨.",
+    "214809"
+  ],
+  [
+    "park",
+    "I like going to the park with my family.",
+    "가족과 공원에 가는 것을 좋아해.",
+    "214809"
+  ],
+  [
+    "beach",
+    "When I go to the beach, I can feel relaxed and clear my mind.",
+    "해변에 가면 마음이 편해지고 생각을 정리할 수 있어.",
+    "214823"
+  ],
+  [
+    "beach",
+    "There are festivals and many events at the beach.",
+    "해변에는 축제와 행사가 많아.",
+    "214823"
+  ],
+  [
+    "beach",
+    "I remember meeting an old friend unexpectedly.",
+    "우연히 옛 친구를 만났던 일이 기억나.",
+    "214823"
+  ],
+  [
+    "beach",
+    "I put on sunscreen to protect my skin from the strong sunlight.",
+    "강한 햇빛으로부터 피부를 보호하려고 자외선 차단제를 발라.",
+    "214823"
+  ],
+  [
+    "beach",
+    "When I go to the beach, I can get away from reality and collect my thoughts.",
+    "해변에 가면 일상에서 벗어나 생각을 정리할 수 있어.",
+    "214823"
+  ],
+  [
+    "beach",
+    "I'll never forget that moment.",
+    "나는 그 순간을 절대 잊지 못할 거야.",
+    "214823"
+  ],
+  [
+    "beach",
+    "I really enjoy going to the beach.",
+    "나는 해변에 가는 것을 정말 좋아해.",
+    "214823"
+  ],
+  [
+    "beach",
+    "I go to the beach every summer.",
+    "나는 매년 여름 해변에 가.",
+    "214823"
+  ],
+  [
+    "beach",
+    "There are concerts in the evenings.",
+    "저녁에는 콘서트가 열려.",
+    "214823"
+  ],
+  [
+    "tv",
+    "Oh, that's great. I really like watching TV.",
+    "아, 좋네. 나는 TV 보는 것을 정말 좋아해.",
+    "214831"
+  ],
+  [
+    "tv",
+    "I love watching TV.",
+    "나는 TV 보는 것을 아주 좋아해.",
+    "214831"
+  ],
+  [
+    "tv",
+    "I really like watching talk shows.",
+    "나는 토크쇼 보는 것을 정말 좋아해.",
+    "214831"
+  ],
+  [
+    "tv",
+    "I'm so happy you asked me this question because I watch TV every day.",
+    "나는 매일 TV를 봐서 이 질문을 받아 기뻐.",
+    "214831"
+  ],
+  [
+    "tv",
+    "There are so many viewers.",
+    "시청자가 정말 많아.",
+    "214831"
+  ],
+  [
+    "tv",
+    "I watch one of my favorite programs every week.",
+    "나는 좋아하는 프로그램 하나를 매주 봐.",
+    "214831"
+  ],
+  [
+    "tv",
+    "I stayed up all night watching TV.",
+    "나는 밤새 TV를 봤어.",
+    "214831"
+  ],
+  [
+    "tv",
+    "I'm hooked on that program.",
+    "나는 그 프로그램에 푹 빠졌어.",
+    "214831"
+  ],
+  [
+    "music",
+    "Music helps me feel better.",
+    "음악은 내 기분을 나아지게 해.",
+    "214837"
+  ],
+  [
+    "general",
+    "It helps me relieve stress.",
+    "그것은 스트레스 해소에 도움이 돼.",
+    "214837"
+  ],
+  [
+    "tv",
+    "It's about the everyday life of an American family.",
+    "그것은 미국 가족의 일상에 관한 이야기야.",
+    "214837"
+  ],
+  [
+    "tv",
+    "I watch shows like this because they help me relax after work.",
+    "이런 프로그램은 퇴근 후 쉬는 데 도움이 돼서 봐.",
+    "214837"
+  ],
+  [
+    "tv",
+    "I watch shows like this because they help me learn English.",
+    "이런 프로그램은 영어 공부에 도움이 돼서 봐.",
+    "214837"
+  ],
+  [
+    "tv",
+    "I watch shows like this because they teach me about new cultures.",
+    "이런 프로그램을 보면 새로운 문화를 배울 수 있어.",
+    "214837"
+  ],
+  [
+    "tv",
+    "I watch TV every night.",
+    "나는 매일 밤 TV를 봐.",
+    "214837"
+  ],
+  [
+    "tv",
+    "I usually watch them with my family.",
+    "나는 보통 가족과 함께 그것들을 봐.",
+    "214837"
+  ],
+  [
+    "tv",
+    "The show is about various episodes involving an American family.",
+    "그 프로그램은 미국 가족에게 벌어지는 다양한 일을 다뤄.",
+    "214837"
+  ],
+  [
+    "tv",
+    "I really enjoy watching comedy and entertainment programs because they're so much fun.",
+    "나는 코미디와 예능 프로그램이 무척 재미있어서 즐겨 봐.",
+    "214845"
+  ],
+  [
+    "tv",
+    "The biggest change is that there are more reality shows these days.",
+    "가장 큰 변화는 요즘 리얼리티 프로그램이 더 많다는 거야.",
+    "214845"
+  ],
+  [
+    "tv",
+    "I started watching TV when I was young.",
+    "나는 어릴 때 TV를 보기 시작했어.",
+    "214845"
+  ],
+  [
+    "tv",
+    "I really enjoyed watching animated shows because they were interesting.",
+    "나는 애니메이션 프로그램이 흥미로워서 즐겨 봤어.",
+    "214845"
+  ],
+  [
+    "tv",
+    "The biggest change in TV programming is the growing number of reality shows.",
+    "TV 프로그램의 가장 큰 변화는 리얼리티쇼가 늘어난 거야.",
+    "214845"
+  ],
+  [
+    "cafe",
+    "The cafe is very popular.",
+    "그 카페는 인기가 많아.",
+    "214845"
+  ],
+  [
+    "cafe",
+    "I like going there because it has great coffee.",
+    "그곳은 커피가 맛있어서 가는 것을 좋아해.",
+    "214845"
+  ],
+  [
+    "cafe",
+    "There are many different drinks at the cafe.",
+    "그 카페에는 다양한 음료가 있어.",
+    "214845"
+  ],
+  [
+    "cafe",
+    "The coffee shop is a little far from where I live.",
+    "그 커피숍은 내가 사는 곳에서 조금 멀어.",
+    "214854"
+  ],
+  [
+    "cafe",
+    "My most memorable experience there was meeting an old friend at the cafe.",
+    "그 카페에서 가장 기억에 남는 일은 옛 친구를 만난 거야.",
+    "214854"
+  ],
+  [
+    "cafe",
+    "I usually go to the cafe to relax.",
+    "나는 보통 쉬려고 카페에 가.",
+    "214854"
+  ],
+  [
+    "cafe",
+    "It takes me about 13 minutes to walk there.",
+    "걸어서 그곳까지 약 13분 걸려.",
+    "214854"
+  ],
+  [
+    "cafe",
+    "The first time I went to a cafe was when I was 20 years old.",
+    "처음 카페에 갔을 때 나는 스무 살이었어.",
+    "214854"
+  ],
+  [
+    "music",
+    "This song is stuck in my head.",
+    "이 노래가 머릿속에서 떠나지 않아.",
+    "214854"
+  ],
+  [
+    "music",
+    "This song is a huge hit.",
+    "이 노래는 대히트야.",
+    "214854"
+  ],
+  [
+    "music",
+    "That song is still everywhere.",
+    "그 노래는 아직도 곳곳에서 들려.",
+    "214854"
+  ],
+  [
+    "general",
+    "He is gifted.",
+    "그는 재능이 있어.",
+    "214900"
+  ],
+  [
+    "cycling",
+    "It's a road bike with a black frame.",
+    "그것은 검은색 프레임을 가진 로드 자전거야.",
+    "214900"
+  ],
+  [
+    "cycling",
+    "I like my bike because my wife bought it for me as a birthday gift.",
+    "아내가 생일 선물로 사 준 자전거라서 좋아해.",
+    "214900"
+  ],
+  [
+    "cycling",
+    "A flashlight is important when I go cycling at night.",
+    "밤에 자전거를 탈 때는 손전등이 중요해.",
+    "214900"
+  ],
+  [
+    "cycling",
+    "I often go cycling at night.",
+    "나는 밤에 자전거를 자주 타.",
+    "214900"
+  ],
+  [
+    "cycling",
+    "Now that I'm talking about it, I want to go cycling.",
+    "이야기하다 보니 자전거를 타고 싶어졌어.",
+    "214900"
+  ],
+  [
+    "cycling",
+    "They're very light and trendy.",
+    "그것들은 아주 가볍고 유행에 맞아.",
+    "214907"
+  ],
+  [
+    "domestic",
+    "My cell phone is important when I travel because I take lots of pictures.",
+    "여행할 때 사진을 많이 찍어서 휴대전화가 중요해.",
+    "214907"
+  ],
+  [
+    "domestic",
+    "I want to go on a trip.",
+    "나는 여행을 가고 싶어.",
+    "214907"
+  ],
+  [
+    "domestic",
+    "I want to go on a domestic trip.",
+    "나는 국내 여행을 가고 싶어.",
+    "214907"
+  ],
+  [
+    "overseas",
+    "I want to go on an overseas trip.",
+    "나는 해외여행을 가고 싶어.",
+    "214907"
+  ],
+  [
+    "cooking",
+    "It's a traditional Korean dish.",
+    "그것은 한국 전통 음식이야.",
+    "214915"
+  ],
+  [
+    "cooking",
+    "It's easy to make and tasty.",
+    "그것은 만들기 쉽고 맛있어.",
+    "214915"
+  ],
+  [
+    "cooking",
+    "Fresh meat is the most important ingredient when cooking this dish.",
+    "이 음식을 만들 때는 신선한 고기가 가장 중요한 재료야.",
+    "214915"
+  ],
+  [
+    "cooking",
+    "Meat is the main ingredient.",
+    "고기가 주재료야.",
+    "214915"
+  ],
+  [
+    "cooking",
+    "Now that I'm talking about it, I want to have a meal.",
+    "이야기하다 보니 밥을 먹고 싶어졌어.",
+    "214915"
+  ],
+  [
+    "beach",
+    "I think I go to the beach at least once a month.",
+    "나는 한 달에 적어도 한 번은 해변에 가는 것 같아.",
+    "214915"
+  ],
+  [
+    "movie",
+    "Watching movies helps me relieve stress.",
+    "영화를 보면 스트레스가 풀려.",
+    "214915"
+  ],
+  [
+    "movie",
+    "I usually go to the movies with my best friend.",
+    "나는 보통 가장 친한 친구와 영화를 보러 가.",
+    "214925"
+  ],
+  [
+    "movie",
+    "We have similar taste in movies.",
+    "우리는 영화 취향이 비슷해.",
+    "214925"
+  ],
+  [
+    "movie",
+    "Before going to the theater, I make sure to buy tickets online.",
+    "영화관에 가기 전에 꼭 온라인으로 표를 사.",
+    "214925"
+  ],
+  [
+    "movie",
+    "I focus on the movie while watching it.",
+    "영화를 볼 때 영화에 집중해.",
+    "214925"
+  ],
+  [
+    "movie",
+    "I get really into the movie while watching it.",
+    "영화를 보는 동안 이야기에 푹 빠져.",
+    "214925"
+  ],
+  [
+    "movie",
+    "After watching a movie, I like to post a review on Instagram.",
+    "영화를 본 후 인스타그램에 후기를 올리는 것을 좋아해.",
+    "214925"
+  ],
+  [
+    "movie",
+    "After that, I think about the best moments of the movie.",
+    "그 후 영화에서 가장 좋았던 장면을 떠올려.",
+    "214925"
+  ],
+  [
+    "movie",
+    "I always feel relieved when I go to the theater.",
+    "영화관에 가면 항상 마음이 편해져.",
+    "214934"
+  ],
+  [
+    "park",
+    "We both like taking walks in the park.",
+    "우리 둘 다 공원 산책을 좋아해.",
+    "214934"
+  ],
+  [
+    "park",
+    "I visit the park whenever I have free time because the scenery helps me relax.",
+    "시간이 날 때마다 공원에 가. 풍경을 보면 마음이 편해지거든.",
+    "214934"
+  ],
+  [
+    "park",
+    "Before going to the park, I make sure to check the weather.",
+    "공원에 가기 전에는 꼭 날씨를 확인해.",
+    "214934"
+  ],
+  [
+    "general",
+    "When I go out, I make sure to check the weather.",
+    "외출할 때는 꼭 날씨를 확인해.",
+    "214934"
+  ],
+  [
+    "general",
+    "I meet my friends about once a month.",
+    "나는 한 달에 한 번쯤 친구들을 만나.",
+    "214934"
+  ],
+  [
+    "general",
+    "I make plans to see my friends whenever I have time because meeting them helps me relax.",
+    "시간이 나면 친구들과 만나기로 해. 친구들을 만나면 마음이 편해져.",
+    "214934"
+  ],
+  [
+    "general",
+    "I usually meet my family on weekends.",
+    "나는 보통 주말에 가족을 만나.",
+    "214946"
+  ],
+  [
+    "general",
+    "We're all very busy during the week.",
+    "우리는 평일에 모두 매우 바빠.",
+    "214946"
+  ],
+  [
+    "general",
+    "Before making plans, I look up places to go.",
+    "약속을 잡기 전에 갈 만한 곳을 찾아봐.",
+    "214946"
+  ],
+  [
+    "general",
+    "We go to nice restaurants and eat out.",
+    "우리는 괜찮은 식당에 가서 외식해.",
+    "214946"
+  ],
+  [
+    "general",
+    "After meeting up, I look up the best way to get home.",
+    "모임이 끝나면 집에 가는 가장 좋은 길을 찾아봐.",
+    "214946"
+  ],
+  [
+    "general",
+    "I always feel good when I meet my friends.",
+    "친구들을 만나면 언제나 기분이 좋아.",
+    "214946"
+  ],
+  [
+    "home",
+    "I think I recycle at least once a week.",
+    "나는 적어도 일주일에 한 번은 분리수거를 해.",
+    "214946"
+  ],
+  [
+    "home",
+    "I recycle whenever I clean my house because I want to keep it clean.",
+    "집을 깨끗하게 유지하려고 청소할 때마다 분리수거를 해.",
+    "214946"
+  ],
+  [
+    "home",
+    "I usually recycle with my wife.",
+    "나는 보통 아내와 함께 분리수거를 해.",
+    "214955"
+  ],
+  [
+    "home",
+    "Before recycling, I make sure to separate the different materials.",
+    "분리수거 전에 재활용품을 재질별로 분류해.",
+    "214955"
+  ],
+  [
+    "home",
+    "While recycling, I put everything in the right place.",
+    "분리수거할 때 물건을 알맞은 곳에 넣어.",
+    "214955"
+  ],
+  [
+    "home",
+    "It's important to wash our hands after recycling.",
+    "분리수거 후에는 손을 씻는 것이 중요해.",
+    "214955"
+  ],
+  [
+    "intro",
+    "I'd like to talk about my classmate. His name is Jay.",
+    "내 반 친구에 대해 이야기할게. 이름은 제이야.",
+    "214955"
+  ],
+  [
+    "intro",
+    "He's my best friend, and he's about 27 years old.",
+    "그는 내 가장 친한 친구이고 스물일곱 살쯤이야.",
+    "214955"
+  ],
+  [
+    "intro",
+    "He has short black hair.",
+    "그는 짧은 검은 머리를 하고 있어.",
+    "215002"
+  ],
+  [
+    "intro",
+    "I especially like him because we have similar taste in movies.",
+    "우리는 영화 취향이 비슷해서 그가 특히 좋아.",
+    "215002"
+  ],
+  [
+    "intro",
+    "I especially like him because we have similar taste in almost everything.",
+    "우리는 거의 모든 것에 취향이 비슷해서 그가 특히 좋아.",
+    "215002"
+  ],
+  [
+    "intro",
+    "I first got to know him in my first class at school.",
+    "학교에서 첫 수업을 들을 때 처음 그를 알게 됐어.",
+    "215002"
+  ],
+  [
+    "intro",
+    "Since then, he's become my best friend.",
+    "그 이후로 그는 내 가장 친한 친구가 됐어.",
+    "215002"
+  ],
+  [
+    "intro",
+    "I think he's a very nice guy.",
+    "나는 그가 정말 좋은 사람이라고 생각해.",
+    "215002"
+  ],
+  [
+    "home",
+    "There are many convenient facilities in my neighborhood, like banks and big supermarkets.",
+    "우리 동네에는 은행과 큰 슈퍼마켓 등 편의시설이 많아.",
+    "215002"
+  ],
+  [
+    "home",
+    "You can find banks and a big supermarket nearby.",
+    "근처에서 은행과 큰 슈퍼마켓을 찾을 수 있어.",
+    "215010"
+  ],
+  [
+    "general",
+    "I have everything I need.",
+    "내게 필요한 것은 다 있어.",
+    "215010"
+  ],
+  [
+    "home",
+    "There are many convenient facilities in my neighborhood, like banks and a department store.",
+    "우리 동네에는 은행과 백화점 등 편의시설이 많아.",
+    "215010"
+  ],
+  [
+    "general",
+    "This is important in my daily life.",
+    "이것은 내 일상에서 중요해.",
+    "215010"
+  ],
+  [
+    "home",
+    "It's fun to clean.",
+    "청소하는 것은 재미있어.",
+    "215010"
+  ],
+  [
+    "cooking",
+    "It has a nice chewy texture.",
+    "그것은 쫄깃한 식감이 좋아.",
+    "215010"
+  ],
+  [
+    "tv",
+    "It's fun to watch TV.",
+    "TV를 보는 것은 재미있어.",
+    "215010"
+  ],
+  [
+    "sports",
+    "It's fun to watch baseball.",
+    "야구를 보는 것은 재미있어.",
+    "215017"
+  ],
+  [
+    "general",
+    "Do you know what I mean?",
+    "내 말이 무슨 뜻인지 알겠어?",
+    "215017"
+  ],
+  [
+    "tv",
+    "I enjoy watching documentaries because they teach me about different places and cultures.",
+    "나는 여러 장소와 문화를 배울 수 있어서 다큐멘터리 보는 것을 좋아해.",
+    "215017"
+  ],
+  [
+    "music",
+    "My favorite song is by IU.",
+    "내가 가장 좋아하는 노래는 아이유의 노래야.",
+    "215017"
+  ],
+  [
+    "music",
+    "It's a huge hit and still popular everywhere.",
+    "그 노래는 대히트했고 아직도 어디서나 인기 있어.",
+    "215017"
+  ]
+];
+  notes.forEach(([category,en,ko,photo],index) => {
+    const id=`p${116+index}`;
+    window.OPIC_PATTERNS.push({
+      id,cat:'notes',origin:'notes',source:`오픽 필기 · 사진 20261201_${photo}.jpg`,
+      fit:category==='optional'?'optional':'survey',ko,en,variations:[]
+    });
+    window.OPIC_CARD_TOPIC_MAP[id]=[category];
+  });
+})();
+</script>
+<script>
 /* app.js */
 (() => {
   const categories = window.OPIC_CATEGORIES || [];
@@ -1767,7 +2776,7 @@ window.OPIC_CARD_TOPIC_MAP = {
   let cards = [...baseCards.map(card=>applyOverride(card,loadedOverrides)),...loadedCustom];
   const state = {
     category:typeof savedPosition.category === 'string' && allowedTopics.has(savedPosition.category) ? savedPosition.category : 'music',
-    sourceFilter:['all','lecture','original','template','custom'].includes(savedPosition.sourceFilter) ? savedPosition.sourceFilter : 'all',
+    sourceFilter:['all','lecture','original','template','notes','custom'].includes(savedPosition.sourceFilter) ? savedPosition.sourceFilter : 'all',
     mode:typeof savedPosition.mode === 'string' && ['all','priority','core','variation','review','saved'].includes(savedPosition.mode) ? savedPosition.mode : 'all',
     query:typeof savedPosition.query === 'string' ? savedPosition.query.slice(0,120) : '',
     index:Number.isInteger(savedPosition.index) && savedPosition.index>=0 ? savedPosition.index : 0,
@@ -1920,13 +2929,13 @@ window.OPIC_CARD_TOPIC_MAP = {
   }
 
   function renderCategories() {
-    const countBasis=availableCards().filter(card=>state.sourceFilter==='all' || (state.sourceFilter==='lecture'&&card.origin.startsWith('lecture-')) || (state.sourceFilter==='original'&&card.origin==='original') || (state.sourceFilter==='template'&&card.origin==='template') || (state.sourceFilter==='custom'&&card.origin==='custom'));
+    const countBasis=availableCards().filter(card=>state.sourceFilter==='all' || (state.sourceFilter==='lecture'&&card.origin.startsWith('lecture-')) || (state.sourceFilter==='original'&&card.origin==='original') || (state.sourceFilter==='template'&&card.origin==='template') || (state.sourceFilter==='notes'&&card.origin==='notes') || (state.sourceFilter==='custom'&&card.origin==='custom'));
     $('topicSelect').innerHTML = ['focus','survey','extra'].map(group=>{
       const options=categories.filter(cat=>cat.group===group).map(cat=>{
         const count=cat.id==='all'?countBasis.length:countBasis.filter(card=>card.topics.includes(cat.id)).length;
         return `<option value="${cat.id}">${cat.name} (${count})</option>`;
       }).join('');
-      return `<optgroup label="${group==='focus'?'전체':group==='survey'?'선택 서베이':'응용·롤플레이'}">${options}</optgroup>`;
+      return `<optgroup label="${group==='focus'?'전체':group==='survey'?'선택 서베이':'응용·추가 주제'}">${options}</optgroup>`;
     }).join('');
     $('topicSelect').value=state.category;
   }
@@ -1949,6 +2958,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       if (state.sourceFilter === 'lecture' && !card.origin.startsWith('lecture-')) return false;
       if (state.sourceFilter === 'original' && card.origin !== 'original') return false;
       if (state.sourceFilter === 'template' && card.origin !== 'template') return false;
+      if (state.sourceFilter === 'notes' && card.origin !== 'notes') return false;
       if (state.sourceFilter === 'custom' && card.origin !== 'custom') return false;
       if (state.mode === 'priority' && !card.priority) return false;
       if (state.mode === 'core' && card.kind !== 'core') return false;
@@ -2005,7 +3015,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       'p52-core','p52-v1','p52-v2','p53-core','p53-v1','p67-core','p68-core',
       'p68-v2','p69-core','p69-v1','p70-v2','p73-v1','p77-v1','p79-core','p79-v1'
     ]);
-    return ['custom','template'].includes(card.origin) || card.id==='p59-core' ||
+    return ['custom','template','notes'].includes(card.origin) || card.id==='p59-core' ||
       revisedCards.has(card.id) ||
       (!!state.overrides[card.id] && card.en!==baseCardById.get(card.id)?.en);
   }
@@ -2587,7 +3597,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     const reviewReady = review && reviewProgress(card.id).ready;
     const saved = state.saved.has(card.id);
     const chapterName = nameFor(card.category);
-    const originLabel = card.origin === 'lecture-exact' ? '강의 원문' : card.origin === 'lecture-adapted' ? '강의 응용' : card.origin === 'template' ? '만능 템플릿' : card.origin === 'custom' ? '직접 추가' : '자체 제작';
+    const originLabel = card.origin === 'lecture-exact' ? '강의 원문' : card.origin === 'lecture-adapted' ? '강의 응용' : card.origin === 'template' ? '만능 템플릿' : card.origin === 'custom' ? '직접 추가' : card.origin === 'notes' ? '필기 문장' : '자체 제작';
     $('deckTag').textContent = `${chapterName} · ${card.priority ? '★ 우선 암기' : originLabel}${card.fit === 'optional' ? ' · 참고용' : ''}`;
     $('cardCategory').textContent = chapterName;
     $('koreanSentence').textContent = card.ko;
@@ -2922,7 +3932,7 @@ window.OPIC_CARD_TOPIC_MAP = {
     $('manageList').innerHTML=found.slice(0,state.manageLimit).map(card=>{
       const hidden=state.hidden.has(card.id);
       const isCustom=card.origin==='custom';
-      const source=(isCustom?'직접 추가':card.origin==='template'?'만능 템플릿':card.origin.startsWith('lecture-')?'강의 표현':'학습 예문')+(state.overrides[card.id]?' · 내 수정':'');
+      const source=(isCustom?'직접 추가':card.origin==='template'?'만능 템플릿':card.origin.startsWith('lecture-')?'강의 표현':card.origin==='notes'?'오픽 필기':'학습 예문')+(state.overrides[card.id]?' · 내 수정':'');
       const actions=isCustom
         ? `<button type="button" data-manage-action="edit" data-card-id="${card.id}">수정</button><button class="danger" type="button" data-manage-action="delete" data-card-id="${card.id}">삭제</button>`
         : `<button type="button" data-manage-action="edit" data-card-id="${card.id}">수정</button>${state.overrides[card.id]?`<button type="button" data-manage-action="original" data-card-id="${card.id}">원문 복구</button>`:''}<button type="button" data-manage-action="${hidden?'restore':'exclude'}" data-card-id="${card.id}">${hidden?'복원':'학습에서 제외'}</button>`;
@@ -3022,7 +4032,7 @@ window.OPIC_CARD_TOPIC_MAP = {
       rebuildCards();
       const position=data.position||{};
       state.category=categories.some(x=>x.id===position.category)?position.category:'music';
-      state.sourceFilter=['all','lecture','original','template','custom'].includes(position.sourceFilter)?position.sourceFilter:'all';
+    state.sourceFilter=['all','lecture','original','template','notes','custom'].includes(position.sourceFilter)?position.sourceFilter:'all';
       state.mode=['all','priority','core','variation','review','saved'].includes(position.mode)?position.mode:'all';
       state.query=typeof position.query==='string'?position.query.slice(0,120):'';
       state.index=Number.isInteger(position.index)&&position.index>=0?position.index:0;
