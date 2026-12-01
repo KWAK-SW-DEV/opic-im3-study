@@ -2959,7 +2959,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   }
 
   function renderCategories() {
-    const countBasis=availableCards().filter(card=>state.sourceFilter==='all' || (state.sourceFilter==='lecture'&&card.origin.startsWith('lecture-')) || (state.sourceFilter==='original'&&card.origin==='original') || (state.sourceFilter==='template'&&card.origin==='template') || (state.sourceFilter==='notes'&&card.origin==='notes') || (state.sourceFilter==='custom'&&card.origin==='custom'));
+    const countBasis=availableCards().filter(card=>state.sourceFilter==='all' || (state.sourceFilter==='lecture'&&card.origin.startsWith('lecture-')) || (state.sourceFilter==='original'&&card.origin==='original') || (state.sourceFilter==='template'&&card.origin==='template') || (state.sourceFilter==='notes'&&card.origin==='notes') || (state.sourceFilter==='pdf'&&card.origin==='pdf') || (state.sourceFilter==='custom'&&card.origin==='custom'));
     $('topicSelect').innerHTML = ['focus','survey','extra'].map(group=>{
       const options=categories.filter(cat=>cat.group===group).map(cat=>{
         const count=cat.id==='all'?countBasis.length:countBasis.filter(card=>card.topics.includes(cat.id)).length;
@@ -4812,11 +4812,11 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     $('pdfQuestionCounter').textContent=`${index+1} / ${rows.length}`;save();}
   async function acquireWake(){try{if(navigator.wakeLock?.request)wakeLock=await navigator.wakeLock.request('screen')}catch{}}
   function releaseWake(){try{wakeLock?.release()}catch{}wakeLock=null}
-  function stop(){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionStatus').textContent='정지했어.'}
+  function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionStatus').textContent=message}
   function speak(){if(!playing||paused)return;const q=list()[index];if(!q){stop();return}const current=token;
     const lang=phase==='en'?'en-US':'ko-KR';const utterance=new SpeechSynthesisUtterance(phase==='en'?q.en:q.ko);
     utterance.lang=lang;utterance.rate=1;utterance.onstart=()=>{if(current===token)$('pdfQuestionStatus').textContent=phase==='en'?'영어 질문 재생 중':'한국어 뜻 재생 중'};
-    utterance.onerror=()=>{if(current===token)stop()};
+    utterance.onerror=event=>{if(current===token)stop('음성 재생을 시작할 수 없어. 기기의 음성 읽기 설정을 확인해 줘.')};
     utterance.onend=()=>{if(current!==token||!playing||paused)return;
       waiting=true;timer=setTimeout(()=>{timer=null;waiting=false;if(current!==token||!playing||paused)return;advance();},gap*1000);
     };window.speechSynthesis.speak(utterance);
@@ -4831,7 +4831,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   function move(step){const wasPlaying=playing;stop();index=(index+step+list().length)%list().length;render();if(wasPlaying)play()}
   $('pdfQuestionPlay').addEventListener('click',play);
   $('pdfQuestionPause').addEventListener('click',()=>{if(!playing)return;if(paused){play();return}paused=true;clearTimeout(timer);timer=null;window.speechSynthesis?.pause();$('pdfQuestionStatus').textContent='일시정지했어.'});
-  $('pdfQuestionStop').addEventListener('click',stop);
+  $('pdfQuestionStop').addEventListener('click',()=>stop());
   $('pdfQuestionPrev').addEventListener('click',()=>move(-1));$('pdfQuestionNext').addEventListener('click',()=>move(1));
   select.addEventListener('change',()=>{stop();category=select.value;index=0;render()});
   $('pdfQuestionGap').addEventListener('change',e=>{gap=Number(e.target.value);save()});
