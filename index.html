@@ -560,6 +560,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <article class="pdf-question-card"><span class="eyebrow eyebrow-accent">ENGLISH QUESTION</span><p id="pdfQuestionEnglish" lang="en"></p><span class="eyebrow">한국어 뜻</span><p id="pdfQuestionKorean" lang="ko"></p></article>
           <div class="pdf-question-actions"><button id="pdfQuestionPrev" type="button">← 이전</button><button id="pdfQuestionPlay" type="button">▶ 연속 재생</button><button id="pdfQuestionPause" type="button">⏸ 일시정지</button><button id="pdfQuestionStop" type="button">■ 정지</button><button id="pdfQuestionNext" type="button">다음 →</button></div>
           <p id="pdfQuestionStatus" role="status" aria-live="polite">질문을 선택한 뒤 재생할 수 있어.</p>
+          <p class="pdf-question-note" style="font-size:12px;line-height:1.6;color:#75819e">선택한 서베이 주제와 자기소개·홀로 거주에 맞춘 질문입니다. 추가 문항은 기출 유형을 참고해 만든 연습 질문이며 실제 출제 문항으로 인증된 것은 아닙니다.</p>
         </div>
         <details class="pdf-script-panel"><summary>첨부 PDF 스크립트 원문 보기</summary><p>스크립트는 원본 페이지를 표시했어. 스캔본의 영어 문구를 확인하며 연습해 줘.</p><label>스크립트<select id="pdfScriptSelect"></select></label><div id="pdfScriptSource"></div><p id="pdfScriptText" lang="en"></p></details>
       </section>
@@ -4790,11 +4791,63 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
 </script>
 
 <script>
+window.OPIC_SURVEY_QUESTIONS=[
+  {category:'intro',en:"You mentioned that you aren't working or studying right now. How do you usually spend your weekdays? Tell me about a typical day.",ko:'현재 직장에 다니거나 학교에 다니지 않는다고 했습니다. 평일을 보통 어떻게 보내나요? 하루 일과를 말해 주세요.'},
+  {category:'home',en:'You said that you live alone in a house or an apartment. Describe your home and your favorite room in detail.',ko:'주택이나 아파트에서 혼자 산다고 했습니다. 집과 가장 좋아하는 방을 자세히 묘사해 주세요.'},
+  {category:'home',en:'What do you usually do at home after you wake up? Walk me through your morning routine.',ko:'아침에 일어난 뒤 집에서 보통 무엇을 하나요? 아침 일과를 순서대로 말해 주세요.'},
+  {category:'home',en:'Tell me about a time you had a problem at home. What happened, and how did you solve it?',ko:'집에서 문제가 생겼던 경험을 말해 주세요. 무슨 일이 있었고 어떻게 해결했나요?'},
+  {category:'movie',en:'Tell me about the last movie you watched. Where did you watch it, and what did you think of it?',ko:'마지막으로 본 영화를 말해 주세요. 어디에서 봤고 어떤 느낌이었나요?'},
+  {category:'movie',en:'How have your movie-watching habits changed over the years? Compare the past with the present.',ko:'영화를 보는 방식이 지난 몇 년 사이 어떻게 달라졌나요? 과거와 현재를 비교해 주세요.'},
+  {category:'movie',en:'You planned to see a movie with a friend, but the tickets are sold out. Call your friend and suggest two other plans.',ko:'친구와 영화를 보려 했는데 표가 매진되었습니다. 친구에게 전화해 다른 계획 두 가지를 제안해 보세요.'},
+  {category:'performance',en:'What kind of live performances do you like to see? Describe a performance you enjoyed.',ko:'어떤 종류의 공연을 좋아하나요? 즐겁게 본 공연을 묘사해 주세요.'},
+  {category:'performance',en:'Tell me about a theater or performance venue you have visited. What did it look like?',ko:'가 본 극장이나 공연장을 말해 주세요. 어떤 모습이었나요?'},
+  {category:'performance',en:'Think of a memorable performance you saw. Who were you with, and what made it special?',ko:'기억에 남는 공연을 떠올려 보세요. 누구와 갔고 무엇이 특별했나요?'},
+  {category:'concert',en:'What kind of concerts do you like? Tell me about a concert you attended recently.',ko:'어떤 콘서트를 좋아하나요? 최근에 다녀온 콘서트를 말해 주세요.'},
+  {category:'concert',en:'How do you prepare for a concert? Tell me what you do before and after the show.',ko:'콘서트에 가기 전 어떻게 준비하나요? 공연 전후에 하는 일을 말해 주세요.'},
+  {category:'concert',en:'You want to buy concert tickets. Call the ticket office and ask about the date, seats, and price.',ko:'콘서트 표를 사려고 합니다. 매표소에 전화해 날짜, 좌석, 가격을 물어보세요.'},
+  {category:'park',en:'What do people usually do at the park you visit? Describe the place and its atmosphere.',ko:'자주 가는 공원에서 사람들은 보통 무엇을 하나요? 공원과 분위기를 묘사해 주세요.'},
+  {category:'park',en:'How has a park near your home changed? Compare what it was like before with what it is like now.',ko:'집 근처 공원이 어떻게 달라졌나요? 예전 모습과 현재 모습을 비교해 주세요.'},
+  {category:'camping',en:'Where do you usually go camping? Describe the campsite and the things you do there.',ko:'보통 어디로 캠핑을 가나요? 캠핑장과 그곳에서 하는 일을 묘사해 주세요.'},
+  {category:'camping',en:'What do you pack for a camping trip? Explain why you bring those items.',ko:'캠핑 갈 때 무엇을 챙기나요? 그 물건들을 가져가는 이유를 설명해 주세요.'},
+  {category:'camping',en:'Tell me about a time something unexpected happened while you were camping. How did you handle it?',ko:'캠핑 중 예상치 못한 일이 생겼던 경험을 말해 주세요. 어떻게 대처했나요?'},
+  {category:'beach',en:'What do you usually do when you go to the beach? Who do you go with?',ko:'해변에 가면 보통 무엇을 하나요? 누구와 함께 가나요?'},
+  {category:'beach',en:'Describe a memorable visit to a beach. What happened there?',ko:'기억에 남는 해변 방문을 묘사해 주세요. 그곳에서 무슨 일이 있었나요?'},
+  {category:'beach',en:'How is the beach different in summer and in winter? Describe what you notice.',ko:'여름과 겨울의 해변은 어떻게 다른가요? 눈에 띄는 점을 묘사해 주세요.'},
+  {category:'music',en:'How did you first become interested in the music you enjoy now?',ko:'지금 즐겨 듣는 음악에 처음 어떻게 관심을 갖게 되었나요?'},
+  {category:'music',en:'Tell me about a singer or band you like. What do you enjoy about their music?',ko:'좋아하는 가수나 밴드를 말해 주세요. 그들의 음악에서 어떤 점이 좋나요?'},
+  {category:'music',en:'How has the way you listen to music changed since you were younger?',ko:'어릴 때와 비교해 음악을 듣는 방식이 어떻게 바뀌었나요?'},
+  {category:'swimming',en:'Where do you usually go swimming? Describe the place and what you do there.',ko:'보통 어디에서 수영하나요? 장소와 그곳에서 하는 일을 묘사해 주세요.'},
+  {category:'swimming',en:'What do you take with you when you go swimming? Tell me about your routine.',ko:'수영하러 갈 때 무엇을 챙기나요? 평소 순서를 말해 주세요.'},
+  {category:'swimming',en:'Tell me about a memorable day at a swimming pool or beach. What happened?',ko:'수영장이나 해변에서 기억에 남는 하루를 말해 주세요. 무슨 일이 있었나요?'},
+  {category:'walk',en:'Where do you usually go for a walk? Describe your usual walking route.',ko:'보통 어디로 산책을 가나요? 평소 걷는 길을 묘사해 주세요.'},
+  {category:'walk',en:'Tell me about a memorable walk or jog. When was it, and what happened?',ko:'기억에 남는 산책이나 조깅을 말해 주세요. 언제였고 무슨 일이 있었나요?'},
+  {category:'walk',en:'How do you feel before and after going for a walk or a jog?',ko:'산책이나 조깅을 하기 전과 후에 기분이 어떻게 다른가요?'},
+  {category:'domestic',en:'Which place in your country do you like to visit? Describe what you can see and do there.',ko:'국내에서 방문하기 좋아하는 곳은 어디인가요? 볼거리와 할 일을 묘사해 주세요.'},
+  {category:'domestic',en:'Tell me about your most recent trip within your country. Who did you travel with, and what did you do?',ko:'가장 최근의 국내 여행을 말해 주세요. 누구와 갔고 무엇을 했나요?'},
+  {category:'domestic',en:'You need to change a hotel reservation for a domestic trip. Call the hotel and explain the situation.',ko:'국내 여행의 호텔 예약을 변경해야 합니다. 호텔에 전화해 상황을 설명해 보세요.'},
+  {category:'overseas',en:'Tell me about a country you have traveled to. What did you see and do there?',ko:'여행했던 해외 국가를 말해 주세요. 그곳에서 무엇을 보고 했나요?'},
+  {category:'overseas',en:'What do you usually prepare before traveling abroad? Explain each step.',ko:'해외여행을 가기 전에 보통 무엇을 준비하나요? 순서대로 설명해 주세요.'},
+  {category:'overseas',en:'You lost your bag while traveling abroad. Talk to a hotel employee and ask for help.',ko:'해외여행 중 가방을 잃어버렸습니다. 호텔 직원에게 상황을 말하고 도움을 요청해 보세요.'}
+].map((q,i)=>({id:'qsurvey-'+String(i+1).padStart(3,'0'),...q,source:'서베이 맞춤 연습 질문'}));
 (() => {
-  const questions=window.OPIC_PDF_QUESTIONS||[],scripts=window.OPIC_PDF_SCRIPTS||[];
+  const originalQuestions=window.OPIC_PDF_QUESTIONS||[],scripts=window.OPIC_PDF_SCRIPTS||[];
+  // Keep the imported PDF bank intact. This view only shows the selected survey.
+  const remap={
+    'qpdf-001':'home','qpdf-006':'home','qpdf-013':'home','qpdf-021':'home',
+    'qpdf-024':'home','qpdf-044':'home','qpdf-045':'home','qpdf-046':'home',
+    'qpdf-104':'home','qpdf-105':'home','qpdf-107':'home','qpdf-122':'home',
+    'qpdf-007':'concert','qpdf-020':'concert','qpdf-053':'camping',
+    'qpdf-076':'swimming','qpdf-077':'swimming',
+    'qpdf-113':'movie','qpdf-115':'movie','qpdf-116':'park',
+    'qpdf-130':'movie','qpdf-132':'movie','qpdf-133':'home',
+    'qpdf-134':'domestic','qpdf-136':'movie'
+  };
+  const allowed=new Set(['intro','home','movie','music','park','walk','domestic','overseas','beach','performance','concert','camping','swimming']);
+  const excluded=new Set(['qpdf-016','qpdf-042','qpdf-059','qpdf-098','qpdf-099','qpdf-100','qpdf-126','qpdf-127','qpdf-130','qpdf-138']);
+  const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[])];
   const $=id=>document.getElementById(id), storeKey='opic-im3-pdf-questions-v1';
   const categories=window.OPIC_CATEGORIES||[];
-  const label=id=>categories.find(item=>item.id===id)?.name||({'general':'공통 표현','optional':'선택 외 참고','roleplay':'롤플레이'}[id]||id);
+  const label=id=>({'performance':'공연 보기','concert':'콘서트 보기','camping':'캠핑하기','swimming':'수영','walk':'걷기·조깅','beach':'해변 가기','overseas':'해외여행'}[id]||categories.find(item=>item.id===id)?.name||id);
   let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}}catch{}
   let category=typeof saved.category==='string'?saved.category:'all';
   let index=Number.isInteger(saved.index)?saved.index:0;
