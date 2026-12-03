@@ -560,7 +560,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <article class="pdf-question-card"><span class="eyebrow eyebrow-accent">ENGLISH QUESTION</span><p id="pdfQuestionEnglish" lang="en"></p><span class="eyebrow">한국어 뜻</span><p id="pdfQuestionKorean" lang="ko"></p></article>
           <div class="pdf-question-actions"><button id="pdfQuestionPrev" type="button">← 이전</button><button id="pdfQuestionPlay" type="button">▶ 연속 재생</button><button id="pdfQuestionPause" type="button">⏸ 일시정지</button><button id="pdfQuestionStop" type="button">■ 정지</button><button id="pdfQuestionNext" type="button">다음 →</button></div>
           <p id="pdfQuestionStatus" role="status" aria-live="polite">질문을 선택한 뒤 재생할 수 있어.</p>
-          <p class="pdf-question-note" style="font-size:12px;line-height:1.6;color:#75819e">선택한 서베이 주제와 자기소개·홀로 거주에 맞춘 질문입니다. 추가 문항은 기출 유형을 참고해 만든 연습 질문이며 실제 출제 문항으로 인증된 것은 아닙니다.</p>
+          <p class="pdf-question-note" style="font-size:12px;line-height:1.6;color:#75819e">선택한 서베이 주제와 자기소개·홀로 거주, 카페 질문을 모았습니다. 추가 문항은 기출 유형을 참고해 만든 연습 질문이며 실제 출제 문항으로 인증된 것은 아닙니다.</p>
         </div>
         <details class="pdf-script-panel"><summary>첨부 PDF 스크립트 원문 보기</summary><p>스크립트는 원본 페이지를 표시했어. 스캔본의 영어 문구를 확인하며 연습해 줘.</p><label>스크립트<select id="pdfScriptSelect"></select></label><div id="pdfScriptSource"></div><p id="pdfScriptText" lang="en"></p></details>
       </section>
@@ -4842,7 +4842,7 @@ window.OPIC_SURVEY_QUESTIONS=[
     'qpdf-130':'movie','qpdf-132':'movie','qpdf-133':'home',
     'qpdf-134':'domestic','qpdf-136':'movie'
   };
-  const allowed=new Set(['intro','home','movie','music','park','walk','domestic','overseas','beach','performance','concert','camping','swimming']);
+  const allowed=new Set(['intro','home','movie','music','park','walk','domestic','overseas','beach','performance','concert','camping','swimming','cafe']);
   const excluded=new Set(['qpdf-016','qpdf-042','qpdf-059','qpdf-098','qpdf-099','qpdf-100','qpdf-126','qpdf-127','qpdf-130','qpdf-138']);
   const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[])];
   const $=id=>document.getElementById(id), storeKey='opic-im3-pdf-questions-v1';
