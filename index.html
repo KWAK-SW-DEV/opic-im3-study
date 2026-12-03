@@ -555,7 +555,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
       <section class="app-page" id="questionsView" data-page="questions" aria-labelledby="questionsHeading" hidden>
         <div class="page-heading"><div><span class="eyebrow eyebrow-accent">PDF QUESTIONS</span><h1 id="questionsHeading">오픽 질문 듣기</h1><p>영어 질문을 듣고 한국어 뜻을 확인해 봐. 주제별로 이동할 수 있어.</p></div></div>
         <div class="pdf-question-panel">
-          <div class="pdf-question-controls"><label>주제<select id="pdfQuestionCategory"></select></label><label>읽기 사이 간격<select id="pdfQuestionGap"><option value="0">0초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="10">10초</option></select></label></div>
+          <div class="pdf-question-controls"><label>주제<select id="pdfQuestionCategory"></select></label><label>읽기 사이 간격<select id="pdfQuestionGap"><option value="0">0초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="10">10초</option></select></label><label>영어 읽기 속도<select id="pdfQuestionSpeed"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label></div>
           <div class="pdf-question-meta"><span id="pdfQuestionSource"></span><span id="pdfQuestionCounter"></span></div>
           <article class="pdf-question-card"><span class="eyebrow eyebrow-accent">ENGLISH QUESTION</span><p id="pdfQuestionEnglish" lang="en"></p><span class="eyebrow">한국어 뜻</span><p id="pdfQuestionKorean" lang="ko"></p></article>
           <div class="pdf-question-actions"><button id="pdfQuestionPrev" type="button">← 이전</button><button id="pdfQuestionPlay" type="button">▶ 연속 재생</button><button id="pdfQuestionPause" type="button">⏸ 일시정지</button><button id="pdfQuestionStop" type="button">■ 정지</button><button id="pdfQuestionNext" type="button">다음 →</button></div>
@@ -4799,13 +4799,14 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   let category=typeof saved.category==='string'?saved.category:'all';
   let index=Number.isInteger(saved.index)?saved.index:0;
   let gap=[0,1,2,3,5,8,10].includes(Number(saved.gap))?Number(saved.gap):2;
-  let phase='en',playing=false,paused=false,timer=null,waiting=false,token=0,wakeLock=null;
+  let speed=[0.75,0.85,1,1.15,1.25].includes(Number(saved.speed))?Number(saved.speed):1;
+  let phase='en1',playing=false,paused=false,timer=null,waiting=false,token=0,wakeLock=null;
   const select=$('pdfQuestionCategory');
   const ids=[...new Set(questions.map(q=>q.category))];
   for(const id of ['all',...ids]){const option=document.createElement('option');option.value=id;option.textContent=id==='all'?'전체 질문':label(id);select.append(option)}
-  if(!['all',...ids].includes(category))category='all';select.value=category;$('pdfQuestionGap').value=String(gap);
+  if(!['all',...ids].includes(category))category='all';select.value=category;$('pdfQuestionGap').value=String(gap);$('pdfQuestionSpeed').value=String(speed);
   function list(){return category==='all'?questions:questions.filter(q=>q.category===category)}
-  function save(){try{localStorage.setItem(storeKey,JSON.stringify({category,index,gap}))}catch{}}
+  function save(){try{localStorage.setItem(storeKey,JSON.stringify({category,index,gap,speed}))}catch{}}
   function render(){const rows=list();index=Math.max(0,Math.min(index,rows.length-1));const q=rows[index];if(!q)return;
     $('pdfQuestionEnglish').textContent=q.en;$('pdfQuestionKorean').textContent=q.ko;
     $('pdfQuestionSource').textContent=q.source+' · '+label(q.category);
@@ -4814,20 +4815,20 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   function releaseWake(){try{wakeLock?.release()}catch{}wakeLock=null}
   function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionStatus').textContent=message}
   function speak(){if(!playing||paused)return;const q=list()[index];if(!q){stop();return}const current=token;
-    const lang=phase==='en'?'en-US':'ko-KR';const utterance=new SpeechSynthesisUtterance(phase==='en'?q.en:q.ko);
-    utterance.lang=lang;utterance.rate=1;utterance.onstart=()=>{if(current===token)$('pdfQuestionStatus').textContent=phase==='en'?'영어 질문 재생 중':'한국어 뜻 재생 중'};
+    const english=phase!=='ko';const lang=english?'en-US':'ko-KR';const utterance=new SpeechSynthesisUtterance(english?q.en:q.ko);
+    utterance.lang=lang;utterance.rate=english?speed:1;utterance.onstart=()=>{if(current===token)$('pdfQuestionStatus').textContent=english?`영어 질문 ${phase==='en1'?1:2}/2 재생 중`:'한국어 뜻 재생 중'};
     utterance.onerror=event=>{if(current===token)stop('음성 재생을 시작할 수 없어. 기기의 음성 읽기 설정을 확인해 줘.')};
     utterance.onend=()=>{if(current!==token||!playing||paused)return;
       waiting=true;timer=setTimeout(()=>{timer=null;waiting=false;if(current!==token||!playing||paused)return;advance();},gap*1000);
     };window.speechSynthesis.speak(utterance);
   }
-  function advance(){if(phase==='en')phase='ko';else {phase='en';index=(index+1)%list().length;render()}speak()}
+  function advance(){if(phase==='en1')phase='en2';else if(phase==='en2')phase='ko';else {phase='en1';index=(index+1)%list().length;render()}speak()}
   function play(){if(playing&&paused){paused=false;window.speechSynthesis?.resume();$('pdfQuestionStatus').textContent='재생을 계속해.';if(waiting){waiting=false;advance()}return}
     if(playing)return;
     // Existing study narration owns the same speech synthesizer.
     const existingStop=$('reviewListenStop');if(existingStop&&!existingStop.disabled)existingStop.click();
     const fullStop=$('continuousStop');if(fullStop&&!fullStop.disabled)fullStop.click();
-    window.speechSynthesis?.cancel();token++;playing=true;paused=false;phase='en';acquireWake();speak();}
+    window.speechSynthesis?.cancel();token++;playing=true;paused=false;phase='en1';acquireWake();speak();}
   function move(step){const wasPlaying=playing;stop();index=(index+step+list().length)%list().length;render();if(wasPlaying)play()}
   $('pdfQuestionPlay').addEventListener('click',play);
   $('pdfQuestionPause').addEventListener('click',()=>{if(!playing)return;if(paused){play();return}paused=true;clearTimeout(timer);timer=null;window.speechSynthesis?.pause();$('pdfQuestionStatus').textContent='일시정지했어.'});
@@ -4835,6 +4836,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   $('pdfQuestionPrev').addEventListener('click',()=>move(-1));$('pdfQuestionNext').addEventListener('click',()=>move(1));
   select.addEventListener('change',()=>{stop();category=select.value;index=0;render()});
   $('pdfQuestionGap').addEventListener('change',e=>{gap=Number(e.target.value);save()});
+  $('pdfQuestionSpeed').addEventListener('change',e=>{speed=Number(e.target.value);save()});
   const scriptsSelect=$('pdfScriptSelect');scripts.forEach((item,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`${label(item.category)} · ${item.source}`;scriptsSelect.append(opt)});
   function showScript(){const item=scripts[Number(scriptsSelect.value)];if(!item)return;$('pdfScriptSource').textContent=item.source;$('pdfScriptText').textContent=item.en}
   scriptsSelect.addEventListener('change',showScript);showScript();render();
