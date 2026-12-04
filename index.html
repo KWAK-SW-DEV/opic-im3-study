@@ -2778,6 +2778,18 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     window.OPIC_PATTERNS.push({id,cat:'notes',origin:'notes',source:'오픽 '+(['034539','034544'].includes(photo)?'질문':'문장')+' 사진 · 20261204_'+photo+'.jpg · 쉬운 표현',fit:category==='optional'?'optional':'survey',ko,en,variations:[]});
     window.OPIC_CARD_TOPIC_MAP[id]=[category];
   }
+  const travelCards=[
+    ['p332','그곳은 여행하는 데 돈이 많이 들지 않아요.',"It doesn't cost much to travel there."],
+    ['p333','여행 전에 휴대전화를 충전해요.','Before a trip, I charge my cell phone.'],
+    ['p334','스마트폰을 꼭 챙겨요.','I make sure to bring my smartphone.'],
+    ['p335','여행 중에 사진을 많이 찍었어요.','During the trip, I took a lot of pictures.'],
+    ['p336','여행 중에 현지 음식을 먹어 봤어요.','During the trip, I tried local food.']
+  ];
+  for(const [id,ko,en] of travelCards){
+    if(base.has(en.toLowerCase().replace(/[^a-z0-9]/g,'')))continue;
+    window.OPIC_PATTERNS.push({id,cat:'notes',origin:'notes',source:'직접 추가 · 여행 준비·경험',fit:'survey',ko,en,variations:[]});
+    window.OPIC_CARD_TOPIC_MAP[id]=['domestic','overseas'];
+  }
   // Keep the built-in travel and walking phrases consistent across cards.
   // Saved user edits remain separate and take precedence when cards render.
   const consistent=en=>en
