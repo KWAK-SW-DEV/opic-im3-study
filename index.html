@@ -438,6 +438,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
 .template-study-card h2{margin:20px 0 9px;color:#324bad;line-height:1.48;font-size:clamp(21px,2.6vw,27px);letter-spacing:-.025em;overflow-wrap:anywhere}.template-meaning{color:#3b4768;margin:0;font-size:14px;font-weight:720;line-height:1.65;word-break:keep-all}.template-note{border-radius:10px;background:#fffaec;border:1px solid #f2e8ca;padding:10px 12px;color:#866c36;font-size:11px;line-height:1.6;margin:14px 0 0}
 .template-examples-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:23px 0 10px;padding-top:16px;border-top:1px solid #edf0f5}.template-examples-head strong{color:#44516f;font-size:13px}.template-examples-head span{color:#9ba5bb;font-size:10px}
 .template-examples{display:grid;gap:10px}.template-example{border:1px solid #e9edf7;border-radius:13px;background:#f9faff;padding:15px}.template-example-header{display:flex;align-items:center;justify-content:space-between;gap:7px}.template-example-tag{display:inline-flex;align-items:center;border-radius:7px;background:#e6ebff;color:#5367ad;font-size:11px;font-weight:800;padding:5px 8px}.template-example-tag.optional{background:#eceef3;color:#8390a5}.template-example-actions{display:flex;gap:6px}.template-example-actions button{border:1px solid #dce3f5;background:#fff;color:#5065bd;border-radius:8px;min-height:34px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer}.template-example-ko{margin:13px 0 5px;color:#34405e;font-size:13px;line-height:1.65;font-weight:750;word-break:keep-all}.template-example-en{margin:0;color:#5266bd;font-size:14px;font-weight:780;line-height:1.6;overflow-wrap:anywhere}.template-example-optional{display:block;margin:7px 0 0;color:#9ca4b5;font-size:10px}
+.template-mode{display:flex;gap:7px;align-items:center;margin:12px 0}.template-mode button{border:1px solid #dce3f5;border-radius:9px;background:#fff;color:#52617e;min-height:40px;padding:8px 15px;font-size:12px;font-weight:800}.template-mode button[aria-pressed="true"]{background:#5265d2;color:#fff;border-color:#5265d2}.template-test-input{width:100%;min-height:42px;border:1px solid #dce3f5;border-radius:9px;padding:9px 11px;margin:9px 0 7px;background:#fff}.template-test-check{border:1px solid #5265d2;background:#5265d2;color:#fff;border-radius:8px;padding:8px 12px;font-weight:800;min-height:38px}.template-test-result{margin:8px 0 0;color:#5266bd;font-size:12px;line-height:1.6}.template-test-result:empty{display:none}
 .template-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.template-nav button{flex:1;min-height:45px;border-radius:11px;border:1px solid #d9e1f4;background:#fff;color:#566bb6;font-size:13px;font-weight:800}.template-nav button:last-child{background:#5269ce;border-color:#5269ce;color:#fff}.template-nav button:disabled{opacity:.35;cursor:not-allowed}.template-empty{padding:46px 20px;background:#fff;border:1px solid #e4e6f0;text-align:center;border-radius:15px;color:#808fa7;font-size:13px}.template-source-note{margin:14px 2px 65px;color:#939daf;font-size:11px;line-height:1.7}
 .related-pattern{background:#f8faff;border:1px solid #e4eafd;border-radius:12px;margin:13px 0 0;overflow:hidden}.related-pattern summary{list-style:none;cursor:pointer;padding:12px 14px;color:#4e64b4;font-weight:800;font-size:12px}.related-pattern summary::-webkit-details-marker{display:none}.related-pattern summary::after{content:'⌄';float:right}.related-pattern[open] summary::after{content:'⌃'}.related-pattern-content{padding:0 13px 13px}.related-pattern-title{color:#7b87a0;font-size:11px;margin:0 0 10px;line-height:1.5}.related-pattern-row{padding:10px 0;border-top:1px solid #e7ebf5}.related-pattern-row:first-of-type{border-top:0}.related-pattern-row span{font-size:10px;font-weight:850;color:#8392b5}.related-pattern-row p{font-size:12px;line-height:1.6;margin:5px 0;color:#3e4a68;word-break:keep-all}.related-pattern-row p:last-child{color:#5367c0;font-weight:770}.related-pattern-visit{margin-top:10px;border:1px solid #bfcbed;background:#fff;color:#5066bf;padding:9px 12px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer}
 @media(max-width:950px){.mobile-page-nav{grid-template-columns:repeat(6,minmax(0,1fr));padding-inline:4px;gap:0}.mobile-page-nav a{min-width:0;white-space:nowrap;font-size:9px;padding:5px 0}.mobile-page-nav a>span{font-size:18px}}
@@ -539,6 +540,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <label class="template-search-label">검색<input id="templateSearch" type="search" placeholder="한글·영어·주제 검색" aria-label="템플릿 검색" /></label>
         </div>
         <div class="template-jump"><label for="templatePicker">패턴 바로 선택</label><select id="templatePicker" aria-label="학습할 템플릿 선택"></select><span id="templateCounter" aria-live="polite">1 / 71</span></div>
+        <div class="template-mode" role="group" aria-label="템플릿 학습 모드"><button id="templateStudyMode" type="button" aria-pressed="true">공부 모드</button><button id="templateTestMode" type="button" aria-pressed="false">시험 모드</button></div>
         <article id="templateStudyCard" class="template-study-card">
           <div class="template-study-top"><span class="template-badge" id="templateTypeLabel">선택 주제</span><span id="templateNumber">PATTERN 01</span></div>
           <h2 id="templatePattern">I really enjoy [~] in my free time.</h2>
@@ -2783,12 +2785,16 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     ['p333','여행 전에 휴대전화를 충전해요.','Before a trip, I charge my cell phone.'],
     ['p334','스마트폰을 꼭 챙겨요.','I make sure to bring my smartphone.'],
     ['p335','여행 중에 사진을 많이 찍었어요.','During the trip, I took a lot of pictures.'],
-    ['p336','여행 중에 현지 음식을 먹어 봤어요.','During the trip, I tried local food.']
+    ['p336','여행 중에 현지 음식을 먹어 봤어요.','During the trip, I tried local food.'],
+    ['p337','저는 짐을 가볍게 싸는 편이에요.',"I'm a light packer."],
+    ['p338','여행 전에 챙길 물건 목록을 만들어요.','Before a trip, I make a list of things to pack.'],
+    ['p339','아, 자외선 차단제도 챙겨요.','Oh, I also bring sunscreen.'],
+    ['p340','마지막으로 여권과 항공권을 챙겨요.','Last but not least, I pack my passport and plane ticket.']
   ];
   for(const [id,ko,en] of travelCards){
     if(base.has(en.toLowerCase().replace(/[^a-z0-9]/g,'')))continue;
     window.OPIC_PATTERNS.push({id,cat:'notes',origin:'notes',source:'직접 추가 · 여행 준비·경험',fit:'survey',ko,en,variations:[]});
-    window.OPIC_CARD_TOPIC_MAP[id]=['domestic','overseas'];
+    window.OPIC_CARD_TOPIC_MAP[id]=id==='p340'?['overseas']:['domestic','overseas'];
   }
   // Keep the built-in travel and walking phrases consistent across cards.
   // Saved user edits remain separate and take precedence when cards render.
@@ -2930,7 +2936,8 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       group:['all','selected','unexpected','roleplay'].includes(old.templateView?.group)?old.templateView.group:'all',
       topic:typeof old.templateView?.topic==='string'&&allowedTopics.has(old.templateView.topic)?old.templateView.topic:'all',
       query:typeof old.templateView?.query==='string'?old.templateView.query.slice(0,120):'',
-      index:Number.isInteger(old.templateView?.index)&&old.templateView.index>=0?old.templateView.index:0
+      index:Number.isInteger(old.templateView?.index)&&old.templateView.index>=0?old.templateView.index:0,
+      mode:old.templateView?.mode==='test'?'test':'study'
     },
     daily:old.daily && typeof old.daily === 'object' ? old.daily : {},
     lastCardId:typeof savedPosition.cardId === 'string' ? savedPosition.cardId : null,
@@ -3598,12 +3605,15 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
 
   function renderTemplates() {
     const filtered=filteredTemplates();
+    const testing=state.templateView.mode==='test';
+    $('templateStudyMode').setAttribute('aria-pressed',String(!testing));
+    $('templateTestMode').setAttribute('aria-pressed',String(testing));
     state.templateView.index=Math.max(0,Math.min(state.templateView.index,Math.max(0,filtered.length-1)));
     const template=filtered[state.templateView.index];
     $('templateGroup').value=state.templateView.group;
     $('templateTopic').value=state.templateView.topic;
     $('templatePicker').innerHTML=filtered.map(item=>
-      `<option value="${item.id}">${item.number}. ${escapeHtml(item.pattern)}</option>`).join('');
+      `<option value="${item.id}">${item.number}. ${testing?'한글 예문 시험':escapeHtml(item.pattern)}</option>`).join('');
     $('templatePicker').disabled=!filtered.length;
     $('templatePicker').value=template?.id||'';
     $('templateCounter').textContent=filtered.length?`${state.templateView.index+1} / ${filtered.length}`:'0 / 0';
@@ -3616,20 +3626,20 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     $('templateTypeLabel').textContent=templateGroupNames[template.group];
     $('templateTypeLabel').className=`template-badge ${template.group}`;
     $('templateNumber').textContent=`PATTERN ${String(template.number).padStart(2,'0')}`;
-    $('templatePattern').textContent=template.pattern;
+    $('templatePattern').textContent=testing?'영어 패턴을 떠올려 봐':template.pattern;
     $('templateKorean').textContent=template.korean;
-    $('templateNote').hidden=!template.note;
+    $('templateNote').hidden=testing||!template.note;
     $('templateNote').textContent=template.note?`💡 ${template.note}`:'';
     $('templateExamples').innerHTML=template.examples.map(example=>{
       const hidden=state.hidden.has(example.id);
-      return `<section class="template-example"><div class="template-example-header"><span class="template-example-tag ${example.category==='optional'?'optional':''}">${escapeHtml(nameFor(example.category))} · ${escapeHtml(example.topic)}</span><div class="template-example-actions"><button type="button" data-template-action="speak" data-card-id="${example.id}" aria-label="${escapeHtml(example.topic)} 영어 듣기">▶ 듣기</button><button type="button" data-template-action="practice" data-card-id="${example.id}" ${hidden?'disabled':''}>${hidden?'학습에서 제외됨':'카드 연습 ↗'}</button></div></div><p class="template-example-ko">${escapeHtml(example.ko)}</p><p class="template-example-en">${escapeHtml(example.en)}</p>${example.category==='optional'?'<small class="template-example-optional">현재 서베이 밖의 참고 예문</small>':''}</section>`;
+      return `<section class="template-example"><div class="template-example-header"><span class="template-example-tag ${example.category==='optional'?'optional':''}">${escapeHtml(nameFor(example.category))} · ${escapeHtml(example.topic)}</span>${testing?'':`<div class="template-example-actions"><button type="button" data-template-action="speak" data-card-id="${example.id}" aria-label="${escapeHtml(example.topic)} 영어 듣기">▶ 듣기</button><button type="button" data-template-action="practice" data-card-id="${example.id}" ${hidden?'disabled':''}>${hidden?'학습에서 제외됨':'카드 연습 ↗'}</button></div>`}</div><p class="template-example-ko">${escapeHtml(example.ko)}</p>${testing?`<input class="template-test-input" type="text" data-test-id="${example.id}" aria-label="${escapeHtml(example.topic)} 영어 답 입력" placeholder="영어 문장을 직접 써 봐" autocomplete="off"><button class="template-test-check" type="button" data-template-action="check" data-card-id="${example.id}">정답 확인</button><p class="template-test-result" aria-live="polite"></p>`:`<p class="template-example-en">${escapeHtml(example.en)}</p>`}${example.category==='optional'?'<small class="template-example-optional">현재 서베이 밖의 참고 예문</small>':''}</section>`;
     }).join('');
   }
 
   function openTemplateById(id) {
     const index=templates.findIndex(template=>template.id===id);
     if(index<0) return;
-    state.templateView={group:'all',topic:'all',query:'',index};
+    state.templateView={group:'all',topic:'all',query:'',index,mode:state.templateView.mode};
     $('templateSearch').value='';
     renderTemplates();
     persist();
@@ -4501,6 +4511,11 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     state.templateView.group=event.target.value;state.templateView.index=0;
     renderTemplates();persist();
   });
+  for(const [id,mode] of [['templateStudyMode','study'],['templateTestMode','test']]){
+    $(id).addEventListener('click',()=>{
+      state.templateView.mode=mode;renderTemplates();persist();
+    });
+  }
   $('templateTopic').addEventListener('change',event=>{
     state.templateView.topic=event.target.value;state.templateView.index=0;
     renderTemplates();persist();
@@ -4526,6 +4541,19 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     if(!button) return;
     if(button.dataset.templateAction==='speak') speakTemplateExample(button.dataset.cardId);
     if(button.dataset.templateAction==='practice') openCardById(button.dataset.cardId);
+    if(button.dataset.templateAction==='check'){
+      const card=templateCards.find(item=>item.id===button.dataset.cardId);
+      const section=button.closest('.template-example');
+      const answer=section.querySelector('.template-test-input').value.trim();
+      const result=section.querySelector('.template-test-result');
+      if(!card)return;
+      result.textContent=(answer && normalizedEnglish(answer)===normalizedEnglish(card.en)?'✅ 정답! ':'정답 예문: ')+card.en;
+    }
+  });
+  $('templateExamples').addEventListener('keydown',event=>{
+    if(event.key==='Enter' && event.target.matches('.template-test-input')){
+      event.preventDefault();event.target.closest('.template-example').querySelector('.template-test-check').click();
+    }
   });
   $('relatedPatternContent').addEventListener('click',event=>{
     const button=event.target.closest('[data-template-open]');
