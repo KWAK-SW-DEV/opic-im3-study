@@ -2796,6 +2796,11 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     window.OPIC_PATTERNS.push({id,cat:'notes',origin:'notes',source:'직접 추가 · 여행 준비·경험',fit:'survey',ko,en,variations:[]});
     window.OPIC_CARD_TOPIC_MAP[id]=id==='p340'?['overseas']:['domestic','overseas'];
   }
+  const familyCard={id:'p341',cat:'notes',origin:'notes',source:'직접 추가 · 집에서의 일상',fit:'survey',ko:'저는 딸과 베개 싸움하는 걸 정말 좋아해요. 가끔 아내가 저에게 화를 내지만 정말 재미있어요.',en:"I really like having pillow fights with my daughter. Sometimes my wife gets mad at me, but it's really fun.",variations:[]};
+  if(!base.has(familyCard.en.toLowerCase().replace(/[^a-z0-9]/g,''))){
+    window.OPIC_PATTERNS.push(familyCard);
+    window.OPIC_CARD_TOPIC_MAP[familyCard.id]=['home'];
+  }
   // Keep the built-in travel and walking phrases consistent across cards.
   // Saved user edits remain separate and take precedence when cards render.
   const consistent=en=>en
