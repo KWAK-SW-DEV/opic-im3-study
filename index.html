@@ -4751,6 +4751,12 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   setLoopCountInput('continuousLoopCount','repeatCount');
   setLoopCountInput('reviewListenLoopCount','reviewRepeatCount');
   setLoopCountInput('reviewManyCount','reviewManyCount');
+  $('reviewManyCount').addEventListener('input',event=>{
+    const count=Number(event.target.value);
+    if (!Number.isInteger(count) || count<1 || count>99) return;
+    state.listen.reviewManyCount=count;
+    persist();renderContinuous();
+  });
   function setGapInput(id,key,playlist,englishRepeat) {
     $(id).addEventListener('change',event=>{
       const value=event.target.value.trim();
