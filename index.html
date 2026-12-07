@@ -226,6 +226,7 @@ html:not(.opic-locked) .opic-entry-gate{display:none!important}
 .review-listen-options{flex-wrap:wrap;align-items:flex-start;gap:12px 20px}
 .review-listen-options .continuous-timing{justify-content:flex-end}
 .review-restart-row{display:flex;justify-content:flex-end;margin-top:8px}.review-restart-row button{min-height:44px;padding:8px 15px;border:1px solid #c9e5dc;border-radius:11px;background:#fff;color:#247d68;font-size:12px;font-weight:850;cursor:pointer}.review-restart-row button:disabled{opacity:.42;cursor:not-allowed}
+.pdf-question-actions #pdfQuestionPrev,.pdf-question-actions #pdfQuestionNext,.pdf-question-actions #pdfQuestionStop{width:44px;padding:9px 0;font-size:18px;flex:none}.template-nav button{flex:0 0 52px;font-size:21px}.continuous-skip{min-width:44px;font-size:17px!important}.pdf-question-actions button:focus-visible,.template-nav button:focus-visible,.continuous-controls button:focus-visible{outline:3px solid #9ca9ff;outline-offset:2px}
 .footer{margin-top:60px}
 @media(max-width:1200px){.page-heading{align-items:start}.page-quick-actions{justify-content:flex-start}}
 @media(max-width:950px){.sidebar{display:none}.app-shell{display:block}.main-content{padding:0 20px 94px}.topbar{padding:20px 0 14px}.mobile-page-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;padding:8px 12px max(9px,env(safe-area-inset-bottom));border-top:1px solid #e3e7f0;box-shadow:0 -9px 25px rgba(40,50,88,.06);background:rgba(255,255,255,.98)}.mobile-page-nav a{display:grid;justify-items:center;gap:4px;text-align:center;text-decoration:none;border-radius:9px;color:#939cb1;padding:6px 0;font-size:10px;font-weight:850}.mobile-page-nav a>span{font-size:20px;line-height:1.3}.mobile-page-nav a.active{color:#4f63c1;background:#f0f3ff}.page-heading{margin:16px 0 22px}.page-heading h1{font-size:30px}.page-heading p{font-size:11px}.topic-panel{padding:17px 15px}.topic-chip-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}.topic-chip-row .category-button{flex:none}.topic-panel-heading{display:block}.topic-panel-heading>span{display:block;margin-top:4px}.practice-section .toolbar{display:block}.study-search-row{margin-top:11px}}
@@ -526,7 +527,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
             <details class="related-pattern" id="relatedPatternPanel" hidden><summary id="relatedPatternSummary">↔ 같은 패턴의 다른 주제 보기</summary><div id="relatedPatternContent"></div></details>
             <section class="review-verification" id="reviewVerification" aria-label="3일 연속 복습 확인" hidden><div class="review-verify-top"><div class="review-verify-heading"><strong>3일 연속 암기 확인</strong><span id="reviewVerifyStatus" aria-live="polite">0 / 3일</span></div><div class="review-verify-actions" role="group" aria-label="오늘의 복습 결과"><button id="reviewMarkO" type="button" aria-label="오늘 외웠음 O" aria-pressed="false">O</button><button id="reviewMarkX" type="button" aria-label="오늘 헷갈렸음 X" aria-pressed="false">X</button></div></div><div class="review-verify-bottom"><div class="review-verify-days" id="reviewVerifyDays" aria-label="연속 암기 확인 횟수"><span>1일</span><span>2일</span><span>3일</span></div><button id="reviewCompleteButton" type="button" hidden>✓ 복습 완료 · 목록에서 빼기</button></div><p class="review-verify-hint" id="reviewVerifyHint" aria-live="polite">하루에 O 한 번만 인정돼. X를 누르면 0일부터 다시 시작해.</p></section>
             <div class="card-maintain" hidden><button type="button" id="removeCardButton">학습 목록에서 제외</button></div>
-            <div class="deck-nav"><button id="prevButton" type="button" class="nav-button">← 이전 카드</button><span id="sessionStatus">천천히 말해도 괜찮아</span><button id="nextButton" type="button" class="nav-button next-button">다음 카드 →</button></div>
+            <div class="deck-nav"><button id="prevButton" type="button" class="nav-button" aria-label="이전 카드" title="이전 카드">❮ <span>이전</span></button><span id="sessionStatus">천천히 말해도 괜찮아</span><button id="nextButton" type="button" class="nav-button next-button" aria-label="다음 카드" title="다음 카드"><span>다음</span> ❯</button></div>
           </div>
           <div class="empty-state" id="emptyState" hidden><span>☻</span><h3>이 주제에 해당하는 문장이 없어</h3><p id="emptyText">다른 주제 또는 출처 필터를 선택해 봐.</p><button type="button" id="resetFilterButton" class="primary-btn">음악 문장으로 돌아가기 ↗</button></div>
         </section>
@@ -549,7 +550,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <div class="template-examples-head"><strong>같은 틀 · 주제별 예문 3개</strong><span>한국어 → 영어</span></div>
           <div id="templateExamples" class="template-examples"></div>
         </article>
-        <div class="template-nav"><button id="templatePrev" type="button">← 이전 패턴</button><button id="templateNext" type="button">다음 패턴 →</button></div>
+        <div class="template-nav"><button id="templatePrev" type="button" aria-label="이전 패턴" title="이전 패턴">❮</button><button id="templateNext" type="button" aria-label="다음 패턴" title="다음 패턴">❯</button></div>
         <p id="templateEmpty" class="template-empty" hidden>해당하는 템플릿이 없어. 검색어나 필터를 바꿔 봐.</p>
         <p class="template-source-note">출처: 사용자가 제공한 강지완오픽TV 이미지 71장. 일부 예문의 어색한 표현은 IM3 말하기에 맞게 다듬었고, 서베이 밖의 예시는 ‘선택 외 참고’로 구분했어. 공식 OPIc 기출 인증 문장은 아니야.</p>
       </section>
@@ -560,7 +561,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <div class="pdf-question-controls"><label>주제<select id="pdfQuestionCategory"></select></label><label>읽기 사이 간격<select id="pdfQuestionGap"><option value="0">0초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="10">10초</option></select></label><label>영어 읽기 속도<select id="pdfQuestionSpeed"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label></div>
           <div class="pdf-question-meta"><span id="pdfQuestionSource"></span><span id="pdfQuestionCounter"></span></div>
           <article class="pdf-question-card"><span class="eyebrow eyebrow-accent">ENGLISH QUESTION</span><p id="pdfQuestionEnglish" lang="en"></p><span class="eyebrow">한국어 뜻</span><p id="pdfQuestionKorean" lang="ko"></p></article>
-          <div class="pdf-question-actions"><button id="pdfQuestionPrev" type="button">← 이전</button><button id="pdfQuestionPlay" type="button">▶ 연속 재생</button><button id="pdfQuestionPause" type="button">⏸ 일시정지</button><button id="pdfQuestionStop" type="button">■ 정지</button><button id="pdfQuestionNext" type="button">다음 →</button></div>
+          <div class="pdf-question-actions"><button id="pdfQuestionPrev" type="button" aria-label="이전 질문" title="이전 질문">❮</button><button id="pdfQuestionPlay" type="button">▶ 연속 재생</button><button id="pdfQuestionPause" type="button">⏸ 일시정지</button><button id="pdfQuestionStop" type="button" aria-label="질문 듣기 정지" title="정지">■</button><button id="pdfQuestionNext" type="button" aria-label="다음 질문" title="다음 질문">❯</button></div>
           <p id="pdfQuestionStatus" role="status" aria-live="polite">질문을 선택한 뒤 재생할 수 있어.</p>
           <p class="pdf-question-note" style="font-size:12px;line-height:1.6;color:#75819e">선택한 서베이 주제와 자기소개·홀로 거주, 카페 질문을 모았습니다. 추가 문항은 기출 유형을 참고해 만든 연습 질문이며 실제 출제 문항으로 인증된 것은 아닙니다.</p>
         </div>
@@ -580,9 +581,9 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <div class="continuous-track"><span id="continuousFill"></span></div>
           <div class="continuous-sentence"><span id="continuousStage" class="continuous-stage">준비</span><p id="continuousKorean" class="continuous-ko"></p><p id="continuousEnglish" class="continuous-en"></p></div>
           <div class="continuous-controls" role="group" aria-label="연속 듣기 재생 조작">
-            <button id="continuousPrev" class="continuous-skip" type="button" aria-label="이전 문장">⏮ <span>이전</span></button>
+            <button id="continuousPrev" class="continuous-skip" type="button" aria-label="이전 문장">⏮ <span class="sr-only">이전</span></button>
             <button id="continuousToggle" class="continuous-main" type="button">▶ 전체 듣기 시작</button>
-            <button id="continuousNext" class="continuous-skip" type="button" aria-label="다음 문장"><span>다음</span> ⏭</button>
+            <button id="continuousNext" class="continuous-skip" type="button" aria-label="다음 문장"><span class="sr-only">다음</span> ⏭</button>
             <button id="continuousStop" class="continuous-stop" type="button" aria-label="연속 듣기 종료" disabled>■ 종료</button>
           </div>
           <div class="continuous-options"><div class="continuous-loop-settings"><label class="continuous-repeat"><input id="continuousRepeat" type="checkbox" /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count">목록 재생 횟수 <input id="continuousLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="전체 문장 목록 재생 횟수" value="1" /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">읽기 속도 <select id="continuousSpeed" aria-label="연속 듣기 속도"><option value="0.85">느리게</option><option value="1" selected>보통</option><option value="1.15">빠르게</option></select></label><label class="continuous-gap">기본 간격 <input id="continuousGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="전체 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap">영어 반복 간격 <input id="continuousRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="전체 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
@@ -591,17 +592,17 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <audio id="continuousAudio" preload="none" hidden></audio>
         </section>
         <section class="continuous-player review-listener" aria-labelledby="reviewListenHeading">
-          <div class="continuous-head"><div><span class="eyebrow eyebrow-accent">MY REVIEW LOOP</span><h2 id="reviewListenHeading">복습 문장 반복 듣기</h2><p>‘다시 보기’로 표시한 문장만 한국어 1회 → 영어 3회씩 반복해.</p></div><span class="continuous-count" id="reviewListenCounter">0 / 0</span></div>
+          <div class="continuous-head"><div><span class="eyebrow eyebrow-accent">MY REVIEW LOOP</span><h2 id="reviewListenHeading">복습 문장 반복 듣기</h2><p>‘다시 보기’로 표시한 문장을 선택한 방식에 따라 반복해.</p></div><span class="continuous-count" id="reviewListenCounter">0 / 0</span></div>
           <div class="continuous-track"><span id="reviewListenFill"></span></div>
           <div class="continuous-sentence" id="reviewListenSentence"><span id="reviewListenStage" class="continuous-stage">준비</span><p id="reviewListenKorean" class="continuous-ko"></p><p id="reviewListenEnglish" class="continuous-en"></p></div>
           <p id="reviewListenEmpty" class="review-listen-empty" hidden>복습할 문장이 없어. 학습 카드에서 ↺ ‘다시 보기’를 선택하면 여기에 나타나.</p>
           <div class="continuous-controls" role="group" aria-label="복습 문장 반복 듣기 조작">
-            <button id="reviewListenPrev" class="continuous-skip" type="button" aria-label="이전 복습 문장">⏮ <span>이전</span></button>
+            <button id="reviewListenPrev" class="continuous-skip" type="button" aria-label="이전 복습 문장">⏮ <span class="sr-only">이전</span></button>
             <button id="reviewListenToggle" class="continuous-main" type="button">▶ 복습 듣기 시작</button>
-            <button id="reviewListenNext" class="continuous-skip" type="button" aria-label="다음 복습 문장"><span>다음</span> ⏭</button>
+            <button id="reviewListenNext" class="continuous-skip" type="button" aria-label="다음 복습 문장"><span class="sr-only">다음</span> ⏭</button>
             <button id="reviewListenStop" class="continuous-stop" type="button" aria-label="복습 듣기 종료" disabled>■ 종료</button>
           </div>
-          <div class="review-restart-row"><button id="reviewListenRestart" type="button" aria-label="첫 복습 문장으로 돌아가기">⏮ 처음으로</button></div>
+          <div class="review-restart-row"><button id="reviewListenRestart" type="button" aria-label="첫 복습 문장으로 돌아가기" title="처음으로">⏮ 처음으로</button></div>
           <label class="continuous-repeat" style="display:inline-flex;margin-top:12px"><input id="reviewKeepAwake" type="checkbox" checked /> <span>재생 중 화면 켜짐 유지</span></label>
           <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option><option value="many">한 문장 많이 듣기</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label><label class="continuous-gap continuous-loop-count" id="reviewManyCountLabel" hidden>문장별 반복 횟수 <input id="reviewManyCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="한 문장 많이 듣기 문장별 반복 횟수" value="10" /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
           <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 선택한 문장을 계속 들어. 한 문장 많이 듣기: 문장마다 한국어 → 영어를 설정한 횟수만큼 듣고 다음 문장으로 넘어가. 화면 켜짐 유지는 자동 잠금을 방지하지만 수동 잠금이나 다른 앱 전환 후 음성 재생을 보장하지 않아.</p>
@@ -3533,6 +3534,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       continuous.pairPass=1;
     }
     // 개별 카드에서 재생 중이던 영어 음성을 먼저 중지합니다.
+    window.dispatchEvent(new Event('opic-continuous-start'));
     $('cardAudio').pause();
     cancelContinuousMedia();
     continuous.status='playing';
@@ -5049,7 +5051,7 @@ window.OPIC_PHOTO_QUESTIONS=[
     $('pdfQuestionCounter').textContent=`${index+1} / ${rows.length}`;save();}
   async function acquireWake(){try{if(navigator.wakeLock?.request)wakeLock=await navigator.wakeLock.request('screen')}catch{}}
   function releaseWake(){try{wakeLock?.release()}catch{}wakeLock=null}
-  function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionStatus').textContent=message}
+  function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionPause').textContent='⏸ 일시정지';$('pdfQuestionStatus').textContent=message}
   function speak(){if(!playing||paused)return;const q=list()[index];if(!q){stop();return}const current=token;
     const english=phase!=='ko';const lang=english?'en-US':'ko-KR';const utterance=new SpeechSynthesisUtterance(english?q.en:q.ko);
     utterance.lang=lang;utterance.rate=english?speed:1;utterance.onstart=()=>{if(current===token)$('pdfQuestionStatus').textContent=english?`영어 질문 ${phase==='en1'?1:2}/2 재생 중`:'한국어 뜻 재생 중'};
@@ -5059,16 +5061,17 @@ window.OPIC_PHOTO_QUESTIONS=[
     };window.speechSynthesis.speak(utterance);
   }
   function advance(){if(phase==='en1')phase='en2';else if(phase==='en2')phase='ko';else {phase='en1';index=(index+1)%list().length;render()}speak()}
-  function play(){if(playing&&paused){paused=false;window.speechSynthesis?.resume();$('pdfQuestionStatus').textContent='재생을 계속해.';if(waiting){waiting=false;advance()}return}
+  function play(){if(playing&&paused){paused=false;token++;acquireWake();$('pdfQuestionPause').textContent='⏸ 일시정지';$('pdfQuestionStatus').textContent='현재 질문을 다시 읽어 줄게.';speak();return}
     if(playing)return;
     // Existing study narration owns the same speech synthesizer.
     const existingStop=$('reviewListenStop');if(existingStop&&!existingStop.disabled)existingStop.click();
     const fullStop=$('continuousStop');if(fullStop&&!fullStop.disabled)fullStop.click();
-    window.speechSynthesis?.cancel();token++;playing=true;paused=false;phase='en1';acquireWake();speak();}
+    $('cardAudio')?.pause();window.speechSynthesis?.cancel();token++;playing=true;paused=false;phase='en1';acquireWake();speak();}
   function move(step){const wasPlaying=playing;stop();index=(index+step+list().length)%list().length;render();if(wasPlaying)play()}
   $('pdfQuestionPlay').addEventListener('click',play);
-  $('pdfQuestionPause').addEventListener('click',()=>{if(!playing)return;if(paused){play();return}paused=true;clearTimeout(timer);timer=null;window.speechSynthesis?.pause();$('pdfQuestionStatus').textContent='일시정지했어.'});
+  $('pdfQuestionPause').addEventListener('click',()=>{if(!playing)return;if(paused){play();return}paused=true;token++;clearTimeout(timer);timer=null;waiting=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionPause').textContent='▶ 이어 듣기';$('pdfQuestionStatus').textContent='일시정지했어.'});
   $('pdfQuestionStop').addEventListener('click',()=>stop());
+  window.addEventListener('opic-continuous-start',()=>{if(playing)stop('복습·전체 듣기를 시작해서 질문 재생을 정지했어.')});
   $('pdfQuestionPrev').addEventListener('click',()=>move(-1));$('pdfQuestionNext').addEventListener('click',()=>move(1));
   select.addEventListener('change',()=>{stop();category=select.value;index=0;render()});
   $('pdfQuestionGap').addEventListener('change',e=>{gap=Number(e.target.value);save()});
