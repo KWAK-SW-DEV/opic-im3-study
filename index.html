@@ -227,6 +227,7 @@ html:not(.opic-locked) .opic-entry-gate{display:none!important}
 .review-listen-options .continuous-timing{justify-content:flex-end}
 .review-restart-row{display:flex;justify-content:flex-end;margin-top:8px}.review-restart-row button{min-height:44px;padding:8px 15px;border:1px solid #c9e5dc;border-radius:11px;background:#fff;color:#247d68;font-size:12px;font-weight:850;cursor:pointer}.review-restart-row button:disabled{opacity:.42;cursor:not-allowed}
 .pdf-question-actions #pdfQuestionPrev,.pdf-question-actions #pdfQuestionNext,.pdf-question-actions #pdfQuestionStop{width:44px;padding:9px 0;font-size:18px;flex:none}.template-nav button{flex:0 0 52px;font-size:21px}.continuous-skip{min-width:44px;font-size:17px!important}.pdf-question-actions button:focus-visible,.template-nav button:focus-visible,.continuous-controls button:focus-visible{outline:3px solid #9ca9ff;outline-offset:2px}
+.question-answer-editor{margin-top:18px;padding:18px;border:1px solid #dce6f4;border-radius:14px;background:#f8fbff}.question-answer-editor>label{display:block;margin-bottom:9px;color:#435677;font-size:14px;font-weight:850}.question-answer-editor textarea{display:block;width:100%;min-height:125px;padding:12px;border:1px solid #cdd8ed;border-radius:10px;background:#fff;color:#243456;font:inherit;line-height:1.65;resize:vertical}.question-answer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.question-answer-actions button,.question-answer-import{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;border:1px solid #bfcde9;border-radius:9px;background:#fff;color:#4b60a3;font-size:12px;font-weight:800;cursor:pointer}.question-answer-actions #pdfAnswerSave{background:#5168cf;border-color:#5168cf;color:#fff}.question-answer-help,#pdfAnswerStatus,#pdfAnswerEnglishPanel>p:last-child{font-size:11px;line-height:1.6;color:#6d7d9b}.question-answer-help{margin:10px 0 0}#pdfAnswerStatus{min-height:17px;margin:9px 0}#pdfAnswerEnglishPanel{padding:13px;border-radius:10px;background:#fff}#pdfAnswerEnglishPanel strong{font-size:12px;color:#40578e}#pdfAnswerEnglish{white-space:pre-wrap;line-height:1.7;color:#253e6c}@media(max-width:640px){.question-answer-editor{padding:14px}.question-answer-actions>*{flex:1 1 140px}}
 .footer{margin-top:60px}
 @media(max-width:1200px){.page-heading{align-items:start}.page-quick-actions{justify-content:flex-start}}
 @media(max-width:950px){.sidebar{display:none}.app-shell{display:block}.main-content{padding:0 20px 94px}.topbar{padding:20px 0 14px}.mobile-page-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;padding:8px 12px max(9px,env(safe-area-inset-bottom));border-top:1px solid #e3e7f0;box-shadow:0 -9px 25px rgba(40,50,88,.06);background:rgba(255,255,255,.98)}.mobile-page-nav a{display:grid;justify-items:center;gap:4px;text-align:center;text-decoration:none;border-radius:9px;color:#939cb1;padding:6px 0;font-size:10px;font-weight:850}.mobile-page-nav a>span{font-size:20px;line-height:1.3}.mobile-page-nav a.active{color:#4f63c1;background:#f0f3ff}.page-heading{margin:16px 0 22px}.page-heading h1{font-size:30px}.page-heading p{font-size:11px}.topic-panel{padding:17px 15px}.topic-chip-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}.topic-chip-row .category-button{flex:none}.topic-panel-heading{display:block}.topic-panel-heading>span{display:block;margin-top:4px}.practice-section .toolbar{display:block}.study-search-row{margin-top:11px}}
@@ -561,6 +562,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <div class="pdf-question-controls"><label>주제<select id="pdfQuestionCategory"></select></label><label>읽기 사이 간격<select id="pdfQuestionGap"><option value="0">0초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="10">10초</option></select></label><label>영어 읽기 속도<select id="pdfQuestionSpeed"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label></div>
           <div class="pdf-question-meta"><span id="pdfQuestionSource"></span><span id="pdfQuestionCounter"></span></div>
           <article class="pdf-question-card"><span class="eyebrow eyebrow-accent">ENGLISH QUESTION</span><p id="pdfQuestionEnglish" lang="en"></p><span class="eyebrow">한국어 뜻</span><p id="pdfQuestionKorean" lang="ko"></p></article>
+          <section class="question-answer-editor" aria-label="내 질문 답변"><label for="pdfAnswerKorean">내 한국어 답변</label><textarea id="pdfAnswerKorean" rows="5" maxlength="5000" placeholder="이 질문에 대한 내 이야기를 한국어로 적어 주세요. 입력 내용은 이 브라우저에 자동 저장됩니다."></textarea><div class="question-answer-actions"><button id="pdfAnswerSave" type="button">✓ 답변 저장</button><button id="pdfAnswerExport" type="button">↓ 영문화 요청 파일 받기</button><label class="question-answer-import">↑ 영문 답변 가져오기<input id="pdfAnswerImport" type="file" accept="application/json,.json" hidden /></label></div><p id="pdfAnswerStatus" role="status" aria-live="polite"></p><div id="pdfAnswerEnglishPanel" hidden><strong>완성된 영어 답변</strong><p id="pdfAnswerEnglish" lang="en"></p><p>학습 탭의 ‘질문 답변 집중’에서 문장별로 연습할 수 있습니다.</p></div><p class="question-answer-help">답변은 기기에 저장됩니다. 영문화가 필요하면 요청 파일을 이 대화에 첨부해 주세요. 완성된 파일을 가져오면 집중 학습 카드가 추가됩니다.</p></section>
           <div class="pdf-question-actions"><button id="pdfQuestionPrev" type="button" aria-label="이전 질문" title="이전 질문">❮</button><button id="pdfQuestionPlay" type="button">▶ 연속 재생</button><button id="pdfQuestionPause" type="button">⏸ 일시정지</button><button id="pdfQuestionStop" type="button" aria-label="질문 듣기 정지" title="정지">■</button><button id="pdfQuestionNext" type="button" aria-label="다음 질문" title="다음 질문">❯</button></div>
           <p id="pdfQuestionStatus" role="status" aria-live="polite">질문을 선택한 뒤 재생할 수 있어.</p>
           <p class="pdf-question-note" style="font-size:12px;line-height:1.6;color:#75819e">선택한 서베이 주제와 자기소개·홀로 거주, 카페 질문을 모았습니다. 추가 문항은 기출 유형을 참고해 만든 연습 질문이며 실제 출제 문항으로 인증된 것은 아닙니다.</p>
@@ -1275,6 +1277,7 @@ window.OPIC_PATTERNS.push(
  */
 window.OPIC_CATEGORIES = [
   {id:'all',name:'전체 문장',number:'전체',group:'focus'},
+  {id:'qa-focus',name:'질문 답변 집중',number:'❓',group:'focus'},
   {id:'intro',name:'자기소개·현재 상황',number:'01',group:'survey'},
   {id:'home',name:'집·홀로 거주',number:'02',group:'survey'},
   {id:'movie',name:'영화',number:'03',group:'survey'},
@@ -2848,7 +2851,19 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     if(existingEnglish.has(key)) return false;
     existingEnglish.add(key);return true;
   });
-  const baseCards=[...builtInCards,...templateCards,...pdfCards];
+  const answerStoreKey='opic-im3-question-answers-v1';
+  let savedAnswers={};
+  try {savedAnswers=JSON.parse(localStorage.getItem(answerStoreKey)||'{}')||{}} catch {}
+  const answerFocusCards=Object.entries(savedAnswers.translations||{}).slice(0,300).flatMap(([questionId,answer])=>{
+    if (!/^(?:qpdf|qsurvey|qphoto|qrecent)-\d{3}$/.test(questionId) || !Array.isArray(answer?.sentences) || savedAnswers.drafts?.[questionId]?.ko!==answer.koreanAnswer) return [];
+    return answer.sentences.slice(0,30).flatMap((sentence,index)=>{
+      if (typeof sentence?.ko!=='string' || typeof sentence?.en!=='string') return [];
+      const ko=sentence.ko.trim().slice(0,240),en=sentence.en.trim().slice(0,350);
+      if (!ko || !/[a-z]/i.test(en)) return [];
+      return [{id:`qa-${questionId}-${String(index+1).padStart(2,'0')}`,category:'qa-focus',topics:['qa-focus'],kind:'core',topic:'질문 답변',surveyTopic:null,priority:false,origin:'question-answer',source:`질문 답변 · ${questionId}${sentence.sourceCardId?' · 학습 문장 활용':''}`,fit:'survey',ko,en}];
+    });
+  });
+  const baseCards=[...builtInCards,...templateCards,...pdfCards,...answerFocusCards];
   const baseCardById=new Map(baseCards.map(card=>[card.id,card]));
   const storeKey = 'opic-im3-playbook-v1';
   function readSaved() {
@@ -2865,7 +2880,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     const cleaned=Object.create(null);
     if (!raw || typeof raw!=='object' || Array.isArray(raw)) return cleaned;
     for (const [id,row] of Object.entries(raw).slice(0,2000)) {
-      if (!/^(?:p\d{1,3}-(?:core|v\d+)|t\d{2}-e[123]|pdf11367-\d{3}|custom-[\w-]{5,90})$/.test(id) || !row || typeof row!=='object') continue;
+      if (!/^(?:p\d{1,3}-(?:core|v\d+)|t\d{2}-e[123]|pdf11367-\d{3}|qa-(?:qpdf|qsurvey|qphoto|qrecent)-\d{3}-\d{2}|custom-[\w-]{5,90})$/.test(id) || !row || typeof row!=='object') continue;
       if (dayOrdinal(row.lastDay)===null || !['O','X'].includes(row.lastResult)) continue;
       const streak=row.lastResult==='X'?0:(Number.isInteger(row.streak)?Math.max(1,Math.min(3,row.streak)):1);
       cleaned[id]={lastDay:row.lastDay,lastResult:row.lastResult,streak,ready:streak===3 && row.ready===true};
@@ -3083,6 +3098,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     renderCategories();
     $('topicSelect').addEventListener('change', event => {
       state.category = event.target.value;
+      if (state.category==='qa-focus') {state.sourceFilter='all';state.mode='all';state.query='';$('searchInput').value='';}
       if (state.mode === 'priority' && state.category!=='all' && !cards.some(card=>card.priority && card.topics.includes(state.category))) state.mode='all';
       state.index = 0; state.revealed = false;
       refresh();
@@ -3155,7 +3171,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       'p52-core','p52-v1','p52-v2','p53-core','p53-v1','p67-core','p68-core',
       'p68-v2','p69-core','p69-v1','p70-v2','p73-v1','p77-v1','p79-core','p79-v1'
     ]);
-    return ['custom','template','notes','pdf'].includes(card.origin) || card.id==='p59-core' ||
+    return ['custom','template','notes','pdf','question-answer'].includes(card.origin) || card.id==='p59-core' ||
       revisedCards.has(card.id) ||
       (!!state.overrides[card.id] && card.en!==baseCardById.get(card.id)?.en);
   }
@@ -4126,7 +4142,10 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       $('saveStatus').textContent='백업할 학습 기록을 읽을 수 없어.';
       return;
     }
-    const url = URL.createObjectURL(new Blob([payload],{type:'application/json'}));
+    const questionAnswers=localStorage.getItem(answerStoreKey);
+    const backup={...JSON.parse(payload)};
+    if(questionAnswers) {try {backup.questionAnswers=JSON.parse(questionAnswers)} catch { /* 기존 학습 백업은 그대로 내보냅니다. */ }}
+    const url = URL.createObjectURL(new Blob([JSON.stringify(backup)],{type:'application/json'}));
     const link = document.createElement('a');
     link.href=url; link.download=`opic-im3-backup-${dateStamp()}.json`;
     document.body.appendChild(link);link.click();link.remove();
@@ -4139,11 +4158,11 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     event.target.value='';
     if (!file) return;
     if (recordingRecorder) {window.alert('녹음을 종료한 뒤 백업을 가져와 줘.');return;}
-    if (file.size > 2000000) {window.alert('2MB 이하의 학습 백업 JSON 파일만 사용할 수 있어.');return;}
+    if (file.size > 8000000) {window.alert('8MB 이하의 학습 백업 JSON 파일만 사용할 수 있어.');return;}
     try {
       const data=JSON.parse(await file.text());
       if (!data || !Array.isArray(data.known) || !Array.isArray(data.review) || !Array.isArray(data.saved)) throw new Error('올바른 학습 백업 형식이 아니야.');
-      if (!window.confirm('현재 이 브라우저의 학습 진행과 직접 추가한 문장을 백업 내용으로 바꿀까? (녹음은 그대로 유지돼.)')) return;
+      if (!window.confirm('현재 이 브라우저의 학습 진행과 직접 추가한 문장을 백업 내용으로 바꿀까? 질문 답변이 백업에 포함되어 있으면 함께 복원해. (녹음은 그대로 유지돼.)')) return;
       stopContinuous(continuous.playlist);
       state.custom=Array.isArray(data.custom)?[...new Map(data.custom.slice(0,1000).map(cleanCustom).filter(Boolean).map(x=>[x.id,x])).values()]:[];
       state.known=new Set(data.known.filter(x=>typeof x==='string'));
@@ -4196,6 +4215,10 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       $('templateSearch').value=state.templateView.query;
       clearCustomForm();refresh();renderContinuous();
       renderTemplates();
+      if(data.questionAnswers&&typeof data.questionAnswers==='object'&&!Array.isArray(data.questionAnswers)&&data.questionAnswers.drafts&&typeof data.questionAnswers.drafts==='object'&&data.questionAnswers.translations&&typeof data.questionAnswers.translations==='object'){
+        localStorage.setItem(answerStoreKey,JSON.stringify(data.questionAnswers));
+        window.location.reload();return;
+      }
       $('saveStatus').textContent='백업을 가져왔어. 현재 진행 상태를 복원했어.';
     } catch(error) {
       window.alert(`백업을 불러오지 못했어: ${error.message}`);
@@ -5030,6 +5053,16 @@ window.OPIC_PHOTO_QUESTIONS=[
   const allowed=new Set(['intro','home','movie','music','park','walk','domestic','overseas','beach','performance','concert','camping','swimming','cafe']);
   const excluded=new Set(['qpdf-016','qpdf-042','qpdf-059','qpdf-098','qpdf-099','qpdf-100','qpdf-126','qpdf-127','qpdf-130','qpdf-138']);
   const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[]),...(window.OPIC_PHOTO_QUESTIONS||[]),...(window.OPIC_RECENT_QUESTIONS||[])];
+  const questionById=new Map(questions.map(q=>[q.id,q]));
+  const answerStoreKey='opic-im3-question-answers-v1';
+  let answerState={drafts:{},translations:{}};
+  try {const stored=JSON.parse(localStorage.getItem(answerStoreKey)||'{}');if(stored&&typeof stored==='object')answerState={drafts:stored.drafts&&typeof stored.drafts==='object'?stored.drafts:{},translations:stored.translations&&typeof stored.translations==='object'?stored.translations:{}}}catch{}
+  let answerSaveTimer=null;
+  function saveAnswers(){clearTimeout(answerSaveTimer);answerSaveTimer=null;try{localStorage.setItem(answerStoreKey,JSON.stringify(answerState));return true}catch{$('pdfAnswerStatus').textContent='저장 공간이 부족해 답변을 저장하지 못했습니다. 답변을 복사해 보관해 주세요.';return false}}
+  function updateDraft(id,value){if(!id)return;answerState.drafts[id]={ko:value.slice(0,5000),updatedAt:new Date().toISOString()};clearTimeout(answerSaveTimer);answerSaveTimer=setTimeout(()=>{if(saveAnswers())$('pdfAnswerStatus').textContent='이 기기에 자동 저장했습니다.'},350)}
+  function renderAnswer(q){$('pdfAnswerKorean').value=answerState.drafts[q.id]?.ko||'';const translated=answerState.translations[q.id];const current=!!translated&&translated.koreanAnswer===$('pdfAnswerKorean').value;$('pdfAnswerEnglishPanel').hidden=!current;if(current)$('pdfAnswerEnglish').textContent=translated.englishAnswer;$('pdfAnswerStatus').textContent=translated&&!current?'한국어 답변이 바뀌었습니다. 새 영문화 요청 파일을 받아 주세요.':''}
+  function downloadAnswerDrafts(){saveAnswers();const answers=questions.filter(q=>answerState.drafts[q.id]?.ko?.trim()).map(q=>({questionId:q.id,category:q.category,questionEnglish:q.en,questionKorean:q.ko,koreanAnswer:answerState.drafts[q.id].ko.trim(),updatedAt:answerState.drafts[q.id].updatedAt}));if(!answers.length){$('pdfAnswerStatus').textContent='먼저 한국어 답변을 한 개 이상 작성해 주세요.';return}const blob=new Blob([JSON.stringify({format:'opic-im3-answer-request',version:1,answers},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='opic-question-answer-request.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('pdfAnswerStatus').textContent=`영문화 요청 파일에 답변 ${answers.length}개를 담았습니다. 이 대화에 첨부해 주세요.`}
+  async function importTranslatedAnswers(file){if(!file)return;try{if(file.size>2_000_000)throw Error('파일 크기가 너무 큽니다.');const data=JSON.parse(await file.text());if(data.format!=='opic-im3-translated-answers'||data.version!==1||!Array.isArray(data.answers)||data.answers.length>300)throw Error('영문 답변 파일 형식이 맞지 않습니다.');const incoming={...answerState.translations},drafts={...answerState.drafts};let count=0;for(const row of data.answers){if(!row||!questionById.has(row.questionId)||typeof row.koreanAnswer!=='string'||typeof row.englishAnswer!=='string'||!Array.isArray(row.sentences)||row.sentences.length>30)throw Error('질문 ID 또는 문장 데이터가 올바르지 않습니다.');if(row.koreanAnswer.length>5000||row.englishAnswer.length>12000)throw Error('답변 길이 제한을 초과했습니다.');if(drafts[row.questionId]?.ko && drafts[row.questionId].ko!==row.koreanAnswer)throw Error('저장된 한국어 답변과 다른 파일입니다. 최신 답변을 다시 영문화해 주세요.');const sentences=row.sentences.map(item=>{if(typeof item?.ko!=='string'||typeof item?.en!=='string'||!item.ko.trim()||!/[a-z]/i.test(item.en)||item.ko.length>240||item.en.length>350)throw Error('문장 형식이 올바르지 않습니다.');return {ko:item.ko.trim(),en:item.en.trim(),sourceCardId:typeof item.sourceCardId==='string'?item.sourceCardId.slice(0,90):''}});incoming[row.questionId]={koreanAnswer:row.koreanAnswer,englishAnswer:row.englishAnswer,sentences};if(!drafts[row.questionId])drafts[row.questionId]={ko:row.koreanAnswer,updatedAt:new Date().toISOString()};count++}if(!count)throw Error('가져올 답변이 없습니다.');answerState.translations=incoming;answerState.drafts=drafts;if(!saveAnswers())return;$('pdfAnswerStatus').textContent=`영문 답변 ${count}개를 가져왔습니다. 집중 학습 카드를 불러오고 있습니다.`;window.location.reload()}catch(error){$('pdfAnswerStatus').textContent=`가져오기 실패: ${error.message}`}}
   const $=id=>document.getElementById(id), storeKey='opic-im3-pdf-questions-v1';
   const categories=window.OPIC_CATEGORIES||[];
   const label=id=>({'performance':'공연 보기','concert':'콘서트 보기','camping':'캠핑하기','swimming':'수영','walk':'걷기·조깅','beach':'해변 가기','overseas':'해외여행'}[id]||categories.find(item=>item.id===id)?.name||id);
@@ -5048,7 +5081,7 @@ window.OPIC_PHOTO_QUESTIONS=[
   function render(){const rows=list();index=Math.max(0,Math.min(index,rows.length-1));const q=rows[index];if(!q)return;
     $('pdfQuestionEnglish').textContent=q.en;$('pdfQuestionKorean').textContent=q.ko;
     $('pdfQuestionSource').textContent=q.source+' · '+label(q.category);
-    $('pdfQuestionCounter').textContent=`${index+1} / ${rows.length}`;save();}
+    $('pdfQuestionCounter').textContent=`${index+1} / ${rows.length}`;renderAnswer(q);save();}
   async function acquireWake(){try{if(navigator.wakeLock?.request)wakeLock=await navigator.wakeLock.request('screen')}catch{}}
   function releaseWake(){try{wakeLock?.release()}catch{}wakeLock=null}
   function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionPause').textContent='⏸ 일시정지';$('pdfQuestionStatus').textContent=message}
@@ -5073,13 +5106,17 @@ window.OPIC_PHOTO_QUESTIONS=[
   $('pdfQuestionStop').addEventListener('click',()=>stop());
   window.addEventListener('opic-continuous-start',()=>{if(playing)stop('복습·전체 듣기를 시작해서 질문 재생을 정지했어.')});
   $('pdfQuestionPrev').addEventListener('click',()=>move(-1));$('pdfQuestionNext').addEventListener('click',()=>move(1));
+  $('pdfAnswerKorean').addEventListener('input',event=>{const q=list()[index];if(!q)return;updateDraft(q.id,event.target.value);const translated=answerState.translations[q.id];$('pdfAnswerEnglishPanel').hidden=!translated||translated.koreanAnswer!==event.target.value;$('pdfAnswerStatus').textContent=translated&&translated.koreanAnswer!==event.target.value?'답변을 수정했습니다. 다시 영문화해 주세요.':'입력 중 · 자동 저장됩니다.'});
+  $('pdfAnswerSave').addEventListener('click',()=>{$('pdfAnswerStatus').textContent=saveAnswers()?'이 기기에 답변을 저장했습니다.':'저장에 실패했습니다.'});
+  $('pdfAnswerExport').addEventListener('click',downloadAnswerDrafts);
+  $('pdfAnswerImport').addEventListener('change',event=>{void importTranslatedAnswers(event.target.files?.[0]);event.target.value=''});
   select.addEventListener('change',()=>{stop();category=select.value;index=0;render()});
   $('pdfQuestionGap').addEventListener('change',e=>{gap=Number(e.target.value);save()});
   $('pdfQuestionSpeed').addEventListener('change',e=>{speed=Number(e.target.value);save()});
   const scriptsSelect=$('pdfScriptSelect');scripts.forEach((item,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`${label(item.category)} · ${item.source}`;scriptsSelect.append(opt)});
   function showScript(){const item=scripts[Number(scriptsSelect.value)];if(!item)return;$('pdfScriptSource').textContent=item.source;$('pdfScriptText').textContent=item.en}
   scriptsSelect.addEventListener('change',showScript);showScript();render();
-  window.addEventListener('beforeunload',()=>{if(playing)stop()});
+  window.addEventListener('beforeunload',()=>{if(answerSaveTimer)saveAnswers();if(playing)stop()});
 })();
 </script>
 </body>
