@@ -219,7 +219,7 @@ html:not(.opic-locked) .opic-entry-gate{display:none!important}
 .continuous-track{height:5px;border-radius:10px;background:#e9edf8;overflow:hidden;margin:19px 0}.continuous-track>span{display:block;width:0;height:100%;background:#6077dd;transition:width .25s}
 .continuous-sentence{min-height:146px;padding:18px;border-radius:13px;background:#f7f8fe;border:1px solid #e9edf8}.continuous-stage{display:inline-block;padding:4px 9px;border-radius:99px;background:#e8eefd;color:#4d62b5;font-size:11px;font-weight:900}.continuous-stage[data-lang="ko"]{background:#fff1df;color:#945919}.continuous-stage[data-lang="en"]{background:#e9efff;color:#4c62c4}.continuous-ko,.continuous-en{margin:12px 0 0;line-height:1.6;overflow-wrap:anywhere}.continuous-ko{color:#263657;font-size:17px;font-weight:850}.continuous-en{color:#536ac0;font-size:15px;font-weight:750}
 .continuous-controls{display:grid;grid-template-columns:auto 1fr auto auto;gap:9px;margin-top:16px}.continuous-controls button{min-height:45px;border-radius:11px;font-size:12px;font-weight:850;cursor:pointer}.continuous-main{padding:10px 15px;border:1px solid #4c60b9;background:#5267cc;color:#fff;box-shadow:0 5px 15px rgba(70,91,184,.14)}.continuous-skip,.continuous-stop{padding:9px 13px;border:1px solid #d9e0f0;background:#fff;color:#566892}.continuous-stop{color:#9a5b67;border-color:#eddfe0}.continuous-controls button:disabled{opacity:.42;cursor:not-allowed}.continuous-controls button:focus-visible,.continuous-options select:focus-visible,.continuous-options input:focus-visible{outline:3px solid #9dacfb;outline-offset:2px}
-.continuous-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}.continuous-repeat{display:inline-flex;align-items:center;gap:8px;color:#566582;font-size:13px;font-weight:850;cursor:pointer}.continuous-repeat input{width:17px;height:17px;accent-color:#5368d0}.continuous-timing{display:flex;align-items:center;flex-wrap:wrap;gap:11px 15px}.continuous-speed,.continuous-gap{display:inline-flex;align-items:center;gap:7px;color:#71809a;font-size:12px;font-weight:800;white-space:nowrap}.continuous-speed select,.continuous-gap input{min-height:38px;padding:8px;border:1px solid #dde3f0;border-radius:8px;background:#fff;color:#4b5f94;font-size:13px}.continuous-gap input{width:63px;text-align:center;font-variant-numeric:tabular-nums}.continuous-hint{margin:10px 0 0;color:#8591a5;font-size:11px;line-height:1.6}.continuous-status{margin:11px 0 0;min-height:18px;color:#697a99;font-size:12px;line-height:1.5}
+.continuous-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}.continuous-repeat{display:inline-flex;align-items:center;gap:8px;color:#566582;font-size:13px;font-weight:850;cursor:pointer}.continuous-repeat input{width:17px;height:17px;accent-color:#5368d0}.continuous-timing{display:flex;align-items:center;flex-wrap:wrap;gap:11px 15px}.continuous-speed,.continuous-gap[hidden]{display:none!important}.continuous-gap{display:inline-flex;align-items:center;gap:7px;color:#71809a;font-size:12px;font-weight:800;white-space:nowrap}.continuous-speed select,.continuous-gap input{min-height:38px;padding:8px;border:1px solid #dde3f0;border-radius:8px;background:#fff;color:#4b5f94;font-size:13px}.continuous-gap input{width:63px;text-align:center;font-variant-numeric:tabular-nums}.continuous-hint{margin:10px 0 0;color:#8591a5;font-size:11px;line-height:1.6}.continuous-status{margin:11px 0 0;min-height:18px;color:#697a99;font-size:12px;line-height:1.5}
 .review-listener{border-color:#c9e5dc;background:linear-gradient(155deg,#fff 60%,#f0faf6)}.review-listener .continuous-head .eyebrow{color:#23836a}.review-listener .continuous-count{color:#24816b}.review-listener .continuous-track>span{background:#31a487}.review-listener .continuous-main{background:#258b75;border-color:#1f7968;box-shadow:0 5px 15px rgba(25,122,98,.12)}.review-listen-options{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.review-listen-options>span{color:#81908b;font-size:11px}.review-listen-empty{margin:12px 0 0;padding:13px 15px;border-radius:10px;background:#f3faf7;color:#527565;font-size:12px;line-height:1.6}.review-listen-empty[hidden]{display:none}
 .continuous-loop-settings{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px}
 .continuous-loop-count input:disabled{opacity:.45;background:#eef0f4}
@@ -603,8 +603,8 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           </div>
           <div class="review-restart-row"><button id="reviewListenRestart" type="button" aria-label="첫 복습 문장으로 돌아가기">⏮ 처음으로</button></div>
           <label class="continuous-repeat" style="display:inline-flex;margin-top:12px"><input id="reviewKeepAwake" type="checkbox" checked /> <span>재생 중 화면 켜짐 유지</span></label>
-          <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option><option value="many">한 문장 많이 듣기</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
-          <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 선택한 문장을 계속 들어. 한 문장 많이 듣기: 문장마다 한국어 → 영어를 10회 듣고 다음 문장으로 넘어가. 화면 켜짐 유지는 자동 잠금을 방지하지만 수동 잠금이나 다른 앱 전환 후 음성 재생을 보장하지 않아.</p>
+          <div class="review-listen-options"><div class="continuous-loop-settings"><label class="continuous-speed">반복 모드 <select id="reviewListenMode" aria-label="복습 반복 모드"><option value="all">전체 문장 반복</option><option value="single">한 문장 반복</option><option value="many">한 문장 많이 듣기</option></select></label><label class="continuous-repeat"><input id="reviewListenRepeat" type="checkbox" checked /> <span>♾ 무한 반복</span></label><label class="continuous-gap continuous-loop-count"><span id="reviewListenCountLabel">목록 재생 횟수</span> <input id="reviewListenLoopCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="복습 반복 횟수" value="1" disabled /><span>회</span></label><label class="continuous-gap continuous-loop-count" id="reviewManyCountLabel" hidden>문장별 반복 횟수 <input id="reviewManyCount" type="number" min="1" max="99" step="1" inputmode="numeric" aria-label="한 문장 많이 듣기 문장별 반복 횟수" value="10" /><span>회</span></label></div><div class="continuous-timing"><label class="continuous-speed">영어 속도 <select id="reviewListenSpeed" aria-label="복습 듣기 영어 읽기 속도"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="continuous-gap">기본 간격 <input id="reviewListenGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 한국어와 영어, 다음 문장 사이 간격 초" value="0" /><span>초</span></label><label class="continuous-gap continuous-repeat-gap" id="reviewRepeatGapLabel">영어 반복 간격 <input id="reviewListenRepeatGapSeconds" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="복습 듣기 영어 세 번 반복하는 사이 간격 초" value="2" /><span>초</span></label></div></div>
+          <p id="reviewListenHint" class="continuous-hint">전체 문장 반복: 한국어 1회 → 영어 3회 → 다음 문장. 한 문장 반복: 선택한 문장을 계속 들어. 한 문장 많이 듣기: 문장마다 한국어 → 영어를 설정한 횟수만큼 듣고 다음 문장으로 넘어가. 화면 켜짐 유지는 자동 잠금을 방지하지만 수동 잠금이나 다른 앱 전환 후 음성 재생을 보장하지 않아.</p>
           <p id="reviewListenStatus" class="continuous-status" role="status" aria-live="polite">복습 듣기를 누르면 체크한 문장만 반복해서 읽어 줘.</p>
         </section>
         <section class="stats" aria-label="학습 현황"><div class="stat"><span>학습 중인 카드</span><strong id="totalCount">—</strong><small>제외한 문장 제외</small></div><div class="stat"><span>외운 문장</span><strong id="masteredCount">0</strong><small>내가 말할 수 있는 문장</small></div><div class="stat"><span>다시 복습</span><strong id="reviewCount">0</strong><small>헷갈리는 문장</small></div><div class="stat stat-progress"><span>전체 진행률</span><strong id="progressPercent">0%</strong><div class="overall-progress"><span id="overallProgressFill"></span></div></div></section>
@@ -2929,6 +2929,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       repeatCount:Number.isInteger(Number(old.listen?.repeatCount)) && Number(old.listen?.repeatCount)>=1 && Number(old.listen?.repeatCount)<=99 ? Number(old.listen.repeatCount) : 1,
       reviewRepeatCount:Number.isInteger(Number(old.listen?.reviewRepeatCount)) && Number(old.listen?.reviewRepeatCount)>=1 && Number(old.listen?.reviewRepeatCount)<=99 ? Number(old.listen.reviewRepeatCount) : 1,
       reviewMode:['single','many'].includes(old.listen?.reviewMode)?old.listen.reviewMode:'all',
+      reviewManyCount:Number.isInteger(Number(old.listen?.reviewManyCount)) && Number(old.listen?.reviewManyCount)>=1 && Number(old.listen?.reviewManyCount)<=99 ? Number(old.listen.reviewManyCount) : 10,
       reviewKeepAwake:old.listen?.reviewKeepAwake!==false,
       reviewSpeed:[0.75,0.85,1,1.15,1.25].includes(Number(old.listen?.reviewSpeed)) ? Number(old.listen.reviewSpeed) : 1,
       speed:[0.85,1,1.15].includes(Number(old.listen?.speed)) ? Number(old.listen.speed) : 1,
@@ -3052,7 +3053,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     try {
       localStorage.setItem(storeKey, JSON.stringify({
         schema:4, visibilityFixV1:true, known:[...state.known], review:[...state.review], reviewChecks:state.reviewChecks,overrides:state.overrides,saved:[...state.saved], voiceKey:state.voiceKey,
-        listen:{index:state.listen.index,reviewIndex:state.listen.reviewIndex,repeat:state.listen.repeat,reviewRepeat:state.listen.reviewRepeat,repeatCount:state.listen.repeatCount,reviewRepeatCount:state.listen.reviewRepeatCount,reviewMode:state.listen.reviewMode,reviewKeepAwake:state.listen.reviewKeepAwake,reviewSpeed:state.listen.reviewSpeed,speed:state.listen.speed,gapSeconds:state.listen.gapSeconds,repeatGapSeconds:state.listen.repeatGapSeconds,reviewGapSeconds:state.listen.reviewGapSeconds,reviewRepeatGapSeconds:state.listen.reviewRepeatGapSeconds},
+        listen:{index:state.listen.index,reviewIndex:state.listen.reviewIndex,repeat:state.listen.repeat,reviewRepeat:state.listen.reviewRepeat,repeatCount:state.listen.repeatCount,reviewRepeatCount:state.listen.reviewRepeatCount,reviewMode:state.listen.reviewMode,reviewManyCount:state.listen.reviewManyCount,reviewKeepAwake:state.listen.reviewKeepAwake,reviewSpeed:state.listen.reviewSpeed,speed:state.listen.speed,gapSeconds:state.listen.gapSeconds,repeatGapSeconds:state.listen.repeatGapSeconds,reviewGapSeconds:state.listen.reviewGapSeconds,reviewRepeatGapSeconds:state.listen.reviewRepeatGapSeconds},
         hidden:[...state.hidden], custom:state.custom, daily:state.daily,templateView:state.templateView,
         position:{category:state.category,sourceFilter:state.sourceFilter,mode:state.mode,query:state.query,index:state.index,cardId:currentCard()?.id || null},
         updatedAt:new Date().toISOString()
@@ -3226,7 +3227,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     const label = $(`${prefix}Stage`);
     label.dataset.lang = status === 'playing' && !continuous.waiting ? continuous.phase : '';
     label.textContent = status === 'playing' && continuous.waiting ? '잠시 대기 중'
-      : status === 'playing' ? (manyReview() && playlist==='review' ? `${continuous.pairPass}/10회 · ${continuous.phase==='ko'?'한국어':'영어'} 읽는 중` : continuous.phase === 'ko' ? '한국어 읽는 중' : singleReview() && playlist==='review' ? '영어 읽는 중' : `영어 ${continuous.englishPass}/3회 읽는 중`)
+      : status === 'playing' ? (manyReview() && playlist==='review' ? `${continuous.pairPass}/${state.listen.reviewManyCount}회 · ${continuous.phase==='ko'?'한국어':'영어'} 읽는 중` : continuous.phase === 'ko' ? '한국어 읽는 중' : singleReview() && playlist==='review' ? '영어 읽는 중' : `영어 ${continuous.englishPass}/3회 읽는 중`)
       : status === 'paused' ? '일시정지' : status === 'done' ? '완료' : '준비';
     $(`${prefix}Toggle`).textContent = status === 'playing' ? '⏸ 일시정지' : status === 'paused' ? '▶ 이어 듣기' : playlist==='review'?'▶ 복습 듣기 시작':'▶ 전체 듣기 시작';
     $(`${prefix}Toggle`).disabled = !total;
@@ -3239,13 +3240,14 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       $('reviewListenEmpty').hidden=!!total;
       $('reviewListenCountLabel').textContent=state.listen.reviewMode==='single'?'문장 반복 횟수':'목록 재생 횟수';
       $('reviewRepeatGapLabel').hidden=state.listen.reviewMode!=='all';
+      $('reviewManyCountLabel').hidden=state.listen.reviewMode!=='many';
       $('reviewListenMode').value=state.listen.reviewMode;
       $('reviewListenSpeed').value=String(state.listen.reviewSpeed);
     }
     $(`${prefix}Status`).textContent = status==='idle' && continuous.playlist!==playlist && ['playing','paused'].includes(continuous.status)
       ? '다른 목록을 듣는 중이야. 여기를 시작하면 그 재생은 멈춰.'
       : status==='playing' && continuous.notice ? continuous.notice
-      : status==='playing' ? `${playlistRepeats()?`${continuous.round}회차 · 무한 반복`:`${continuous.round}/${playlistCount()}회차`} · ${index+1}번째 문장 · ${manyReview()?`${continuous.pairPass}/10회 ${continuous.phase==='ko'?'한국어':'영어'}`:continuous.phase==='ko'?'한국어':singleReview()?'영어':`영어 ${continuous.englishPass}/3회`}를 듣고 있어.`
+      : status==='playing' ? `${playlistRepeats()?`${continuous.round}회차 · 무한 반복`:`${continuous.round}/${playlistCount()}회차`} · ${index+1}번째 문장 · ${manyReview()?`${continuous.pairPass}/${state.listen.reviewManyCount}회 ${continuous.phase==='ko'?'한국어':'영어'}`:continuous.phase==='ko'?'한국어':singleReview()?'영어':`영어 ${continuous.englishPass}/3회`}를 듣고 있어.`
       : status==='paused' ? '잠시 멈췄어. 이어 듣기를 누르면 현재 언어부터 다시 들려줘.'
       : status==='done' ? (playlist==='review'?'복습 목록을 모두 들었어. 다시 시작할 수 있어.':'모든 문장을 들었어! 다시 시작하면 첫 문장부터 재생돼.')
       : playlist==='review' ? (total?'복습 문장을 계속 반복할 수 있어.':'복습 카드에서 ↺ 다시 보기를 체크해 줘.')
@@ -3268,6 +3270,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     if (document.activeElement!==$('reviewListenRepeatGapSeconds')) $('reviewListenRepeatGapSeconds').value = String(state.listen.reviewRepeatGapSeconds);
     if (document.activeElement!==$('continuousLoopCount')) $('continuousLoopCount').value = String(state.listen.repeatCount);
     if (document.activeElement!==$('reviewListenLoopCount')) $('reviewListenLoopCount').value = String(state.listen.reviewRepeatCount);
+    if (document.activeElement!==$('reviewManyCount')) $('reviewManyCount').value = String(state.listen.reviewManyCount);
     renderFloatingListener();
     updateMediaSession();
     syncReviewWakeLock();
@@ -3364,7 +3367,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
         continuous.notice='';
         persist();renderContinuous();return;
       }
-    } else if (manyReview() && continuous.pairPass<10) {
+    } else if (manyReview() && continuous.pairPass<state.listen.reviewManyCount) {
       continuous.pairPass++;
       continuous.phase='ko';
     } else if (!manyReview() && continuous.englishPass<3) {
@@ -4155,6 +4158,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
         state.listen.reviewRepeat=data.listen.reviewRepeat!==false;
         state.listen.repeatCount=Number.isInteger(Number(data.listen.repeatCount)) && Number(data.listen.repeatCount)>=1 && Number(data.listen.repeatCount)<=99 ? Number(data.listen.repeatCount) : 1;
         state.listen.reviewRepeatCount=Number.isInteger(Number(data.listen.reviewRepeatCount)) && Number(data.listen.reviewRepeatCount)>=1 && Number(data.listen.reviewRepeatCount)<=99 ? Number(data.listen.reviewRepeatCount) : 1;
+        state.listen.reviewManyCount=Number.isInteger(Number(data.listen.reviewManyCount)) && Number(data.listen.reviewManyCount)>=1 && Number(data.listen.reviewManyCount)<=99 ? Number(data.listen.reviewManyCount) : 10;
         state.listen.speed=[0.85,1,1.15].includes(Number(data.listen.speed)) ? Number(data.listen.speed) : 1;
         state.listen.gapSeconds=Number.isInteger(Number(data.listen.gapSeconds)) && Number(data.listen.gapSeconds)>=0 && Number(data.listen.gapSeconds)<=30 ? Number(data.listen.gapSeconds) : 0;
         state.listen.repeatGapSeconds=Number.isInteger(Number(data.listen.repeatGapSeconds)) && Number(data.listen.repeatGapSeconds)>=0 && Number(data.listen.repeatGapSeconds)<=30 ? Number(data.listen.repeatGapSeconds) : 2;
@@ -4746,6 +4750,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   }
   setLoopCountInput('continuousLoopCount','repeatCount');
   setLoopCountInput('reviewListenLoopCount','reviewRepeatCount');
+  setLoopCountInput('reviewManyCount','reviewManyCount');
   function setGapInput(id,key,playlist,englishRepeat) {
     $(id).addEventListener('change',event=>{
       const value=event.target.value.trim();
@@ -4956,6 +4961,47 @@ window.OPIC_SURVEY_QUESTIONS=[
   {category:'overseas',en:'What do you usually prepare before traveling abroad? Explain each step.',ko:'해외여행을 가기 전에 보통 무엇을 준비하나요? 순서대로 설명해 주세요.'},
   {category:'overseas',en:'You lost your bag while traveling abroad. Talk to a hotel employee and ask for help.',ko:'해외여행 중 가방을 잃어버렸습니다. 호텔 직원에게 상황을 말하고 도움을 요청해 보세요.'}
 ].map((q,i)=>({id:'qsurvey-'+String(i+1).padStart(3,'0'),...q,source:'서베이 맞춤 연습 질문'}));
+// 2024–2026 reported question themes, rewritten as original IM3 practice prompts.
+// Sources: https://www.prepwarrior.ai/ko/blog/opic-topic-ranking-2026
+//          https://prep.ringleplus.com/questions (2026 category and task patterns).
+// These are practice questions, not authenticated OPIc exam transcripts.
+window.OPIC_RECENT_QUESTIONS=[
+  {category:'home',en:'What do you like most about living alone? Give an example from your daily life.',ko:'혼자 사는 것에서 가장 좋은 점은 무엇인가요? 일상에서 예를 들어 주세요.'},
+  {category:'home',en:'How is your home different from the place where you lived as a child?',ko:'지금 사는 집과 어릴 때 살던 곳은 어떻게 다른가요?'},
+  {category:'home',en:'You found a broken light in your apartment. Call the manager, explain the problem, and ask when it can be fixed.',ko:'아파트의 전등이 고장 났습니다. 관리인에게 전화해 문제를 설명하고 언제 수리할 수 있는지 물어보세요.'},
+  {category:'movie',en:'How do you choose a movie to watch? Tell me about a movie you chose recently.',ko:'볼 영화를 어떻게 고르나요? 최근에 고른 영화도 말해 주세요.'},
+  {category:'movie',en:'Do you prefer watching movies at home or at a movie theater? Explain your choice.',ko:'집과 영화관 중 어디에서 영화 보는 것을 더 좋아하나요? 이유를 설명해 주세요.'},
+  {category:'movie',en:'Call a movie theater and ask about showtimes, ticket prices, and available seats.',ko:'영화관에 전화해 상영 시간, 표 가격, 남은 좌석을 물어보세요.'},
+  {category:'performance',en:'How do you choose a live show to watch? Where do you usually find information about it?',ko:'볼 공연을 어떻게 고르나요? 공연 정보는 보통 어디서 찾나요?'},
+  {category:'performance',en:'Tell me about a time a live show did not go as planned. What did you do?',ko:'공연 관람이 계획대로 되지 않았던 때를 말해 주세요. 어떻게 했나요?'},
+  {category:'concert',en:'How is listening to music at home different from going to a live concert?',ko:'집에서 음악을 듣는 것과 콘서트에 가는 것은 어떻게 다른가요?'},
+  {category:'concert',en:'Your concert has been canceled. Call a friend, explain what happened, and suggest another plan.',ko:'콘서트가 취소되었습니다. 친구에게 전화해 상황을 설명하고 다른 계획을 제안하세요.'},
+  {category:'park',en:'Tell me about your most recent visit to a park. What did you see and do?',ko:'최근에 공원에 갔던 날을 말해 주세요. 무엇을 보고 했나요?'},
+  {category:'park',en:'You want to visit a park with a friend. Ask the information desk about opening hours and things to do there.',ko:'친구와 공원에 가려고 합니다. 안내소에 운영 시간과 할 수 있는 일을 물어보세요.'},
+  {category:'park',en:'You arrive at a park, but it is closed. Tell your friend and suggest two other places to go.',ko:'공원에 도착했는데 문을 닫았습니다. 친구에게 알려 주고 대신 갈 곳 두 군데를 제안하세요.'},
+  {category:'camping',en:'How did you get interested in camping? Tell me about your first camping trip.',ko:'캠핑에 어떻게 관심을 갖게 되었나요? 첫 캠핑 여행을 말해 주세요.'},
+  {category:'camping',en:'Do you prefer camping in summer or fall? Explain your choice.',ko:'여름과 가을 중 언제 캠핑하는 것을 더 좋아하나요? 이유를 말해 주세요.'},
+  {category:'camping',en:'Call a campsite and ask about available dates, the price, and facilities.',ko:'캠핑장에 전화해 예약 가능한 날짜, 가격, 시설을 물어보세요.'},
+  {category:'beach',en:'How have your visits to the beach changed since you were younger?',ko:'어릴 때와 비교해 해변에 가는 방식이 어떻게 달라졌나요?'},
+  {category:'beach',en:'You get to the beach, but it starts raining. Explain the situation to your friend and suggest a new plan.',ko:'해변에 도착했는데 비가 옵니다. 친구에게 상황을 설명하고 새 계획을 제안하세요.'},
+  {category:'music',en:'Compare two kinds of music you like. When do you listen to each one?',ko:'좋아하는 음악 두 종류를 비교해 주세요. 각각 언제 듣나요?'},
+  {category:'music',en:'Tell me about a time music helped you feel better. What were you doing?',ko:'음악 덕분에 기분이 좋아졌던 때를 말해 주세요. 무엇을 하고 있었나요?'},
+  {category:'music',en:'Your music app stops working during a trip. Explain the problem and tell me what you do instead.',ko:'여행 중 음악 앱이 작동하지 않습니다. 문제를 설명하고 대신 무엇을 할지 말해 주세요.'},
+  {category:'swimming',en:'When did you learn to swim? Who helped you, and what was difficult at first?',ko:'언제 수영을 배웠나요? 누가 도와주었고 처음에 무엇이 어려웠나요?'},
+  {category:'swimming',en:'How is swimming in a pool different from swimming at the beach?',ko:'수영장에서 수영하는 것과 해변에서 수영하는 것은 어떻게 다른가요?'},
+  {category:'swimming',en:'Call a swimming pool and ask about its hours, entrance fee, and rules.',ko:'수영장에 전화해 운영 시간, 입장료, 이용 규칙을 물어보세요.'},
+  {category:'walk',en:'Compare walking and jogging. Which one do you prefer, and why?',ko:'걷기와 조깅을 비교해 주세요. 어느 쪽을 더 좋아하고 그 이유는 무엇인가요?'},
+  {category:'walk',en:'It starts raining while you are jogging with a friend. What do you do?',ko:'친구와 조깅하는 중에 비가 옵니다. 어떻게 하나요?'},
+  {category:'domestic',en:'How has the way you travel within your country changed over time?',ko:'시간이 지나면서 국내 여행 방식이 어떻게 달라졌나요?'},
+  {category:'domestic',en:'Call a hotel for a domestic trip and ask about room prices, check-in time, and parking.',ko:'국내 여행을 위해 호텔에 전화해 객실 가격, 체크인 시간, 주차를 물어보세요.'},
+  {category:'domestic',en:'You missed your train on a domestic trip. Call a friend and explain what you will do next.',ko:'국내 여행 중 기차를 놓쳤습니다. 친구에게 전화해 다음 계획을 설명하세요.'},
+  {category:'overseas',en:'How was your first trip abroad different from your most recent trip abroad?',ko:'첫 해외여행과 가장 최근 해외여행은 어떻게 달랐나요?'},
+  {category:'overseas',en:'Call a hotel abroad and ask about the room, airport transportation, and check-in time.',ko:'해외 호텔에 전화해 객실, 공항 교통편, 체크인 시간을 물어보세요.'},
+  {category:'overseas',en:'Your flight is delayed during an overseas trip. Explain the situation to your travel companion and suggest what to do.',ko:'해외여행 중 비행기가 지연되었습니다. 동행인에게 상황을 설명하고 할 일을 제안하세요.'},
+  {category:'cafe',en:'How have cafes near your home changed over the years?',ko:'집 근처 카페들은 지난 몇 년 동안 어떻게 달라졌나요?'},
+  {category:'cafe',en:'You received the wrong drink at a cafe. Explain the mistake and politely ask for the drink you ordered.',ko:'카페에서 잘못된 음료를 받았습니다. 실수를 설명하고 주문한 음료를 정중히 요청하세요.'},
+  {category:'cafe',en:'Call a cafe and ask about its opening hours, seating, and takeout service.',ko:'카페에 전화해 운영 시간, 좌석, 포장 가능 여부를 물어보세요.'}
+].map((q,i)=>({id:'qrecent-'+String(i+1).padStart(3,'0'),...q,source:'최근 출제 유형 참고 · 자체 구성 연습 질문'}));
 window.OPIC_PHOTO_QUESTIONS=[
   {id:'qphoto-001',category:'camping',en:'Tell me about your most memorable camping trip. What happened? What made the trip so memorable?',ko:'가장 기억에 남는 캠핑 여행을 말해 주세요. 무슨 일이 있었고 왜 기억에 남나요?',source:'오픽 질문 사진 · 20261204_034740.jpg'},
   {id:'qphoto-002',category:'domestic',en:'Tell me about a trip you took within your country that you still remember. What happened, and why was it special?',ko:'아직도 기억나는 국내 여행을 말해 주세요. 무슨 일이 있었고 왜 특별했나요?',source:'오픽 질문 사진 · 20261204_034919.jpg · 국내 여행에 맞게 수정'}
@@ -4975,7 +5021,7 @@ window.OPIC_PHOTO_QUESTIONS=[
   };
   const allowed=new Set(['intro','home','movie','music','park','walk','domestic','overseas','beach','performance','concert','camping','swimming','cafe']);
   const excluded=new Set(['qpdf-016','qpdf-042','qpdf-059','qpdf-098','qpdf-099','qpdf-100','qpdf-126','qpdf-127','qpdf-130','qpdf-138']);
-  const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[]),...(window.OPIC_PHOTO_QUESTIONS||[])];
+  const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[]),...(window.OPIC_PHOTO_QUESTIONS||[]),...(window.OPIC_RECENT_QUESTIONS||[])];
   const $=id=>document.getElementById(id), storeKey='opic-im3-pdf-questions-v1';
   const categories=window.OPIC_CATEGORIES||[];
   const label=id=>({'performance':'공연 보기','concert':'콘서트 보기','camping':'캠핑하기','swimming':'수영','walk':'걷기·조깅','beach':'해변 가기','overseas':'해외여행'}[id]||categories.find(item=>item.id===id)?.name||id);
