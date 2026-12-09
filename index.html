@@ -535,13 +535,13 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
       </section>
 
       <section class="app-page" id="templatesView" data-page="templates" aria-labelledby="templatesHeading" hidden>
-        <div class="page-heading template-page-heading"><div><span class="eyebrow eyebrow-accent">02 — MASTER PATTERNS</span><h1 id="templatesHeading">만능 템플릿</h1><p>한 개의 말하기 틀을 익히고, 서로 다른 세 주제에 바로 응용해 봐.</p></div><span class="template-total" id="templateTotal">71개 패턴 · 213개 예문</span></div>
+        <div class="page-heading template-page-heading"><div><span class="eyebrow eyebrow-accent">02 — MASTER PATTERNS</span><h1 id="templatesHeading">만능 템플릿</h1><p>한 개의 말하기 틀을 익히고, 서로 다른 세 주제에 바로 응용해 봐.</p></div><span class="template-total" id="templateTotal">76개 패턴 · 228개 예문</span></div>
         <div class="template-filter-bar">
-          <label>유형<select id="templateGroup" aria-label="템플릿 유형"><option value="all">전체 유형</option><option value="selected">선택 주제</option><option value="unexpected">돌발 주제</option><option value="roleplay">롤플레이</option></select></label>
+          <label>유형<select id="templateGroup" aria-label="템플릿 유형"><option value="all">전체 유형</option><option value="selected">선택 주제</option><option value="unexpected">돌발 주제</option><option value="roleplay">롤플레이·질문</option></select></label>
           <label>주제<select id="templateTopic" aria-label="템플릿 주제"><option value="all">모든 주제</option></select></label>
           <label class="template-search-label">검색<input id="templateSearch" type="search" placeholder="한글·영어·주제 검색" aria-label="템플릿 검색" /></label>
         </div>
-        <div class="template-jump"><label for="templatePicker">패턴 바로 선택</label><select id="templatePicker" aria-label="학습할 템플릿 선택"></select><span id="templateCounter" aria-live="polite">1 / 71</span></div>
+        <div class="template-jump"><label for="templatePicker">패턴 바로 선택</label><select id="templatePicker" aria-label="학습할 템플릿 선택"></select><span id="templateCounter" aria-live="polite">1 / 76</span></div>
         <div class="template-mode" role="group" aria-label="템플릿 학습 모드"><button id="templateStudyMode" type="button" aria-pressed="true">공부 모드</button><button id="templateTestMode" type="button" aria-pressed="false">시험 모드</button></div>
         <article id="templateStudyCard" class="template-study-card">
           <div class="template-study-top"><span class="template-badge" id="templateTypeLabel">선택 주제</span><span id="templateNumber">PATTERN 01</span></div>
@@ -553,7 +553,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
         </article>
         <div class="template-nav"><button id="templatePrev" type="button" aria-label="이전 패턴" title="이전 패턴">❮</button><button id="templateNext" type="button" aria-label="다음 패턴" title="다음 패턴">❯</button></div>
         <p id="templateEmpty" class="template-empty" hidden>해당하는 템플릿이 없어. 검색어나 필터를 바꿔 봐.</p>
-        <p class="template-source-note">출처: 사용자가 제공한 강지완오픽TV 이미지 71장. 일부 예문의 어색한 표현은 IM3 말하기에 맞게 다듬었고, 서베이 밖의 예시는 ‘선택 외 참고’로 구분했어. 공식 OPIc 기출 인증 문장은 아니야.</p>
+        <p class="template-source-note">기존 71개 패턴은 사용자가 제공한 강지완오픽TV 이미지에서 정리했고, 질문 템플릿 5개는 연습용으로 구성했어. 서베이 밖의 기존 예시는 ‘선택 외 참고’로 구분했어. 공식 OPIc 기출 인증 문장은 아니야.</p>
       </section>
 
       <section class="app-page" id="questionsView" data-page="questions" aria-labelledby="questionsHeading" hidden>
@@ -1295,6 +1295,7 @@ window.OPIC_CATEGORIES = [
   {id:'cooking',name:'요리·음식',number:'🍽',group:'extra'},
   {id:'sports',name:'스포츠',number:'⚾',group:'extra'},
   {id:'roleplay',name:'롤플레이·질문',number:'↗',group:'extra'},
+  {id:'frequent-questions',name:'자주 쓰는 질문',number:'?',group:'extra'},
   {id:'general',name:'공통 만능 표현',number:'✦',group:'extra'},
   {id:'optional',name:'선택 외 참고',number:'＋',group:'extra'}
 ];
@@ -2820,6 +2821,49 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
 })();
 </script>
 <script>
+/* Role-play practice: information, booking, problems, and alternatives. */
+(() => {
+  const rows = [
+    ['정보 문의','카페는 몇 시에 문을 여나요?','What time does the cafe open?'],
+    ['정보 문의','포장도 가능한가요?','Can I get it to go?'],
+    ['정보 문의','두 자리 남아 있나요?','Are there two seats available?'],
+    ['정보 문의','주차할 수 있나요?','Is parking available?'],
+    ['정보 문의','입장료는 얼마인가요?','How much is the admission fee?'],
+    ['정보 문의','가는 방법을 알려 주실 수 있나요?','Could you tell me how to get there?'],
+    ['예약·변경','이번 주 토요일에 예약할 수 있나요?','Can I make a reservation for this Saturday?'],
+    ['예약·변경','예약을 다음 주로 바꿀 수 있을까요?','Could I change my reservation to next week?'],
+    ['예약·변경','예약을 취소할 수 있을까요?','Could I cancel my reservation?'],
+    ['문제 설명','제가 주문한 음료와 다른 것 같아요.','I think this is different from what I ordered.'],
+    ['문제 설명','표가 잘못된 날짜로 예약됐어요.','My ticket was booked for the wrong date.'],
+    ['문제 설명','방의 에어컨이 작동하지 않아요.','The air conditioner in my room isn’t working.'],
+    ['문제 해결','확인해 주실 수 있나요?','Could you check it for me?'],
+    ['문제 해결','다른 방으로 바꿔 주실 수 있나요?','Could you move me to another room?'],
+    ['대안 제안','대신 다른 영화를 볼까요?','How about watching another movie instead?'],
+    ['대안 제안','다음 주말에 가는 건 어때요?','How about going next weekend?']
+  ];
+  const normalized = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const seen = new Set([
+    ...(window.OPIC_PATTERNS||[]).flatMap(p=>[p.en,...p.variations.map(v=>v[2])]),
+    ...(window.OPIC_TEMPLATES||[]).flatMap(t=>t.examples.map(e=>e.en)),
+    ...(window.OPIC_PDF_CARDS||[]).map(c=>c.en)
+  ].map(normalized));
+  window.OPIC_FREQUENT_QUESTION_CARDS = rows.flatMap(([type,ko,en],i)=>{
+    const key=normalized(en);
+    if(seen.has(key))return [];
+    seen.add(key);
+    return [{id:`fq-${String(i+1).padStart(3,'0')}`,category:'frequent-questions',topics:['frequent-questions'],kind:'core',topic:type,surveyTopic:null,priority:false,origin:'roleplay-practice',source:'롤플레이 질문 표현 · 자체 구성',fit:'survey',ko,en}];
+  });
+  const T=(n,pattern,korean,examples)=>({id:`t${n}`,number:n,group:'roleplay',pattern,korean,note:'정보 문의 → 예약·변경 → 문제 해결 → 대안 제안 순서로 연습하세요.',examples:examples.map(([category,topic,ko,en],i)=>({id:`t${n}-e${i+1}`,category,topic,ko,en}))});
+  window.OPIC_TEMPLATES.push(
+    T(72,'What time does [~] open?','~은 몇 시에 문을 여나요?',[['cafe','카페','카페는 몇 시에 문을 여나요?','What time does the cafe open?'],['park','공원','공원은 몇 시에 문을 여나요?','What time does the park open?'],['beach','해변 안내소','해변 안내소는 몇 시에 문을 여나요?','What time does the beach information desk open?']]),
+    T(73,'Is [~] available?','~을 이용할 수 있나요?',[['cafe','좌석','좌석이 남아 있나요?','Is a seat available?'],['domestic','주차','주차할 수 있나요?','Is parking available?'],['domestic','호텔 객실','호텔 객실을 이용할 수 있나요?','Is a hotel room available?']]),
+    T(74,'Could I change [~] to [~]?','~을 ~으로 변경할 수 있을까요?',[['movie','영화 표','표를 토요일로 바꿀 수 있을까요?','Could I change my ticket to Saturday?'],['domestic','예약','예약을 다음 주로 바꿀 수 있을까요?','Could I change my reservation to next week?'],['concert','공연 표','표를 저녁 공연으로 바꿀 수 있을까요?','Could I change my ticket to the evening show?']]),
+    T(75,'Could you check [~] for me?','~을 확인해 주실 수 있나요?',[['cafe','주문','제 주문을 확인해 주실 수 있나요?','Could you check my order for me?'],['movie','표','제 표를 확인해 주실 수 있나요?','Could you check my ticket for me?'],['overseas','예약','제 예약을 확인해 주실 수 있나요?','Could you check my reservation for me?']]),
+    T(76,'How about [~] instead?','대신 ~하는 건 어때요?',[['movie','다른 영화','대신 다른 영화를 볼까요?','How about watching another movie instead?'],['cafe','다른 카페','대신 다른 카페에 갈까요?','How about going to another cafe instead?'],['park','다음 주','대신 다음 주에 갈까요?','How about going next week instead?']])
+  );
+})();
+</script>
+<script>
 /* app.js */
 (() => {
   const categories = window.OPIC_CATEGORIES || [];
@@ -2855,7 +2899,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   let savedAnswers={};
   try {savedAnswers=JSON.parse(localStorage.getItem(answerStoreKey)||'{}')||{}} catch {}
   const answerFocusCards=Object.entries(savedAnswers.translations||{}).slice(0,300).flatMap(([questionId,answer])=>{
-    if (!/^(?:qpdf|qsurvey|qphoto|qrecent)-\d{3}$/.test(questionId) || !Array.isArray(answer?.sentences) || savedAnswers.drafts?.[questionId]?.ko!==answer.koreanAnswer) return [];
+    if (!/^(?:qpdf|qsurvey|qphoto|qrecent|qrole)-\d{3}$/.test(questionId) || !Array.isArray(answer?.sentences) || savedAnswers.drafts?.[questionId]?.ko!==answer.koreanAnswer) return [];
     return answer.sentences.slice(0,30).flatMap((sentence,index)=>{
       if (typeof sentence?.ko!=='string' || typeof sentence?.en!=='string') return [];
       const ko=sentence.ko.trim().slice(0,240),en=sentence.en.trim().slice(0,350);
@@ -2863,7 +2907,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       return [{id:`qa-${questionId}-${String(index+1).padStart(2,'0')}`,category:'qa-focus',topics:['qa-focus'],kind:'core',topic:'질문 답변',surveyTopic:null,priority:false,origin:'question-answer',source:`질문 답변 · ${questionId}${sentence.sourceCardId?' · 학습 문장 활용':''}`,fit:'survey',ko,en}];
     });
   });
-  const baseCards=[...builtInCards,...templateCards,...pdfCards,...answerFocusCards];
+  const baseCards=[...builtInCards,...templateCards,...pdfCards,...(window.OPIC_FREQUENT_QUESTION_CARDS||[]),...answerFocusCards];
   const baseCardById=new Map(baseCards.map(card=>[card.id,card]));
   const storeKey = 'opic-im3-playbook-v1';
   function readSaved() {
@@ -2880,7 +2924,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     const cleaned=Object.create(null);
     if (!raw || typeof raw!=='object' || Array.isArray(raw)) return cleaned;
     for (const [id,row] of Object.entries(raw).slice(0,2000)) {
-      if (!/^(?:p\d{1,3}-(?:core|v\d+)|t\d{2}-e[123]|pdf11367-\d{3}|qa-(?:qpdf|qsurvey|qphoto|qrecent)-\d{3}-\d{2}|custom-[\w-]{5,90})$/.test(id) || !row || typeof row!=='object') continue;
+      if (!/^(?:p\d{1,3}-(?:core|v\d+)|t\d{2}-e[123]|pdf11367-\d{3}|fq-\d{3}|qa-(?:qpdf|qsurvey|qphoto|qrecent|qrole)-\d{3}-\d{2}|custom-[\w-]{5,90})$/.test(id) || !row || typeof row!=='object') continue;
       if (dayOrdinal(row.lastDay)===null || !['O','X'].includes(row.lastResult)) continue;
       const streak=row.lastResult==='X'?0:(Number.isInteger(row.streak)?Math.max(1,Math.min(3,row.streak)):1);
       cleaned[id]={lastDay:row.lastDay,lastResult:row.lastResult,streak,ready:streak===3 && row.ready===true};
@@ -3098,7 +3142,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     renderCategories();
     $('topicSelect').addEventListener('change', event => {
       state.category = event.target.value;
-      if (state.category==='qa-focus') {state.sourceFilter='all';state.mode='all';state.query='';$('searchInput').value='';}
+      if (['qa-focus','frequent-questions'].includes(state.category)) {state.sourceFilter='all';state.mode='all';state.query='';$('searchInput').value='';}
       if (state.mode === 'priority' && state.category!=='all' && !cards.some(card=>card.priority && card.topics.includes(state.category))) state.mode='all';
       state.index = 0; state.revealed = false;
       refresh();
@@ -3171,7 +3215,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       'p52-core','p52-v1','p52-v2','p53-core','p53-v1','p67-core','p68-core',
       'p68-v2','p69-core','p69-v1','p70-v2','p73-v1','p77-v1','p79-core','p79-v1'
     ]);
-    return ['custom','template','notes','pdf','question-answer'].includes(card.origin) || card.id==='p59-core' ||
+    return ['custom','template','notes','pdf','question-answer','roleplay-practice'].includes(card.origin) || card.id==='p59-core' ||
       revisedCards.has(card.id) ||
       (!!state.overrides[card.id] && card.en!==baseCardById.get(card.id)?.en);
   }
@@ -5037,6 +5081,20 @@ window.OPIC_PHOTO_QUESTIONS=[
   {id:'qphoto-001',category:'camping',en:'Tell me about your most memorable camping trip. What happened? What made the trip so memorable?',ko:'가장 기억에 남는 캠핑 여행을 말해 주세요. 무슨 일이 있었고 왜 기억에 남나요?',source:'오픽 질문 사진 · 20261204_034740.jpg'},
   {id:'qphoto-002',category:'domestic',en:'Tell me about a trip you took within your country that you still remember. What happened, and why was it special?',ko:'아직도 기억나는 국내 여행을 말해 주세요. 무슨 일이 있었고 왜 특별했나요?',source:'오픽 질문 사진 · 20261204_034919.jpg · 국내 여행에 맞게 수정'}
 ];
+window.OPIC_ROLEPLAY_QUESTIONS=[
+  {category:'cafe',en:'You want to meet a friend at a cafe. Call the cafe and ask about its opening hours, seats, and parking.',ko:'친구와 카페에서 만나려고 합니다. 전화해 영업시간, 좌석, 주차를 물어보세요.',type:'정보 문의'},
+  {category:'movie',en:'You want to see a movie tonight. Call the theater and ask about the showtime, seats, and ticket price.',ko:'오늘 밤 영화를 보려고 합니다. 영화관에 전화해 상영 시간, 좌석, 표 가격을 물어보세요.',type:'정보 문의'},
+  {category:'camping',en:'You are planning a camping trip. Call the campsite and ask about available dates, bathrooms, and the price.',ko:'캠핑을 계획 중입니다. 캠핑장에 전화해 가능한 날짜, 화장실, 가격을 물어보세요.',type:'정보 문의'},
+  {category:'overseas',en:'You want to stay at a hotel abroad. Call and ask whether breakfast is included, when you can check in, and how to get there.',ko:'해외 호텔에 머물려고 합니다. 전화해 조식 포함 여부, 체크인 시간, 찾아가는 방법을 물어보세요.',type:'정보 문의'},
+  {category:'cafe',en:'You ordered drinks for two people, but your friend is late. Call the cafe and ask whether you can change the pickup time.',ko:'두 사람의 음료를 주문했는데 친구가 늦습니다. 카페에 전화해 픽업 시간을 바꿀 수 있는지 물어보세요.',type:'예약·변경'},
+  {category:'movie',en:'You cannot go to the movie tonight. Call the theater, explain the situation, and ask to change your ticket to Saturday.',ko:'오늘 밤 영화에 갈 수 없습니다. 영화관에 전화해 상황을 설명하고 표를 토요일로 바꿔 달라고 하세요.',type:'예약·변경'},
+  {category:'domestic',en:'Your travel plans have changed. Call the hotel, explain why, and ask to move your reservation to next weekend.',ko:'여행 계획이 바뀌었습니다. 호텔에 전화해 이유를 설명하고 예약을 다음 주말로 옮겨 달라고 하세요.',type:'예약·변경'},
+  {category:'cafe',en:'You got a hot drink instead of an iced one. Tell the cafe staff what you ordered and ask them to fix it.',ko:'아이스 음료 대신 뜨거운 음료를 받았습니다. 직원에게 주문한 것을 말하고 바꿔 달라고 하세요.',type:'문제 해결'},
+  {category:'overseas',en:'The air conditioner in your hotel room is not working. Call the front desk, explain the problem, and ask for another room.',ko:'호텔 방 에어컨이 작동하지 않습니다. 프런트에 전화해 문제를 설명하고 다른 방을 요청하세요.',type:'문제 해결'},
+  {category:'concert',en:'Your concert ticket shows the wrong date. Call the ticket office, explain the problem, and ask what you can do.',ko:'콘서트 표에 날짜가 잘못 표시되어 있습니다. 매표소에 전화해 문제를 설명하고 해결 방법을 물어보세요.',type:'문제 해결'},
+  {category:'park',en:'The park is closed when you arrive. Call your friend, explain what happened, and suggest two other things to do.',ko:'공원에 도착했는데 문을 닫았습니다. 친구에게 전화해 상황을 설명하고 대안 두 가지를 제안하세요.',type:'대안 제안'},
+  {category:'beach',en:'It starts raining on the way to the beach. Call your friend, explain the weather, and suggest another plan.',ko:'해변에 가는 길에 비가 오기 시작합니다. 친구에게 전화해 날씨를 설명하고 다른 계획을 제안하세요.',type:'대안 제안'}
+].map((q,i)=>({id:`qrole-${String(i+1).padStart(3,'0')}`,...q,source:`롤플레이 · ${q.type} · 자체 구성 연습 질문`}));
 (() => {
   const originalQuestions=window.OPIC_PDF_QUESTIONS||[],scripts=window.OPIC_PDF_SCRIPTS||[];
   // Keep the imported PDF bank intact. This view only shows the selected survey.
@@ -5052,7 +5110,7 @@ window.OPIC_PHOTO_QUESTIONS=[
   };
   const allowed=new Set(['intro','home','movie','music','park','walk','domestic','overseas','beach','performance','concert','camping','swimming','cafe']);
   const excluded=new Set(['qpdf-016','qpdf-042','qpdf-059','qpdf-098','qpdf-099','qpdf-100','qpdf-126','qpdf-127','qpdf-130','qpdf-138']);
-  const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[]),...(window.OPIC_PHOTO_QUESTIONS||[]),...(window.OPIC_RECENT_QUESTIONS||[])];
+  const questions=[...originalQuestions.filter(q=>!excluded.has(q.id)).map(q=>({...q,category:remap[q.id]||q.category})).filter(q=>allowed.has(q.category)),...(window.OPIC_SURVEY_QUESTIONS||[]),...(window.OPIC_PHOTO_QUESTIONS||[]),...(window.OPIC_RECENT_QUESTIONS||[]),...(window.OPIC_ROLEPLAY_QUESTIONS||[])];
   const questionById=new Map(questions.map(q=>[q.id,q]));
   const answerStoreKey='opic-im3-question-answers-v1';
   let answerState={drafts:{},translations:{}};
