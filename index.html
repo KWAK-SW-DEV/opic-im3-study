@@ -447,6 +447,13 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
 @media(max-width:640px){.template-page-heading{display:block}.template-total{margin-top:10px}.template-filter-bar{grid-template-columns:1fr 1fr;gap:9px}.template-search-label{grid-column:1 / -1}.template-jump{align-items:center;flex-wrap:wrap}.template-jump label{width:100%}.template-jump select{max-width:none;flex:1}.template-jump>span{margin-left:0}.template-study-card{padding:18px 14px;border-radius:15px}.template-study-card h2{font-size:22px}.template-meaning{font-size:13px}.template-example{padding:12px}.template-example-ko{font-size:13px}.template-example-en{font-size:13px}.template-example-actions button{font-size:10px}.template-source-note{margin-bottom:88px}}
 
 </style>
+<style>
+.roleplay-panel{max-width:850px;margin:20px auto;background:#fff;border:1px solid #e7e9f1;border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.roleplay-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.roleplay-toolbar label{font-size:12px;font-weight:750;color:#65718d}.roleplay-toolbar select{flex:1;min-width:170px;max-width:420px;padding:10px;border:1px solid #d9deed;border-radius:9px;background:#fff}.roleplay-toolbar button,.roleplay-steps button{border:1px solid #d9deed;border-radius:9px;background:#fff;color:#4657a8;padding:9px 12px;font-weight:750}.roleplay-toolbar button[aria-pressed="true"]{background:#edf0ff;border-color:#b9c3ee}
+.roleplay-panel h2{font-size:22px;margin:24px 0 8px}.roleplay-panel>p{color:#65718d;line-height:1.65}.roleplay-steps{list-style:none;counter-reset:role-step;padding:0;display:grid;gap:12px;margin:24px 0}.roleplay-steps li{counter-increment:role-step;padding:16px;border:1px solid #e7e9f1;border-radius:12px}.roleplay-steps li:before{content:counter(role-step,decimal-leading-zero);font-weight:800;color:#5265d2;font-size:11px}.roleplay-steps .roleplay-ko{margin:8px 0;color:#394360;font-weight:700}.roleplay-steps .roleplay-en{margin:10px 0;color:#5265b6;line-height:1.5}.roleplay-steps .roleplay-en[hidden],.roleplay-steps button[hidden]{display:none}.roleplay-steps button{font-size:12px;margin-right:6px}.roleplay-source{font-size:11px}
+@media(max-width:950px){.mobile-page-nav{grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 2px max(7px,env(safe-area-inset-bottom));gap:0}.mobile-page-nav a{min-width:0;padding:4px 0;font-size:8px;letter-spacing:-.04em;white-space:nowrap}.mobile-page-nav a>span{font-size:15px;line-height:1.1}.main-content{padding-bottom:96px}}
+@media(max-width:400px){.mobile-page-nav a{font-size:7.5px}.mobile-page-nav a>span{font-size:14px}.roleplay-panel{padding:16px}.roleplay-toolbar select{width:100%;max-width:none;flex-basis:100%}}
+</style>
 </head>
 <body>
 <section class="opic-entry-gate" id="opicEntryGate" role="dialog" aria-modal="true" aria-labelledby="opicEntryTitle">
@@ -494,6 +501,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
       <nav class="page-nav" aria-label="학습 화면 이동">
         <a href="#study" data-page-link="study" class="active"><span>📚</span><b>학습하기</b><small>주제별 카드 · 녹음</small></a>
         <a href="#templates" data-page-link="templates"><span>▦</span><b>만능 템플릿</b><small>패턴별 · 3가지 응용</small></a>
+        <a href="#roleplay" data-page-link="roleplay"><span>🎭</span><b>롤플레이</b><small>상황별 말하기 묶음</small></a>
         <a href="#questions" data-page-link="questions"><span>❓</span><b>질문 듣기</b><small>영어 질문 → 한국어</small></a>
         <a href="#add" data-page-link="add"><span>✎</span><b>문장 추가</b><small>내 문장 · 기초 점검</small></a>
         <a href="#manage" data-page-link="manage"><span>☷</span><b>문장 관리</b><small>찾기 · 수정 · 제외</small></a>
@@ -554,6 +562,11 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
         <div class="template-nav"><button id="templatePrev" type="button" aria-label="이전 패턴" title="이전 패턴">❮</button><button id="templateNext" type="button" aria-label="다음 패턴" title="다음 패턴">❯</button></div>
         <p id="templateEmpty" class="template-empty" hidden>해당하는 템플릿이 없어. 검색어나 필터를 바꿔 봐.</p>
         <p class="template-source-note">기존 71개 패턴은 사용자가 제공한 강지완오픽TV 이미지에서 정리했고, 질문 템플릿 5개는 연습용으로 구성했어. 서베이 밖의 기존 예시는 ‘선택 외 참고’로 구분했어. 공식 OPIc 기출 인증 문장은 아니야.</p>
+      </section>
+
+      <section class="app-page" id="roleplayView" data-page="roleplay" aria-labelledby="roleplayHeading" hidden>
+        <div class="page-heading"><div><span class="eyebrow eyebrow-accent">ROLE PLAY</span><h1 id="roleplayHeading">롤플레이 말하기</h1><p>하나의 상황을 첫 인사부터 마무리까지 순서대로 연습해 봐.</p></div></div>
+        <div class="roleplay-panel"><div class="roleplay-toolbar"><label for="roleplayScenario">상황 선택</label><select id="roleplayScenario" aria-label="롤플레이 상황 선택"></select><button id="roleplayStudy" type="button" aria-pressed="true">공부</button><button id="roleplayTest" type="button" aria-pressed="false">시험</button></div><h2 id="roleplayTitle"></h2><p id="roleplaySituation"></p><ol id="roleplaySteps" class="roleplay-steps"></ol><p id="roleplayNotice" role="status" aria-live="polite"></p><p class="roleplay-source">첫 두 묶음은 첨부 이미지의 흐름을 IM3 수준으로 다듬었고, 나머지는 선택 서베이 주제의 연습용 상황입니다. 공식 기출 문항은 아닙니다.</p></div>
       </section>
 
       <section class="app-page" id="questionsView" data-page="questions" aria-labelledby="questionsHeading" hidden>
@@ -617,7 +630,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
 
       <footer class="footer"><div>OPIc IM3 · 쉬운 문장부터 자연스럽게.<br />강의 원문 표현과 직접 작성한 응용 예문이며, 공식 기출 인증·등급 보장 자료는 아니야.</div><div>각 화면은 아래 메뉴에서 이동할 수 있어.</div></footer>
     </main>
-    <nav class="mobile-page-nav" aria-label="모바일 화면 이동"><a href="#study" data-page-link="study" class="active"><span>📚</span>학습</a><a href="#templates" data-page-link="templates"><span>▦</span>템플릿</a><a href="#questions" data-page-link="questions"><span>❓</span>질문</a><a href="#add" data-page-link="add"><span>✎</span>추가</a><a href="#manage" data-page-link="manage"><span>☷</span>관리</a><a href="#progress" data-page-link="progress"><span>◉</span>기록</a></nav>
+    <nav class="mobile-page-nav" aria-label="모바일 화면 이동"><a href="#study" data-page-link="study" class="active"><span>📚</span>학습</a><a href="#templates" data-page-link="templates"><span>▦</span>템플릿</a><a href="#roleplay" data-page-link="roleplay"><span>🎭</span>롤플</a><a href="#questions" data-page-link="questions"><span>❓</span>질문</a><a href="#add" data-page-link="add"><span>✎</span>추가</a><a href="#manage" data-page-link="manage"><span>☷</span>관리</a><a href="#progress" data-page-link="progress"><span>◉</span>기록</a></nav>
   </div>
   <aside id="floatingListener" class="floating-listener" aria-label="연속 듣기 미니 재생기" hidden>
     <button id="floatingListenerOpen" class="floating-listener-info" type="button" aria-label="재생 중인 문장 보기"><strong id="floatingListenerTitle">전체 문장 듣기</strong><span id="floatingListenerText"></span></button>
@@ -4163,7 +4176,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   }
 
   function showPage(page,changeUrl=true) {
-    const target=['study','templates','questions','add','manage','progress'].includes(page)?page:'study';
+    const target=['study','templates','roleplay','questions','add','manage','progress'].includes(page)?page:'study';
     // 재생을 화면 이동과 독립적으로 유지합니다. 미니 재생기로 언제든 조작할 수 있습니다.
     for(const item of document.querySelectorAll('[data-page]')) item.hidden=item.dataset.page!==target;
     for(const link of document.querySelectorAll('[data-page-link]')) {
@@ -5175,6 +5188,64 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   function showScript(){const item=scripts[Number(scriptsSelect.value)];if(!item)return;$('pdfScriptSource').textContent=item.source;$('pdfScriptText').textContent=item.en}
   scriptsSelect.addEventListener('change',showScript);showScript();render();
   window.addEventListener('beforeunload',()=>{if(answerSaveTimer)saveAnswers();if(playing)stop()});
+})();
+</script>
+<script>
+/* Complete role-play sequences; existing study card IDs remain untouched. */
+(() => {
+  const bundles=[
+    {id:'ask',title:'상대방에게 정보 묻기',situation:'카페에 전화해 운영 시간, 좌석, 주차를 문의합니다.',steps:[
+      ['안녕하세요. 잠깐 통화할 수 있을까요?','Hi, can I ask you a few questions?'],
+      ['카페에 관해 몇 가지 여쭤보고 싶어요.','I have a few questions about your cafe.'],
+      ['몇 시에 문을 여나요?','What time do you open?'],
+      ['두 자리 남아 있나요?','Are there two seats available?'],
+      ['한 가지만 더 여쭤볼게요. 주차할 수 있나요?','One more thing. Is parking available?'],
+      ['도와주셔서 정말 감사합니다.','Thank you so much for your help.']]},
+    {id:'problem',title:'문제를 설명하고 대안 제시하기',situation:'영화 표 날짜에 문제가 생겨 영화관에 연락합니다.',steps:[
+      ['안녕하세요. 표를 예매했는데 문제가 생겼어요.','Hello, I booked a ticket, but I have a problem with it.'],
+      ['표가 잘못된 날짜로 예약됐어요.','The thing is, my ticket is for the wrong date.'],
+      ['토요일로 변경할 수 있을까요?','First, could I change it to Saturday?'],
+      ['안 된다면 환불받을 수 있을까요?','If not, could I get a refund?'],
+      ['어느 방법이 가능한가요?','Which option is possible?'],
+      ['알겠습니다. 그렇게 할게요. 감사합니다.','Okay, I’ll do that. Thank you for your help.']]},
+    {id:'reservation',title:'예약 날짜 변경하기',situation:'국내 여행 호텔 예약을 다음 주말로 변경합니다.',steps:[
+      ['안녕하세요. 예약 때문에 전화드렸어요.','Hi, I’m calling about my reservation.'],
+      ['여행 계획이 바뀌었어요.','My travel plans have changed.'],
+      ['예약을 다음 주말로 바꿀 수 있을까요?','Could I change my reservation to next weekend?'],
+      ['추가 비용이 있나요?','Is there an extra charge?'],
+      ['변경된 날짜를 확인해 주시겠어요?','Could you confirm the new date for me?'],
+      ['도와주셔서 감사합니다.','Thanks for your help.']]},
+    {id:'wrong-order',title:'잘못 나온 주문 해결하기',situation:'카페에서 주문과 다른 음료를 받았습니다.',steps:[
+      ['실례합니다. 제 주문을 확인해 주시겠어요?','Excuse me. Could you check my order?'],
+      ['아이스커피를 주문했는데 뜨거운 커피가 나왔어요.','I ordered iced coffee, but I got hot coffee.'],
+      ['아이스커피로 바꿔 주실 수 있을까요?','Could you change it to iced coffee?'],
+      ['바쁘시면 환불받아도 괜찮아요.','If that’s difficult, could I get a refund instead?'],
+      ['감사합니다. 기다릴게요.','Thank you. I’ll wait here.']]},
+    {id:'cancelled',title:'취소된 약속의 대안 제시하기',situation:'공연이 취소돼 친구에게 다른 계획을 제안합니다.',steps:[
+      ['안녕, 잠깐 통화할 수 있어?','Hi, can we talk for a moment?'],
+      ['오늘 공연이 취소됐어.','The show was canceled today.'],
+      ['대신 영화를 볼까?','How about watching a movie instead?'],
+      ['아니면 다음 주에 다른 공연에 갈까?','Or we could go to another show next week.'],
+      ['어느 쪽이 좋아?','Which option do you prefer?'],
+      ['좋아, 그럼 그렇게 하자.','Great, let’s do that.']]}];
+  const $=id=>document.getElementById(id),select=$('roleplayScenario'),steps=$('roleplaySteps');
+  const key='opic-im3-roleplay-selection-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+  let selected=bundles.some(b=>b.id===saved.id)?saved.id:'ask',mode=saved.mode==='test'?'test':'study';
+  bundles.forEach(b=>{const option=document.createElement('option');option.value=b.id;option.textContent=b.title;select.append(option)});
+  function save(){try{localStorage.setItem(key,JSON.stringify({id:selected,mode}))}catch{}}
+  let roleplaySpeaking=false;
+  function stop(){if(roleplaySpeaking)window.speechSynthesis?.cancel();roleplaySpeaking=false}
+  function render(){const bundle=bundles.find(b=>b.id===selected);select.value=selected;$('roleplayTitle').textContent=bundle.title;$('roleplaySituation').textContent=bundle.situation;
+    $('roleplayStudy').setAttribute('aria-pressed',String(mode==='study'));$('roleplayTest').setAttribute('aria-pressed',String(mode==='test'));
+    steps.replaceChildren(...bundle.steps.map(([ko,en],i)=>{const li=document.createElement('li'),kr=document.createElement('p'),english=document.createElement('p');kr.className='roleplay-ko';kr.lang='ko';kr.textContent=ko;english.className='roleplay-en';english.lang='en';english.textContent=en;english.hidden=mode==='test';
+      const reveal=document.createElement('button');reveal.type='button';reveal.textContent='정답 보기';reveal.setAttribute('aria-label',`${i+1}번 영어 정답 보기`);reveal.hidden=mode!=='test';reveal.addEventListener('click',()=>{english.hidden=false;reveal.hidden=true});
+      const listen=document.createElement('button');listen.type='button';listen.textContent='▶ 듣기';listen.setAttribute('aria-label',`${i+1}번 영어 듣기`);listen.addEventListener('click',()=>{document.getElementById('pdfQuestionStop')?.click();document.getElementById('reviewListenStop')?.click();document.getElementById('continuousStop')?.click();document.getElementById('cardAudio')?.pause();stop();if(!window.speechSynthesis){$('roleplayNotice').textContent='이 기기에서는 음성 읽기를 사용할 수 없습니다.';return}const utterance=new SpeechSynthesisUtterance(en);utterance.lang='en-US';utterance.rate=1;utterance.onend=()=>{roleplaySpeaking=false};utterance.onerror=()=>{roleplaySpeaking=false;$('roleplayNotice').textContent='음성 읽기를 시작하지 못했습니다.'};roleplaySpeaking=true;window.speechSynthesis.speak(utterance)});
+      li.append(kr,english,reveal,listen);return li}));save()}
+  select.addEventListener('change',()=>{stop();selected=select.value;render()});
+  for(const [id,value] of [['roleplayStudy','study'],['roleplayTest','test']])$(id).addEventListener('click',()=>{stop();mode=value;render()});
+  document.querySelectorAll('[data-page-link]').forEach(link=>link.addEventListener('click',()=>{if(link.dataset.pageLink!=='roleplay')stop()}));
+  window.addEventListener('hashchange',()=>{if(location.hash!=='#roleplay')stop()});
+  window.addEventListener('opic-continuous-start',stop);render();
 })();
 </script>
 </body>
