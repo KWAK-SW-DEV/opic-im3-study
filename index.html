@@ -543,13 +543,13 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
       </section>
 
       <section class="app-page" id="templatesView" data-page="templates" aria-labelledby="templatesHeading" hidden>
-        <div class="page-heading template-page-heading"><div><span class="eyebrow eyebrow-accent">02 — MASTER PATTERNS</span><h1 id="templatesHeading">만능 템플릿</h1><p>한 개의 말하기 틀을 익히고, 서로 다른 세 주제에 바로 응용해 봐.</p></div><span class="template-total" id="templateTotal">76개 패턴 · 228개 예문</span></div>
+        <div class="page-heading template-page-heading"><div><span class="eyebrow eyebrow-accent">02 — MASTER PATTERNS</span><h1 id="templatesHeading">만능 템플릿</h1><p>한 개의 말하기 틀을 익히고, 서로 다른 세 주제에 바로 응용해 봐.</p></div><span class="template-total" id="templateTotal">78개 패턴 · 234개 예문</span></div>
         <div class="template-filter-bar">
           <label>유형<select id="templateGroup" aria-label="템플릿 유형"><option value="all">전체 유형</option><option value="selected">선택 주제</option><option value="unexpected">돌발 주제</option><option value="roleplay">롤플레이·질문</option></select></label>
           <label>주제<select id="templateTopic" aria-label="템플릿 주제"><option value="all">모든 주제</option></select></label>
           <label class="template-search-label">검색<input id="templateSearch" type="search" placeholder="한글·영어·주제 검색" aria-label="템플릿 검색" /></label>
         </div>
-        <div class="template-jump"><label for="templatePicker">패턴 바로 선택</label><select id="templatePicker" aria-label="학습할 템플릿 선택"></select><span id="templateCounter" aria-live="polite">1 / 76</span></div>
+        <div class="template-jump"><label for="templatePicker">패턴 바로 선택</label><select id="templatePicker" aria-label="학습할 템플릿 선택"></select><span id="templateCounter" aria-live="polite">1 / 78</span></div>
         <div class="template-mode" role="group" aria-label="템플릿 학습 모드"><button id="templateStudyMode" type="button" aria-pressed="true">공부 모드</button><button id="templateTestMode" type="button" aria-pressed="false">시험 모드</button></div>
         <article id="templateStudyCard" class="template-study-card">
           <div class="template-study-top"><span class="template-badge" id="templateTypeLabel">선택 주제</span><span id="templateNumber">PATTERN 01</span></div>
@@ -561,7 +561,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
         </article>
         <div class="template-nav"><button id="templatePrev" type="button" aria-label="이전 패턴" title="이전 패턴">❮</button><button id="templateNext" type="button" aria-label="다음 패턴" title="다음 패턴">❯</button></div>
         <p id="templateEmpty" class="template-empty" hidden>해당하는 템플릿이 없어. 검색어나 필터를 바꿔 봐.</p>
-        <p class="template-source-note">기존 71개 패턴은 사용자가 제공한 강지완오픽TV 이미지에서 정리했고, 질문 템플릿 5개는 연습용으로 구성했어. 서베이 밖의 기존 예시는 ‘선택 외 참고’로 구분했어. 공식 OPIc 기출 인증 문장은 아니야.</p>
+        <p class="template-source-note">기존 71개 패턴은 사용자가 제공한 강지완오픽TV 이미지에서 정리했고, 질문·문제 해결 템플릿 7개는 연습용으로 구성했어. 서베이 밖의 기존 예시는 ‘선택 외 참고’로 구분했어. 공식 OPIc 기출 인증 문장은 아니야.</p>
       </section>
 
       <section class="app-page" id="roleplayView" data-page="roleplay" aria-labelledby="roleplayHeading" hidden>
@@ -2853,6 +2853,11 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     ['문제 해결','다른 방으로 바꿔 주실 수 있나요?','Could you move me to another room?'],
     ['대안 제안','대신 다른 영화를 볼까요?','How about watching another movie instead?'],
     ['대안 제안','다음 주말에 가는 건 어때요?','How about going next weekend?']
+    ,['예약·변경','예약할 수 있을까요?','Can I make a reservation?']
+    ,['예약·변경','예약하고 싶습니다.',"I'd like to make a reservation."]
+    ,['예약·변경','예약을 변경할 수 있을까요?','Can I change my reservation?']
+    ,['예약·변경','예약을 확인할 수 있을까요?','Can I check my reservation?']
+    ,['문제 해결','다시 확인해 주시겠어요?','Could you check it again?']
   ];
   const normalized = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'');
   const seen = new Set([
@@ -2872,7 +2877,9 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     T(73,'Is [~] available?','~을 이용할 수 있나요?',[['cafe','좌석','좌석이 남아 있나요?','Is a seat available?'],['domestic','주차','주차할 수 있나요?','Is parking available?'],['domestic','호텔 객실','호텔 객실을 이용할 수 있나요?','Is a hotel room available?']]),
     T(74,'Could I change [~] to [~]?','~을 ~으로 변경할 수 있을까요?',[['movie','영화 표','표를 토요일로 바꿀 수 있을까요?','Could I change my ticket to Saturday?'],['domestic','예약','예약을 다음 주로 바꿀 수 있을까요?','Could I change my reservation to next week?'],['concert','공연 표','표를 저녁 공연으로 바꿀 수 있을까요?','Could I change my ticket to the evening show?']]),
     T(75,'Could you check [~] for me?','~을 확인해 주실 수 있나요?',[['cafe','주문','제 주문을 확인해 주실 수 있나요?','Could you check my order for me?'],['movie','표','제 표를 확인해 주실 수 있나요?','Could you check my ticket for me?'],['overseas','예약','제 예약을 확인해 주실 수 있나요?','Could you check my reservation for me?']]),
-    T(76,'How about [~] instead?','대신 ~하는 건 어때요?',[['movie','다른 영화','대신 다른 영화를 볼까요?','How about watching another movie instead?'],['cafe','다른 카페','대신 다른 카페에 갈까요?','How about going to another cafe instead?'],['park','다음 주','대신 다음 주에 갈까요?','How about going next week instead?']])
+    T(76,'How about [~] instead?','대신 ~하는 건 어때요?',[['movie','다른 영화','대신 다른 영화를 볼까요?','How about watching another movie instead?'],['cafe','다른 카페','대신 다른 카페에 갈까요?','How about going to another cafe instead?'],['park','다음 주','대신 다음 주에 갈까요?','How about going next week instead?']]),
+    T(77,'I think this is different from what I [~].','이건 내가 ~한 것과 다른 것 같아요.',[['domestic','호텔 예약','호텔에서 예약한 내용과 다른 것 같아요.','I think this is different from what I booked.'],['cafe','카페 요청','카페에서 요청한 것과 다른 것 같아요.','I think this is different from what I requested.'],['movie','영화관 안내','영화관에서 예상한 것과 다른 것 같아요.','I think this is different from what I expected.']]),
+    T(78,"Excuse me. I think there's a problem with [~].",'실례합니다. ~에 문제가 있는 것 같아요.',[['cafe','카페 주문','실례합니다. 제 주문에 문제가 있는 것 같아요.',"Excuse me. I think there's a problem with my order."],['domestic','호텔 예약','실례합니다. 제 예약에 문제가 있는 것 같아요.',"Excuse me. I think there's a problem with my reservation."],['movie','영화 표','실례합니다. 제 표에 문제가 있는 것 같아요.',"Excuse me. I think there's a problem with my ticket."]])
   );
 })();
 </script>
@@ -5216,11 +5223,13 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
       ['변경된 날짜를 확인해 주시겠어요?','Could you confirm the new date for me?'],
       ['도와주셔서 감사합니다.','Thanks for your help.']]},
     {id:'wrong-order',title:'잘못 나온 주문 해결하기',situation:'카페에서 주문과 다른 음료를 받았습니다.',steps:[
-      ['실례합니다. 제 주문을 확인해 주시겠어요?','Excuse me. Could you check my order?'],
+      ['실례합니다. 문제가 있는 것 같아요.',"Excuse me. I think there's a problem."],
+      ['제가 주문한 것과 다른 것 같아요.','I think this is different from what I ordered.'],
       ['아이스커피를 주문했는데 뜨거운 커피가 나왔어요.','I ordered iced coffee, but I got hot coffee.'],
-      ['아이스커피로 바꿔 주실 수 있을까요?','Could you change it to iced coffee?'],
-      ['바쁘시면 환불받아도 괜찮아요.','If that’s difficult, could I get a refund instead?'],
-      ['감사합니다. 기다릴게요.','Thank you. I’ll wait here.']]},
+      ['다시 확인해 주시겠어요?','Could you check it again?'],
+      ['가능하다면 아이스커피로 바꾸고 싶어요.',"If possible, I'd like to change it to iced coffee."],
+      ['안 된다면 환불받을 수 있을까요?','If not, could I get a refund?'],
+      ['도와주셔서 감사합니다.','Thank you for your help.']]},
     {id:'cancelled',title:'취소된 약속의 대안 제시하기',situation:'공연이 취소돼 친구에게 다른 계획을 제안합니다.',steps:[
       ['안녕, 잠깐 통화할 수 있어?','Hi, can we talk for a moment?'],
       ['오늘 공연이 취소됐어.','The show was canceled today.'],
