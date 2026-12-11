@@ -448,6 +448,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
 
 </style>
 <style>
+.sentence-alternatives{max-width:890px;margin:12px auto;padding:12px 16px;background:#fff;border:1px solid #e2e6f2;border-radius:12px}.sentence-alternatives[hidden]{display:none}.sentence-alternatives summary{cursor:pointer;color:#5364bc;font-weight:800;font-size:13px}.sentence-alternatives p{margin:10px 0 0;line-height:1.5;font-size:12px;color:#57617c}.sentence-alternatives .alternative-en{color:#33447c;font-weight:700}
 .roleplay-panel{max-width:850px;margin:20px auto;background:#fff;border:1px solid #e7e9f1;border-radius:18px;padding:24px;box-shadow:var(--shadow)}
 .roleplay-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.roleplay-toolbar label{font-size:12px;font-weight:750;color:#65718d}.roleplay-toolbar select{flex:1;min-width:170px;max-width:420px;padding:10px;border:1px solid #d9deed;border-radius:9px;background:#fff}.roleplay-toolbar button,.roleplay-steps button{border:1px solid #d9deed;border-radius:9px;background:#fff;color:#4657a8;padding:9px 12px;font-weight:750}.roleplay-toolbar button[aria-pressed="true"]{background:#edf0ff;border-color:#b9c3ee}
 .roleplay-panel h2{font-size:22px;margin:24px 0 8px}.roleplay-panel>p{color:#65718d;line-height:1.65}.roleplay-steps{list-style:none;counter-reset:role-step;padding:0;display:grid;gap:12px;margin:24px 0}.roleplay-steps li{counter-increment:role-step;padding:16px;border:1px solid #e7e9f1;border-radius:12px}.roleplay-steps li:before{content:counter(role-step,decimal-leading-zero);font-weight:800;color:#5265d2;font-size:11px}.roleplay-steps .roleplay-ko{margin:8px 0;color:#394360;font-weight:700}.roleplay-steps .roleplay-en{margin:10px 0;color:#5265b6;line-height:1.5}.roleplay-steps .roleplay-en[hidden],.roleplay-steps button[hidden]{display:none}.roleplay-steps button{font-size:12px;margin-right:6px}.roleplay-source{font-size:11px}
@@ -533,6 +534,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
               <div class="card-voice-footer" data-no-flip="true"><span id="recordStatus" role="status" aria-live="polite"></span><button id="micHelpInline" class="mic-help-inline" type="button" hidden>Chrome에서 여는 방법 ↗</button><span id="recordPlaybackRow" hidden><audio id="recordPlayback" preload="none" aria-label="내 녹음 다시 듣기"></audio><a id="recordDownload" class="record-download" aria-label="녹음 파일 다운로드" title="녹음 파일 다운로드">↓ 저장</a></span></div>
               <div class="card-source"><span id="sourceBadge" class="source-badge">핵심</span><span id="topicLabel">패턴 연습</span></div>
             </div>
+            <details class="sentence-alternatives" id="sentenceAlternatives" hidden><summary>참고 표현 <span id="alternativeCount"></span></summary><div id="alternativeList"></div></details>
             <details class="related-pattern" id="relatedPatternPanel" hidden><summary id="relatedPatternSummary">↔ 같은 패턴의 다른 주제 보기</summary><div id="relatedPatternContent"></div></details>
             <section class="review-verification" id="reviewVerification" aria-label="3일 연속 복습 확인" hidden><div class="review-verify-top"><div class="review-verify-heading"><strong>3일 연속 암기 확인</strong><span id="reviewVerifyStatus" aria-live="polite">0 / 3일</span></div><div class="review-verify-actions" role="group" aria-label="오늘의 복습 결과"><button id="reviewMarkO" type="button" aria-label="오늘 외웠음 O" aria-pressed="false">O</button><button id="reviewMarkX" type="button" aria-label="오늘 헷갈렸음 X" aria-pressed="false">X</button></div></div><div class="review-verify-bottom"><div class="review-verify-days" id="reviewVerifyDays" aria-label="연속 암기 확인 횟수"><span>1일</span><span>2일</span><span>3일</span></div><button id="reviewCompleteButton" type="button" hidden>✓ 복습 완료 · 목록에서 빼기</button></div><p class="review-verify-hint" id="reviewVerifyHint" aria-live="polite">하루에 O 한 번만 인정돼. X를 누르면 0일부터 다시 시작해.</p></section>
             <div class="card-maintain" hidden><button type="button" id="removeCardButton">학습 목록에서 제외</button></div>
@@ -556,7 +558,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <h2 id="templatePattern">I really enjoy [~] in my free time.</h2>
           <p id="templateKorean" class="template-meaning"></p>
           <p id="templateNote" class="template-note" hidden></p>
-          <div class="template-examples-head"><strong>같은 틀 · 주제별 예문 3개</strong><span>한국어 → 영어</span></div>
+          <div class="template-examples-head"><strong>같은 틀 · 주제별 예문</strong><span>한국어 → 영어</span></div>
           <div id="templateExamples" class="template-examples"></div>
         </article>
         <div class="template-nav"><button id="templatePrev" type="button" aria-label="이전 패턴" title="이전 패턴">❮</button><button id="templateNext" type="button" aria-label="다음 패턴" title="다음 패턴">❯</button></div>
@@ -2877,7 +2879,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     T(73,'Is [~] available?','~을 이용할 수 있나요?',[['cafe','좌석','좌석이 남아 있나요?','Is a seat available?'],['domestic','주차','주차할 수 있나요?','Is parking available?'],['domestic','호텔 객실','호텔 객실을 이용할 수 있나요?','Is a hotel room available?']]),
     T(74,'Could I change [~] to [~]?','~을 ~으로 변경할 수 있을까요?',[['movie','영화 표','표를 토요일로 바꿀 수 있을까요?','Could I change my ticket to Saturday?'],['domestic','예약','예약을 다음 주로 바꿀 수 있을까요?','Could I change my reservation to next week?'],['concert','공연 표','표를 저녁 공연으로 바꿀 수 있을까요?','Could I change my ticket to the evening show?']]),
     T(75,'Could you check [~] for me?','~을 확인해 주실 수 있나요?',[['cafe','주문','제 주문을 확인해 주실 수 있나요?','Could you check my order for me?'],['movie','표','제 표를 확인해 주실 수 있나요?','Could you check my ticket for me?'],['overseas','예약','제 예약을 확인해 주실 수 있나요?','Could you check my reservation for me?']]),
-    T(76,'How about [~] instead?','대신 ~하는 건 어때요?',[['movie','다른 영화','대신 다른 영화를 볼까요?','How about watching another movie instead?'],['cafe','다른 카페','대신 다른 카페에 갈까요?','How about going to another cafe instead?'],['park','다음 주','대신 다음 주에 갈까요?','How about going next week instead?']]),
+    T(76,'How about [~] instead?','대신 ~하는 건 어때요?',[['movie','다른 영화','대신 다른 영화를 볼까요?','How about watching another movie instead?'],['cafe','다른 카페','대신 다른 카페에 갈까요?','How about going to another cafe instead?'],['park','다음 주','대신 다음 주에 갈까요?','How about going next week instead?'],['overseas','다른 호텔','대신 다른 호텔을 예약할까요?','How about booking another hotel instead?'],['overseas','다른 객실','대신 다른 객실을 이용하는 건 어때요?','How about getting another room instead?'],['domestic','다른 도시','대신 다른 도시를 방문할까요?','How about visiting another city instead?'],['domestic','다음 주말','대신 다음 주말에 갈까요?','How about going next weekend instead?'],['cafe','내일 만나기','대신 내일 만날까요?','How about meeting tomorrow instead?'],['cafe','다른 음료','대신 다른 음료를 주문할까요?','How about ordering something else instead?'],['music','다른 콘서트','대신 다른 콘서트에 갈까요?','How about going to another concert instead?']]),
     T(77,'I think this is different from what I [~].','이건 내가 ~한 것과 다른 것 같아요.',[['domestic','호텔 예약','호텔에서 예약한 내용과 다른 것 같아요.','I think this is different from what I booked.'],['cafe','카페 요청','카페에서 요청한 것과 다른 것 같아요.','I think this is different from what I requested.'],['movie','영화관 안내','영화관에서 예상한 것과 다른 것 같아요.','I think this is different from what I expected.']]),
     T(78,"Excuse me. I think there's a problem with [~].",'실례합니다. ~에 문제가 있는 것 같아요.',[['cafe','카페 주문','실례합니다. 제 주문에 문제가 있는 것 같아요.',"Excuse me. I think there's a problem with my order."],['domestic','호텔 예약','실례합니다. 제 예약에 문제가 있는 것 같아요.',"Excuse me. I think there's a problem with my reservation."],['movie','영화 표','실례합니다. 제 표에 문제가 있는 것 같아요.',"Excuse me. I think there's a problem with my ticket."]])
   );
@@ -2929,6 +2931,24 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   });
   const baseCards=[...builtInCards,...templateCards,...pdfCards,...(window.OPIC_FREQUENT_QUESTION_CARDS||[]),...answerFocusCards];
   const baseCardById=new Map(baseCards.map(card=>[card.id,card]));
+  // The first ID is the easy representative. Other IDs, edits and recordings remain intact.
+  const equivalentGroups=[
+    ['p221-core','pdf11367-019'],
+    ['p238-core','pdf11367-024'],
+    ['p236-core','pdf11367-023'],
+    ['p263-core','pdf11367-004'],
+    ['p267-core','pdf11367-007'],
+    ['p156-core','pdf11367-027'],
+    ['p107-v1','p323-core'],
+    ['p37-v1','p65-v1'],
+    ['t60-e1','t60-e3'],
+    ['t68-e1','t68-e3'],
+    ['t72-e1','fq-001'],
+    ['t74-e2','fq-008'],
+    ['t76-e1','fq-015'],
+    ['t76-e7','fq-016']
+  ].filter(group=>group.every(id=>baseCardById.has(id)));
+  const groupById=new Map(equivalentGroups.flatMap(group=>group.map(id=>[id,group])));
   const storeKey = 'opic-im3-playbook-v1';
   function readSaved() {
     try { return JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch { return {}; }
@@ -2944,7 +2964,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     const cleaned=Object.create(null);
     if (!raw || typeof raw!=='object' || Array.isArray(raw)) return cleaned;
     for (const [id,row] of Object.entries(raw).slice(0,2000)) {
-      if (!/^(?:p\d{1,3}-(?:core|v\d+)|t\d{2}-e[123]|pdf11367-\d{3}|fq-\d{3}|qa-(?:qpdf|qsurvey|qphoto|qrecent|qrole)-\d{3}-\d{2}|custom-[\w-]{5,90})$/.test(id) || !row || typeof row!=='object') continue;
+      if (!/^(?:p\d{1,3}-(?:core|v\d+)|t\d{2}-e(?:[1-9]|1[0-2])|pdf11367-\d{3}|fq-\d{3}|qa-(?:qpdf|qsurvey|qphoto|qrecent|qrole)-\d{3}-\d{2}|custom-[\w-]{5,90})$/.test(id) || !row || typeof row!=='object') continue;
       if (dayOrdinal(row.lastDay)===null || !['O','X'].includes(row.lastResult)) continue;
       const streak=row.lastResult==='X'?0:(Number.isInteger(row.streak)?Math.max(1,Math.min(3,row.streak)):1);
       cleaned[id]={lastDay:row.lastDay,lastResult:row.lastResult,streak,ready:streak===3 && row.ready===true};
@@ -3029,6 +3049,30 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     lastCardId:typeof savedPosition.cardId === 'string' ? savedPosition.cardId : null,
     editingId:null, editingBuiltInId:null,shuffledIds:null,manageFilter:'visible',manageQuery:'',manageLimit:20
   };
+  function activeGroup(id) {
+    const group=groupById.get(id);
+    // A user-edited sentence may have acquired a different meaning; keep it separate.
+    return group && !group.some(member=>state.overrides[member]) ? group : null;
+  }
+  const representativeId=id=>activeGroup(id)?.[0]||id;
+  const relatedIds=id=>activeGroup(id)||[id];
+  function applyRepresentativeState() {
+    for (const group of equivalentGroups) {
+      if (!activeGroup(group[0])) continue;
+      const [representative,...alternatives]=group;
+      for (const field of ['review','known','saved']) {
+        if (group.some(id=>state[field].has(id))) state[field].add(representative);
+      }
+      if (state.review.has(representative)) state.known.delete(representative);
+      if (!state.reviewChecks[representative]) {
+        const checks=alternatives.map(id=>state.reviewChecks[id]).filter(Boolean);
+        checks.sort((a,b)=>b.lastDay.localeCompare(a.lastDay)||Number(b.ready)-Number(a.ready)||b.streak-a.streak);
+        if (checks[0]) state.reviewChecks[representative]={...checks[0]};
+      }
+    }
+    if (state.lastCardId) state.lastCardId=representativeId(state.lastCardId);
+  }
+  applyRepresentativeState();
   // 이전 백업에서 한 카드가 두 상태에 모두 들어 있었더라도 하나로 정리합니다.
   for (const id of state.known) state.review.delete(id);
   // 이전 버전의 '강의/서베이' 혼합 분류를 없애도 마지막 카드 위치는 이어 받습니다.
@@ -3113,15 +3157,25 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   }
   function completeReview(id) {
     if (!state.review.has(id) || !reviewProgress(id).ready) return false;
-    state.review.delete(id);
+    for (const member of relatedIds(id)) state.review.delete(member);
     state.known.add(id);
     state.revealed=false;
     refresh();
     $('studyNotice').textContent='3일 연속 암기 확인 완료! 이 문장을 복습 목록에서 빼고 “외웠어요”에 추가했어.';
     return true;
   }
-  const availableCards = () => cards.filter(card => !state.hidden.has(card.id));
+  const availableCards = () => cards.filter(card => !state.hidden.has(card.id) && representativeId(card.id)===card.id).map(card=>{
+    const group=activeGroup(card.id);
+    return group ? {...card,topics:[...new Set(group.flatMap(id=>cards.find(item=>item.id===id)?.topics||[]))],priority:group.some(id=>cards.find(item=>item.id===id)?.priority)} : card;
+  });
   const currentCard = () => deck[state.index] || null;
+  function sourceMatches(card) {
+    if (state.sourceFilter==='all') return true;
+    return relatedIds(card.id).some(id=>{
+      const origin=cards.find(item=>item.id===id)?.origin||'';
+      return state.sourceFilter==='lecture' ? origin.startsWith('lecture-') : origin===state.sourceFilter;
+    });
+  }
 
   function rebuildCards() {
     cards = [...baseCards.map(card=>applyOverride(card,state.overrides)),...state.custom];
@@ -3147,7 +3201,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   }
 
   function renderCategories() {
-    const countBasis=availableCards().filter(card=>state.sourceFilter==='all' || (state.sourceFilter==='lecture'&&card.origin.startsWith('lecture-')) || (state.sourceFilter==='original'&&card.origin==='original') || (state.sourceFilter==='template'&&card.origin==='template') || (state.sourceFilter==='notes'&&card.origin==='notes') || (state.sourceFilter==='pdf'&&card.origin==='pdf') || (state.sourceFilter==='custom'&&card.origin==='custom'));
+    const countBasis=availableCards().filter(sourceMatches);
     $('topicSelect').innerHTML = ['focus','survey','extra'].map(group=>{
       const options=categories.filter(cat=>cat.group===group).map(cat=>{
         const count=cat.id==='all'?countBasis.length:countBasis.filter(card=>card.topics.includes(cat.id)).length;
@@ -3171,21 +3225,15 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
 
   function filteredCards() {
     const q = state.query.trim().toLocaleLowerCase();
-    const filtered = cards.filter(card => {
-      if (state.hidden.has(card.id)) return false;
+    const filtered = availableCards().filter(card => {
       if (state.category !== 'all' && !card.topics.includes(state.category)) return false;
-      if (state.sourceFilter === 'lecture' && !card.origin.startsWith('lecture-')) return false;
-      if (state.sourceFilter === 'original' && card.origin !== 'original') return false;
-      if (state.sourceFilter === 'template' && card.origin !== 'template') return false;
-      if (state.sourceFilter === 'notes' && card.origin !== 'notes') return false;
-      if (state.sourceFilter === 'pdf' && card.origin !== 'pdf') return false;
-      if (state.sourceFilter === 'custom' && card.origin !== 'custom') return false;
+      if (!sourceMatches(card)) return false;
       if (state.mode === 'priority' && !card.priority) return false;
       if (state.mode === 'core' && card.kind !== 'core') return false;
       if (state.mode === 'variation' && card.kind !== 'variation') return false;
       if (state.mode === 'review' && !state.review.has(card.id)) return false;
       if (state.mode === 'saved' && !state.saved.has(card.id)) return false;
-      if (q && !`${card.ko} ${card.en} ${card.topic} ${card.source} ${nameFor(card.category)}`.toLocaleLowerCase().includes(q)) return false;
+      if (q && !`${relatedIds(card.id).map(id=>{const item=cards.find(x=>x.id===id);return item?`${item.ko} ${item.en}`:'';}).join(' ')} ${card.topic} ${card.source} ${nameFor(card.category)}`.toLocaleLowerCase().includes(q)) return false;
       return true;
     });
     if (!state.shuffledIds) return filtered;
@@ -3792,6 +3840,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   let copyStatusTimer;
   function renderCard() {
     if (deck.length === 0) {
+      $('sentenceAlternatives').hidden=true;
       $('deckArea').hidden = true;
       $('reviewVerification').hidden=true;
       $('emptyState').hidden = false;
@@ -3828,6 +3877,14 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     $('cardCategory').textContent = chapterName;
     $('koreanSentence').textContent = card.ko;
     $('englishSentence').textContent = card.en;
+    const alternatives=relatedIds(card.id).slice(1).map(id=>cards.find(item=>item.id===id)).filter(item=>item && !state.hidden.has(item.id));
+    $('sentenceAlternatives').hidden=!state.revealed || !alternatives.length;
+    $('alternativeCount').textContent=`(${alternatives.length})`;
+    $('alternativeList').replaceChildren(...alternatives.map(item=>{
+      const row=document.createElement('p');
+      const english=document.createElement('span');english.className='alternative-en';english.textContent=item.en;
+      row.append(english,document.createTextNode(` · ${item.ko}`));return row;
+    }));
     clearTimeout(copyStatusTimer);
     $('copyEnglishStatus').textContent = '';
     const audioPlayer = $('cardAudio');
@@ -3882,7 +3939,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   function refresh() {
     deck = filteredCards();
     if (state.lastCardId) {
-      const savedIndex = deck.findIndex(card=>card.id===state.lastCardId);
+      const savedIndex = deck.findIndex(card=>card.id===representativeId(state.lastCardId));
       if (savedIndex >= 0) state.index = savedIndex;
       state.lastCardId = null;
     }
@@ -4172,11 +4229,12 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   }
 
   function openCardById(id) {
-    const card=cards.find(item=>item.id===id && !state.hidden.has(item.id));
+    const representative=representativeId(id);
+    const card=availableCards().find(item=>item.id===representative);
     if (!card) return;
     state.category=card.category;
     state.sourceFilter='all';state.mode='all';state.query='';state.index=0;
-    state.lastCardId=id;state.revealed=false;
+    state.lastCardId=representative;state.revealed=false;
     $('searchInput').value='';
     refresh();
     showPage('study');
@@ -4260,6 +4318,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       continuous.index=state.listen.index;
       continuous.queue=[];
       rebuildCards();
+      applyRepresentativeState();
       const position=data.position||{};
       state.category=categories.some(x=>x.id===position.category)?position.category:'music';
     state.sourceFilter=['all','lecture','original','template','notes','pdf','custom'].includes(position.sourceFilter)?position.sourceFilter:'all';
@@ -4920,7 +4979,12 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
   });
   $('saveButton').addEventListener('click', event => {
     event.stopPropagation();
-    if (deck.length) toggleSet(state.saved, deck[state.index].id);
+    if (deck.length) {
+      const id=deck[state.index].id;
+      if (state.saved.has(id)) for (const member of relatedIds(id)) state.saved.delete(member);
+      else state.saved.add(id);
+      refresh();
+    }
   });
   $('cardAudio').addEventListener('error', () => {
     $('sessionStatus').textContent = '음성 파일 재생 오류 — 브라우저를 새로고침해 봐.';
@@ -4935,7 +4999,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
       if (!completeReview(id)) $('reviewVerifyHint').textContent='3일 연속 O를 확인하면 복습에서 빼고 “외웠어요”로 옮길 수 있어.';
       return;
     }
-    if (state.known.has(id)) state.known.delete(id);
+    if (state.known.has(id)) for (const member of relatedIds(id)) state.known.delete(member);
     else state.known.add(id);
     persist(); refresh();
   });
@@ -4947,10 +5011,10 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
         $('reviewVerifyHint').textContent='복습 목록에서 빼려면 날짜를 달리해 O를 3번 연속 체크해 줘.';
         return;
       }
-      state.review.delete(id);
+      for (const member of relatedIds(id)) state.review.delete(member);
     } else {
       state.review.add(id);
-      state.known.delete(id);
+      for (const member of relatedIds(id)) state.known.delete(member);
       delete state.reviewChecks[id];
     }
     persist(); refresh();
