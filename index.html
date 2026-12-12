@@ -5242,7 +5242,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
           return {ko:item.ko.trim(),en:item.en.trim(),sourceCardId:typeof item.sourceCardId==='string'?item.sourceCardId.slice(0,90):''}
         });
         incoming[row.questionId]={koreanAnswer:typeof draft==='string'&&draft.trim()?draft:row.koreanAnswer,englishAnswer:row.englishAnswer,sentences};
-        if(!drafts[row.questionId])drafts[row.questionId]={ko:row.koreanAnswer,updatedAt:new Date().toISOString()};
+        if(typeof draft!=='string'||!draft.trim())drafts[row.questionId]={ko:row.koreanAnswer,updatedAt:new Date().toISOString()};
         if(!firstId)firstId=row.questionId;
         count++;
       }
@@ -5299,7 +5299,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   $('pdfQuestionStop').addEventListener('click',()=>stop());
   window.addEventListener('opic-continuous-start',()=>{if(playing)stop('복습·전체 듣기를 시작해서 질문 재생을 정지했어.')});
   $('pdfQuestionPrev').addEventListener('click',()=>move(-1));$('pdfQuestionNext').addEventListener('click',()=>move(1));
-  $('pdfAnswerKorean').addEventListener('input',event=>{const q=list()[index];if(!q)return;updateDraft(q.id,event.target.value);const translated=answerState.translations[q.id];$('pdfAnswerEnglishPanel').hidden=!translated||translated.koreanAnswer!==event.target.value;$('pdfAnswerStatus').textContent=translated&&translated.koreanAnswer!==event.target.value?'답변을 수정했습니다. 다시 영문화해 주세요.':'입력 중 · 자동 저장됩니다.'});
+  $('pdfAnswerKorean').addEventListener('input',event=>{const q=list()[index];if(!q)return;updateDraft(q.id,event.target.value);const translated=answerState.translations[q.id];$('pdfAnswerEnglishPanel').hidden=!translated||translated.koreanAnswer!==event.target.value;if(!$('pdfAnswerEnglishPanel').hidden)$('pdfAnswerEnglish').textContent=translated.englishAnswer;$('pdfAnswerStatus').textContent=translated&&translated.koreanAnswer!==event.target.value?'답변을 수정했습니다. 다시 영문화해 주세요.':'입력 중 · 자동 저장됩니다.'});
   $('pdfAnswerSave').addEventListener('click',()=>{$('pdfAnswerStatus').textContent=saveAnswers()?'이 기기에 답변을 저장했습니다.':'저장에 실패했습니다.'});
   $('pdfAnswerExport').addEventListener('click',downloadAnswerDrafts);
   $('pdfAnswerImportButton').addEventListener('click',()=>{$('pdfAnswerStatus').textContent='영문 답변 JSON 파일을 선택해 주세요.';$('pdfAnswerImport').click()});
