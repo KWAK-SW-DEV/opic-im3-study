@@ -5226,7 +5226,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
     {name:'교통',category:'surprise',items:[['What kinds of transportation do people use in your city?','사는 도시에서 사람들은 어떤 교통수단을 이용하나요?'],['How do you usually get around? Describe a typical trip.','보통 어떻게 이동하나요? 평소 이동 과정을 말해 주세요.'],['Tell me about a time you had trouble with transportation. What happened?','교통수단 때문에 곤란했던 경험을 말해 주세요. 무슨 일이 있었나요?']]},
     {name:'기술',category:'surprise',items:[['What technology do people use in their daily lives?','사람들은 일상에서 어떤 기술을 사용하나요?'],['How do you usually use your smartphone during the day?','하루 동안 스마트폰을 보통 어떻게 사용하나요?'],['Tell me about a time your phone stopped working. What did you do?','휴대전화가 작동하지 않았던 경험과 대처 방법을 말해 주세요.']]}
   ];
-  const mockStage=['자기소개','주제 A · 묘사','주제 A · 일상','주제 A · 경험','주제 B · 묘사','주제 B · 일상','주제 B · 경험','주제 C · 묘사','주제 C · 세부','주제 C · 경험','롤플레이 · 질문하기','롤플레이 · 문제 해결','롤플레이 · 관련 경험','확장 · 비교','확장 · 의견'];
+  const mockStage=['자기소개','주제 A · 묘사','주제 A · 일상','주제 A · 경험','주제 B · 묘사','주제 B · 일상','주제 B · 경험','돌발 · 묘사','돌발 · 일상','돌발 · 경험','롤플레이 · 질문하기','롤플레이 · 문제 해결','롤플레이 · 관련 경험','확장 · 비교','확장 · 의견'];
   const introQuestions=questions.filter(q=>q.category==='intro');
   const roleQuestions=questions.filter(q=>q.id.startsWith('qrole-')||/^(?:You want to|You need to|Call (?:your|the)|You are planning|You purchased the wrong|You received the wrong|I'm sorry,? but there is a problem)/i.test(q.en));
   const roleIds=new Set(roleQuestions.map(q=>q.id));
@@ -5330,8 +5330,8 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   const categories=window.OPIC_CATEGORIES||[];
   const label=id=>({'surprise':'돌발주제','performance':'공연 보기','concert':'콘서트 보기','camping':'캠핑하기','swimming':'수영','walk':'걷기·조깅','beach':'해변 가기','overseas':'해외여행'}[id]||categories.find(item=>item.id===id)?.name||id);
   let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}}catch{}
-  let category=typeof saved.category==='string'&&saved.category!=='all'?saved.category:'mock-0';
-  let index=category==='mock-0'&&saved.category==='all'?0:Number.isInteger(saved.index)?saved.index:0;
+  let category=typeof saved.category==='string'&&(saved.category!=='all'||saved.modeVersion===2)?saved.category:'mock-0';
+  let index=category==='mock-0'&&saved.category==='all'&&saved.modeVersion!==2?0:Number.isInteger(saved.index)?saved.index:0;
   let gap=[0,1,2,3,5,8,10].includes(Number(saved.gap))?Number(saved.gap):2;
   let speed=[0.75,0.85,1,1.15,1.25].includes(Number(saved.speed))?Number(saved.speed):1;
   let phase='en1',playing=false,paused=false,timer=null,waiting=false,token=0,wakeLock=null;
@@ -5342,7 +5342,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   if(![...mockRounds.map(round=>round.id),'all',...ids].includes(category))category='mock-0';
   select.value=category;$('pdfQuestionGap').value=String(gap);$('pdfQuestionSpeed').value=String(speed);
   function list(){const round=mockRounds.find(item=>item.id===category);return round?round.rows:category==='all'?questions:questions.filter(q=>q.category===category)}
-  function save(){try{localStorage.setItem(storeKey,JSON.stringify({category,index,gap,speed}))}catch{}}
+  function save(){try{localStorage.setItem(storeKey,JSON.stringify({category,index,gap,speed,modeVersion:2}))}catch{}}
   function render(){const rows=list();index=Math.max(0,Math.min(index,rows.length-1));const q=rows[index];if(!q)return;
     $('pdfQuestionEnglish').textContent=q.en;$('pdfQuestionKorean').textContent=q.ko;
     $('pdfQuestionSource').textContent=q.source+' · '+label(q.category);
