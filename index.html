@@ -473,6 +473,15 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
   .question-answer-actions>*{flex:0 1 auto!important;min-width:0;font-size:11px;padding-inline:7px}
   .workbench-actions button,.workbench-actions .file-label{font-size:11px}
 }
+
+/* Compact question controls: one full-width round picker, two short settings, then loop. */
+.pdf-question-controls{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(110px,1fr)) auto;align-items:end;gap:8px}
+.pdf-question-controls label{min-width:0;max-width:none;flex:none}
+.pdf-question-controls select{width:100%;min-width:0;min-height:38px;padding:6px 8px;font-size:12px}
+.pdf-question-controls .pdf-loop-toggle{display:flex;align-items:center;gap:5px;min-height:38px;padding:5px 8px;border:1px solid #dce1ee;border-radius:9px;background:#fff;white-space:nowrap;font-size:11px;cursor:pointer}
+.pdf-loop-toggle input{width:16px;height:16px;accent-color:#5368d5}
+.pdf-script-panel label{max-width:460px;min-width:0}.pdf-script-panel select{width:100%;min-width:0;min-height:38px;font-size:12px}
+@media(max-width:640px){.pdf-question-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.pdf-question-controls label:first-child{grid-column:1/-1}.pdf-question-controls .pdf-loop-toggle{grid-column:1/-1;justify-self:start;min-height:34px}.pdf-question-actions button{min-height:38px}}
 </style>
 </head>
 <body>
@@ -593,7 +602,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
       <section class="app-page" id="questionsView" data-page="questions" aria-labelledby="questionsHeading" hidden>
         <div class="page-heading"><div><span class="eyebrow eyebrow-accent">MOCK QUESTIONS</span><h1 id="questionsHeading">오픽 모의고사 질문</h1><p>15문항씩 실제 시험과 비슷한 순서로 듣고 답해 봐. 기존 주제별 연습도 선택할 수 있어.</p></div></div>
         <div class="pdf-question-panel">
-          <div class="pdf-question-controls"><label>회차·주제<select id="pdfQuestionCategory"></select></label><label>읽기 사이 간격<select id="pdfQuestionGap"><option value="0">0초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="10">10초</option></select></label><label>영어 읽기 속도<select id="pdfQuestionSpeed"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label></div>
+          <div class="pdf-question-controls"><label>회차·주제<select id="pdfQuestionCategory"></select></label><label>읽기 사이 간격<select id="pdfQuestionGap"><option value="0">0초</option><option value="1">1초</option><option value="2">2초</option><option value="3">3초</option><option value="5">5초</option><option value="8">8초</option><option value="10">10초</option></select></label><label>영어 읽기 속도<select id="pdfQuestionSpeed"><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1.0배</option><option value="1.15">1.15배</option><option value="1.25">1.25배</option></select></label><label class="pdf-loop-toggle"><input id="pdfMockLoop" type="checkbox" /> ♾ 전체 회차 순환</label></div>
           <div class="pdf-question-meta"><span id="pdfQuestionSource"></span><span id="pdfQuestionCounter"></span></div><p id="pdfMockStage" class="question-answer-help" aria-live="polite"></p>
           <article class="pdf-question-card"><span class="eyebrow eyebrow-accent">ENGLISH QUESTION</span><p id="pdfQuestionEnglish" lang="en"></p><span class="eyebrow">한국어 뜻</span><p id="pdfQuestionKorean" lang="ko"></p></article>
           <section class="question-answer-editor" aria-label="내 질문 답변"><label for="pdfAnswerKorean">내 한국어 답변</label><textarea id="pdfAnswerKorean" rows="5" maxlength="5000" placeholder="이 질문에 대한 내 이야기를 한국어로 적어 주세요. 입력 내용은 이 브라우저에 자동 저장됩니다."></textarea><div class="question-answer-actions"><button id="pdfAnswerSave" type="button" aria-label="답변 저장">✓ 저장</button><button id="pdfAnswerExport" type="button" aria-label="저장한 모든 답변 영문화 요청 파일 받기">↓ 영문화 요청</button><button id="pdfAnswerImportButton" type="button" aria-label="영문 답변 JSON 파일 선택">↑ 영문 가져오기</button><input id="pdfAnswerImport" type="file" accept=".json,application/json,text/plain" aria-label="영문 답변 JSON 파일" class="question-answer-file-input" /></div><p id="pdfAnswerStatus" role="status" aria-live="polite"></p><div id="pdfAnswerEnglishPanel" hidden><strong>완성된 영어 답변</strong><p id="pdfAnswerEnglish" lang="en"></p><p>학습 탭의 ‘질문 답변 집중’에서 문장별로 연습할 수 있습니다.</p></div><p class="question-answer-help">영문 답변 파일을 내려받아 같은 기기에서 ‘↑ 영문 가져오기’를 누르고 JSON 파일을 선택해 주세요. 가져온 답변이 있는 첫 질문으로 이동합니다. 한국어 답변과 학습 기록은 유지됩니다.</p></section>
@@ -5334,15 +5343,16 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   let index=category==='mock-0'&&saved.category==='all'&&saved.modeVersion!==2?0:Number.isInteger(saved.index)?saved.index:0;
   let gap=[0,1,2,3,5,8,10].includes(Number(saved.gap))?Number(saved.gap):2;
   let speed=[0.75,0.85,1,1.15,1.25].includes(Number(saved.speed))?Number(saved.speed):1;
+  let loopAll=saved.loopAll===true;
   let phase='en1',playing=false,paused=false,announcing=false,timer=null,waiting=false,token=0,wakeLock=null;
   const select=$('pdfQuestionCategory');
   const ids=[...new Set(questions.map(q=>q.category))];
   for(const round of mockRounds){const option=document.createElement('option');option.value=round.id;option.textContent=round.title;select.append(option)}
   for(const id of ['all',...ids]){const option=document.createElement('option');option.value=id;option.textContent=id==='all'?'주제별 · 전체 질문':label(id);select.append(option)}
   if(![...mockRounds.map(round=>round.id),'all',...ids].includes(category))category='mock-0';
-  select.value=category;$('pdfQuestionGap').value=String(gap);$('pdfQuestionSpeed').value=String(speed);
+  select.value=category;$('pdfQuestionGap').value=String(gap);$('pdfQuestionSpeed').value=String(speed);$('pdfMockLoop').checked=loopAll;
   function list(){const round=mockRounds.find(item=>item.id===category);return round?round.rows:category==='all'?questions:questions.filter(q=>q.category===category)}
-  function save(){try{localStorage.setItem(storeKey,JSON.stringify({category,index,gap,speed,modeVersion:2}))}catch{}}
+  function save(){try{localStorage.setItem(storeKey,JSON.stringify({category,index,gap,speed,loopAll,modeVersion:2}))}catch{}}
   function render(){const rows=list();index=Math.max(0,Math.min(index,rows.length-1));const q=rows[index];if(!q)return;
     $('pdfQuestionEnglish').textContent=q.en;$('pdfQuestionKorean').textContent=q.ko;
     $('pdfQuestionSource').textContent=q.source+' · '+label(q.category);
@@ -5376,8 +5386,8 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
       phase='en1';
       if(index===list().length-1&&category.startsWith('mock-')){
         const next=mockRounds.findIndex(item=>item.id===category)+1;
-        if(next>=mockRounds.length){stop('모든 모의고사를 다 들었습니다.');return}
-        category=mockRounds[next].id;select.value=category;index=0;render();announceRound();return;
+        if(next>=mockRounds.length&&!loopAll){stop('모든 모의고사를 다 들었습니다.');return}
+        category=mockRounds[next%mockRounds.length].id;select.value=category;index=0;render();announceRound();return;
       }
       index=(index+1)%list().length;render();
     }
@@ -5403,6 +5413,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   select.addEventListener('change',()=>{stop();category=select.value;index=0;render()});
   $('pdfQuestionGap').addEventListener('change',e=>{gap=Number(e.target.value);save()});
   $('pdfQuestionSpeed').addEventListener('change',e=>{speed=Number(e.target.value);save()});
+  $('pdfMockLoop').addEventListener('change',e=>{loopAll=e.target.checked;save()});
   const scriptsSelect=$('pdfScriptSelect');scripts.forEach((item,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`${label(item.category)} · ${item.source}`;scriptsSelect.append(opt)});
   function showScript(){const item=scripts[Number(scriptsSelect.value)];if(!item)return;$('pdfScriptSource').textContent=item.source;$('pdfScriptText').textContent=item.en}
   scriptsSelect.addEventListener('change',showScript);showScript();render();
