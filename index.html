@@ -5261,6 +5261,23 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   const surprisePending=questions.filter(q=>q.category==='surprise'&&!roleIds.has(q.id));
   const pending=questions.filter(q=>q.category!=='intro'&&q.category!=='surprise'&&!roleIds.has(q.id));
   const rolePending=[...roleQuestions];
+  const mockActivity={home:['spend time at home','집에서 시간을 보낼 때'],movie:['go to the movies','영화를 보러 갈 때'],cafe:['go to a cafe','카페에 갈 때'],domestic:['travel within your country','국내 여행을 할 때'],park:['visit a park','공원에 갈 때'],music:['listen to music','음악을 들을 때'],walk:['go for a walk','산책할 때'],overseas:['travel abroad','해외여행을 할 때'],concert:['go to a concert','콘서트에 갈 때'],camping:['go camping','캠핑할 때'],beach:['go to the beach','해변에 갈 때'],swimming:['go swimming','수영하러 갈 때'],performance:['go to a live show','공연을 보러 갈 때']};
+  const comparisonQuestion={home:['How is your home different from a place where you lived before?','지금 사는 집과 예전에 살던 곳은 어떻게 다른가요?'],movie:['How has the way you watch movies changed over the years?','영화를 보는 방식이 지난 몇 년 동안 어떻게 바뀌었나요?'],cafe:['How are the cafes you visit now different from the ones you visited before?','요즘 가는 카페와 예전에 가던 카페는 어떻게 다른가요?'],domestic:['How has the way you travel within your country changed?','국내 여행 방식이 어떻게 바뀌었나요?'],park:['How is a park you visit now different from one you visited as a child?','요즘 가는 공원과 어릴 때 가던 공원은 어떻게 다른가요?'],music:['How has the way you listen to music changed over the years?','음악을 듣는 방식이 지난 몇 년 동안 어떻게 바뀌었나요?'],walk:['How are your walks now different from your walks in the past?','요즘 산책과 예전 산책은 어떻게 다른가요?'],overseas:['How was your most recent trip abroad different from your first one?','최근 해외여행과 첫 해외여행은 어떻게 달랐나요?'],concert:['How was your most recent concert different from one you saw before?','최근 콘서트와 전에 본 콘서트는 어떻게 달랐나요?'],camping:['How has your camping routine changed over time?','캠핑하는 방식이 시간이 지나며 어떻게 바뀌었나요?'],beach:['How is the beach you visit now different from the one you visited as a child?','요즘 가는 해변과 어릴 때 갔던 해변은 어떻게 다른가요?'],swimming:['How is swimming now different from when you first learned?','요즘 수영과 처음 배울 때의 수영은 어떻게 다른가요?'],performance:['How are the shows you watch now different from the ones you watched before?','요즘 보는 공연과 예전에 본 공연은 어떻게 다른가요?']};
+  const roleSituations={
+    home:[['You are looking for a new apartment. Call the real estate office and ask about its location, rooms, and price.','새 아파트를 알아보고 있습니다. 부동산에 전화해 위치, 방, 가격을 물어보세요.'],['A light in your apartment is broken. Call the building manager, explain the problem, and ask when it can be fixed.','아파트 전등이 고장 났습니다. 관리인에게 전화해 설명하고 수리 일정을 물어보세요.']],
+    movie:[['Call a movie theater and ask about showtimes, available seats, and ticket prices.','영화관에 전화해 상영 시간, 남은 좌석, 표 가격을 물어보세요.'],['You bought a ticket for the wrong day. Call the theater, explain the mistake, and ask to change it.','날짜를 잘못 골라 영화표를 샀습니다. 영화관에 전화해 설명하고 변경을 요청하세요.']],
+    cafe:[['Call a cafe and ask about its opening hours, seats, and takeout service.','카페에 전화해 영업시간, 좌석, 포장 서비스를 물어보세요.'],['You received the wrong drink. Explain your order to the cafe staff and ask them to change it.','다른 음료를 받았습니다. 카페 직원에게 주문 내용을 설명하고 교환을 요청하세요.']],
+    domestic:[['Call a hotel before a domestic trip. Ask about room prices, parking, and check-in time.','국내 여행 전 호텔에 전화해 객실 가격, 주차, 체크인 시간을 물어보세요.'],['Your train was canceled. Call your travel companion, explain what happened, and suggest another way to get there.','기차가 취소됐습니다. 동행인에게 전화해 설명하고 다른 이동 방법을 제안하세요.']],
+    park:[['Call a park information desk and ask about opening hours, parking, and things to do there.','공원 안내소에 전화해 개방 시간, 주차, 할 일을 물어보세요.'],['The park is closed when you arrive. Call your friend, explain the situation, and suggest another place.','공원에 도착했는데 문을 닫았습니다. 친구에게 설명하고 다른 장소를 제안하세요.']],
+    music:[['Call a music store and ask about headphones, their price, and whether you can try them.','음악 용품점에 전화해 헤드폰 종류, 가격, 체험 가능 여부를 물어보세요.'],['The headphones you bought do not work. Call the store, explain the problem, and ask for an exchange.','산 헤드폰이 작동하지 않습니다. 가게에 전화해 설명하고 교환을 요청하세요.']],
+    walk:[['Call a friend and ask when and where you can meet for a walk. Ask what you should bring.','친구에게 전화해 산책 시간과 장소, 준비물을 물어보세요.'],['It starts raining before your walk. Call your friend, explain the weather, and suggest a new plan.','산책 전에 비가 옵니다. 친구에게 날씨를 설명하고 다른 계획을 제안하세요.']],
+    overseas:[['Call a hotel abroad and ask about room prices, breakfast, and airport transportation.','해외 호텔에 전화해 객실 가격, 조식, 공항 교통편을 물어보세요.'],['Your flight is delayed. Call your hotel, explain the delay, and ask about late check-in.','비행기가 지연됐습니다. 호텔에 전화해 설명하고 늦은 체크인이 가능한지 물어보세요.']],
+    concert:[['Call a ticket office and ask about concert dates, seats, and ticket prices.','매표소에 전화해 콘서트 날짜, 좌석, 가격을 물어보세요.'],['Your concert ticket has the wrong date. Call the ticket office and ask to change it.','콘서트 표의 날짜가 잘못됐습니다. 매표소에 전화해 변경을 요청하세요.']],
+    camping:[['Call a campsite and ask about available dates, facilities, and the price.','캠핑장에 전화해 가능한 날짜, 시설, 가격을 물어보세요.'],['Heavy rain is expected on your camping day. Call the campsite and ask to change your reservation.','캠핑 날에 큰비가 예보됐습니다. 캠핑장에 전화해 예약 변경을 요청하세요.']],
+    beach:[['Call a friend who lives near a beach. Ask about transportation, parking, and the best time to visit.','해변 근처에 사는 친구에게 교통편, 주차, 방문하기 좋은 시간을 물어보세요.'],['It starts raining on your way to the beach. Call your friend and suggest another plan.','해변에 가는 길에 비가 옵니다. 친구에게 전화해 다른 계획을 제안하세요.']],
+    swimming:[['Call a swimming pool and ask about opening hours, fees, and what you need to bring.','수영장에 전화해 운영시간, 요금, 준비물을 물어보세요.'],['The pool is closed for repairs. Call your friend, explain the problem, and suggest another activity.','수영장이 수리 때문에 문을 닫았습니다. 친구에게 설명하고 다른 활동을 제안하세요.']],
+    performance:[['Call a theater and ask about showtimes, seats, and ticket prices.','극장에 전화해 공연 시간, 좌석, 표 가격을 물어보세요.'],['Your show has been canceled. Call your friend, explain what happened, and suggest another date.','공연이 취소됐습니다. 친구에게 설명하고 다른 날짜를 제안하세요.']]
+  };
   const mockFocus={
     home:['the room where you spend most of your time','your kitchen','the view from your window','a comfortable spot at home','your favorite piece of furniture','the area around your building','the place where you relax at night'],
     movie:['a movie theater near you','the kind of movie you enjoy','a movie you watched with family','the way you choose a movie','your favorite movie character'],
@@ -5281,11 +5298,11 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   const mockFocusKo={home:['집에서 가장 오래 머무는 방','부엌','창밖 풍경','집에서 편히 쉬는 곳','좋아하는 가구','건물 주변','밤에 쉬는 공간'],movie:['근처 영화관','좋아하는 영화 장르','가족과 본 영화','영화를 고르는 방법','좋아하는 영화 속 인물'],cafe:['조용한 카페','카페 음료','좌석과 분위기','친구와 간 카페','집 근처 카페'],domestic:['방문한 도시','여행 예산','기차 여행','머문 숙소','짧은 주말 여행'],park:['산책로','집 근처 공원','공원에서 만나는 사람들','나무와 넓은 공간','친구와 간 공원'],music:['좋아하는 노래','좋아하는 가수','음악 듣는 습관','휴대전화 재생 목록','밖에서 듣는 음악'],walk:['평소 걷는 길','걷기 운동화','아침 산책','길에서 보는 풍경','누군가와 함께한 산책'],overseas:['공항','해외 호텔','현지에서 먹은 음식','챙긴 짐','해외에서 간 장소'],concert:['콘서트장','무대 위 가수','산 공연 표','관객과 분위기','즐겁게 본 공연'],camping:['캠핑장','챙기는 장비','야외에서 먹는 음식','여행 중 날씨','캠핑장에서 보낸 밤'],beach:['모래와 바다','해변에 챙기는 물건','바닷가 산책','친구들과 보낸 하루','해변의 날씨'],swimming:['수영장','수영 가방 속 물건','수영 연습 과정','수영장에서 보낸 하루','친구와 함께한 수영'],performance:['극장','무대와 좌석','좋아한 공연자','친구와 본 공연','공연 후 분위기']};
   function focusKoFor(topic,round){return mockFocusKo[topic][focusIndex(topic,round)]}
   function mockQuestion(topic,slot,round){
-    const focus=focusFor(topic,round),focusKo=focusKoFor(topic,round);
+    const focus=focusFor(topic,round),focusKo=focusKoFor(topic,round),[activity,activityKo]=mockActivity[topic];
     const generic=[
-      [`Tell me about ${focus}. Please describe it in detail.`,`${focusKo}에 대해 자세히 묘사해 주세요.`],
-      [`What do you usually do related to ${focus}?`,`${focusKo}과 관련해 보통 무엇을 하나요?`],
-      [`Tell me about a memorable time involving ${focus}. What happened?`,`${focusKo}과 관련해 기억에 남는 경험을 말해 주세요.`]
+      [`Tell me about ${focus}. Please give me some details.`,`${focusKo}에 대해 자세히 말해 주세요.`],
+      [`Tell me what you usually do when you ${activity}. What do you do first?`,`${activityKo} 보통 무엇을 하나요? 먼저 무엇을 하나요?`],
+      [`Tell me about a memorable experience related to ${topicEnglish[topic]}. What happened?`,`${topicName[topic]}와 관련해 기억에 남는 경험을 말해 주세요. 무슨 일이 있었나요?`]
     ];
     const pair=generic[(slot-2)%3];
     return {id:`qmock-${String(round+1).padStart(2,'0')}-${String(slot).padStart(2,'0')}`,category:topic,en:pair[0],ko:pair[1],source:'모의고사 구성용 새 연습 질문'};
@@ -5306,13 +5323,9 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
     const fits=slot===11?/ask|question|information|available|hours|price/i:slot===12?/problem|wrong|broken|cancel|change|closed|rain|alternative|not working/i:/ever|experience|time when|last time|happened/i;
     const at=rolePending.findIndex(q=>q.category===topic&&fits.test(q.en));
     if(at>=0)return rolePending.splice(at,1)[0];
-    const focus=round===0?mockFocus[topic][1]:focusFor(topic,round),focusKo=round===0?mockFocusKo[topic][1]:focusKoFor(topic,round);
-    const prompts={
-      11:[`You need information about ${focus}. Call and ask three specific questions.`,`${focusKo}에 대해 전화로 세 가지 질문을 해 보세요.`],
-      12:[`Something went wrong with ${focus}. Explain the problem and offer two options.`,`${focusKo}에 문제가 생겼습니다. 설명하고 대안 두 가지를 제안해 보세요.`],
-      13:[`Think of a time your plans involving ${focus} changed. What did you do next?`,`${focusKo} 관련 계획이 바뀐 경험과 대처 방법을 말해 주세요.`]
-    };
-    return {id:`qmock-${String(round+1).padStart(2,'0')}-${slot}`,category:topic,en:prompts[slot][0],ko:prompts[slot][1],source:'롤플레이 연습용 새 질문'};
+    const [activity,activityKo]=mockActivity[topic];
+    const pair=slot===13?[`Tell me about a time you had to change your plans when you wanted to ${activity}. What happened?`,`${activityKo} 계획을 바꿔야 했던 경험을 말해 주세요. 무슨 일이 있었나요?`]:roleSituations[topic][slot-11];
+    return {id:`qmock-${String(round+1).padStart(2,'0')}-${slot}`,category:topic,en:pair[0],ko:pair[1],source:'롤플레이 연습용 새 질문'};
   }
   const mockRounds=[];
   for(let round=0;round<20;round++){
@@ -5327,7 +5340,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
       const pattern=slot===14?/compar|different|chang|over time/i:/what do you think|opinion|concern|important|why do people|how should|what should people/i;
       const at=pending.findIndex(q=>pattern.test(q.en));
       if(at>=0)rows.push(pending.splice(at,1)[0]);
-      else {const topic=chosen[slot-14];rows.push({id:`qmock-${String(round+1).padStart(2,'0')}-${slot}`,category:topic,en:slot===14?`How has ${topicEnglish[topic]} changed over time?`:`What matters most to you about ${focusFor(topic,round)}? Why?`,ko:slot===14?`${topicName[topic]}은 시간이 지나면서 어떻게 달라졌나요?`:`${focusKoFor(topic,round)}에서 무엇이 가장 중요하다고 생각하나요? 이유도 말해 주세요.`,source:'비교·의견 연습용 새 질문'})}
+      else {const topic=chosen[slot-14],pair=slot===14?comparisonQuestion[topic]:[`What do you like most about ${topicEnglish[topic]}? Why?`,`${topicName[topic]}에서 가장 좋아하는 점은 무엇인가요? 이유도 말해 주세요.`];rows.push({id:`qmock-${String(round+1).padStart(2,'0')}-${slot}`,category:topic,en:pair[0],ko:pair[1],source:'비교·의견 연습용 새 질문'})}
     }
     mockRounds.push({id:`mock-${round}`,title:`모의고사 ${round+1}회 · ${chosen.map(t=>topicName[t]).join('·')}`,rows});
   }
