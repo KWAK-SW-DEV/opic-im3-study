@@ -5334,7 +5334,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   let index=category==='mock-0'&&saved.category==='all'&&saved.modeVersion!==2?0:Number.isInteger(saved.index)?saved.index:0;
   let gap=[0,1,2,3,5,8,10].includes(Number(saved.gap))?Number(saved.gap):2;
   let speed=[0.75,0.85,1,1.15,1.25].includes(Number(saved.speed))?Number(saved.speed):1;
-  let phase='en1',playing=false,paused=false,timer=null,waiting=false,token=0,wakeLock=null;
+  let phase='en1',playing=false,paused=false,announcing=false,timer=null,waiting=false,token=0,wakeLock=null;
   const select=$('pdfQuestionCategory');
   const ids=[...new Set(questions.map(q=>q.category))];
   for(const round of mockRounds){const option=document.createElement('option');option.value=round.id;option.textContent=round.title;select.append(option)}
@@ -5349,7 +5349,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
     $('pdfQuestionCounter').textContent=`${index+1} / ${rows.length}`;const round=mockRounds.find(item=>item.id===category);$('pdfMockStage').textContent=round?`${index+1}번 · ${mockStage[index]} · ${label(q.category)} | 1~7번 1차 · 8~15번 2차 연습`:'';renderAnswer(q);save();}
   async function acquireWake(){try{if(navigator.wakeLock?.request)wakeLock=await navigator.wakeLock.request('screen')}catch{}}
   function releaseWake(){try{wakeLock?.release()}catch{}wakeLock=null}
-  function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionPause').textContent='⏸ 잠시';$('pdfQuestionStatus').textContent=message}
+  function stop(message='정지했어.'){token++;clearTimeout(timer);timer=null;waiting=false;playing=false;paused=false;announcing=false;window.speechSynthesis?.cancel();releaseWake();$('pdfQuestionPause').textContent='⏸ 잠시';$('pdfQuestionStatus').textContent=message}
   function speak(){if(!playing||paused)return;const q=list()[index];if(!q){stop();return}const current=token;
     const english=phase!=='ko';const lang=english?'en-US':'ko-KR';const utterance=new SpeechSynthesisUtterance(english?q.en:q.ko);
     utterance.lang=lang;utterance.rate=english?speed:1;utterance.onstart=()=>{if(current===token)$('pdfQuestionStatus').textContent=english?`영어 질문 ${phase==='en1'?1:2}/2 재생 중`:'한국어 뜻 재생 중'};
@@ -5358,8 +5358,32 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
       waiting=true;timer=setTimeout(()=>{timer=null;waiting=false;if(current!==token||!playing||paused)return;advance();},gap*1000);
     };window.speechSynthesis.speak(utterance);
   }
-  function advance(){if(phase==='en1')phase='en2';else if(phase==='en2')phase='ko';else {phase='en1';index=(index+1)%list().length;render()}speak()}
-  function play(){if(playing&&paused){paused=false;token++;acquireWake();$('pdfQuestionPause').textContent='⏸ 잠시';$('pdfQuestionStatus').textContent='현재 질문을 다시 읽어 줄게.';speak();return}
+  function announceRound(){
+    if(!playing||paused)return;
+    announcing=true;const current=token;
+    const roundNumber=mockRounds.findIndex(item=>item.id===category)+1;
+    const utterance=new SpeechSynthesisUtterance(`새로운 모의고사를 시작합니다. ${roundNumber}회 모의고사입니다.`);
+    utterance.lang='ko-KR';utterance.rate=1;
+    utterance.onstart=()=>{if(current===token)$('pdfQuestionStatus').textContent=`${roundNumber}회 모의고사 시작 안내 중`};
+    utterance.onerror=()=>{if(current===token)stop('모의고사 시작 안내 음성을 재생할 수 없어.')};
+    utterance.onend=()=>{if(current!==token||!playing||paused)return;announcing=false;speak()};
+    window.speechSynthesis.speak(utterance);
+  }
+  function advance(){
+    if(phase==='en1')phase='en2';
+    else if(phase==='en2')phase='ko';
+    else {
+      phase='en1';
+      if(index===list().length-1&&category.startsWith('mock-')){
+        const next=mockRounds.findIndex(item=>item.id===category)+1;
+        if(next>=mockRounds.length){stop('모든 모의고사를 다 들었습니다.');return}
+        category=mockRounds[next].id;select.value=category;index=0;render();announceRound();return;
+      }
+      index=(index+1)%list().length;render();
+    }
+    speak();
+  }
+  function play(){if(playing&&paused){paused=false;token++;acquireWake();$('pdfQuestionPause').textContent='⏸ 잠시';$('pdfQuestionStatus').textContent=announcing?'새 모의고사 안내를 다시 읽어 줄게.':'현재 질문을 다시 읽어 줄게.';if(announcing)announceRound();else speak();return}
     if(playing)return;
     // Existing study narration owns the same speech synthesizer.
     const existingStop=$('reviewListenStop');if(existingStop&&!existingStop.disabled)existingStop.click();
