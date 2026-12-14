@@ -5213,7 +5213,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   const remap={
     'qpdf-001':'home','qpdf-006':'home','qpdf-013':'surprise','qpdf-021':'home',
     'qpdf-024':'home','qpdf-044':'home','qpdf-045':'home','qpdf-046':'home',
-    'qpdf-104':'home','qpdf-105':'home','qpdf-107':'home','qpdf-122':'home',
+    'qpdf-104':'home','qpdf-105':'home','qpdf-107':'surprise','qpdf-122':'home',
     'qpdf-007':'concert','qpdf-020':'concert','qpdf-053':'camping',
     'qpdf-076':'swimming','qpdf-077':'swimming',
     'qpdf-113':'movie','qpdf-115':'movie','qpdf-116':'park',
@@ -5256,7 +5256,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
     return {id:`qmock-${String(round+1).padStart(2,'0')}-${String(slot).padStart(2,'0')}`,category:topic,en:pair[0],ko:pair[1],source:'모의고사 구성용 새 연습 질문'};
   }
   function takeTopic(topic,slot,round){
-    const firstRoundId=round===0?{2:'qpdf-004',3:'qsurvey-003',4:'qpdf-021'}[slot]:null;
+    const firstRoundId=round===0?{2:'qpdf-004',3:'qsurvey-003',4:'qsurvey-004'}[slot]:null;
     if(firstRoundId){const first=pending.findIndex(q=>q.id===firstRoundId);if(first>=0)return pending.splice(first,1)[0]}
     const past=/\b(?:last|first|memorable|experience|happened|unexpected|recently|when you were|used to|in the past|has changed|have changed|did you|how did|have you ever)\b/i;
     const preference=[q=>!past.test(q.en)&&/describ|what (?:is|are|does)|where|who|tell me about/i.test(q.en),q=>!past.test(q.en)&&/usually|often|routine|normally|how do you|what do you do|how often/i.test(q.en),q=>past.test(q.en)][(slot-2)%3];
