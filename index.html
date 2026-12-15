@@ -5314,8 +5314,11 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   function focusKoFor(topic,round){return mockFocusKo[topic][focusIndex(topic,round)]}
   function mockQuestion(topic,slot,round){
     const focus=focusFor(topic,round),focusKo=focusKoFor(topic,round),[activity,activityKo]=mockActivity[topic];
+    const description=topic==='swimming'&&focus==='your practice routine'
+      ? ['How do you usually practice swimming? What do you do in the pool?','수영을 보통 어떻게 연습하나요? 수영장에서는 무엇을 하나요?']
+      : [`Tell me about ${focus}. Please give me some details.`,`${focusKo}에 대해 자세히 말해 주세요.`];
     const generic=[
-      [`Tell me about ${focus}. Please give me some details.`,`${focusKo}에 대해 자세히 말해 주세요.`],
+      description,
       mockRoutine[topic],
       [`Tell me about a memorable experience related to ${topicEnglish[topic]}. What happened?`,`${topicName[topic]}와 관련해 기억에 남는 경험을 말해 주세요. 무슨 일이 있었나요?`]
     ];
