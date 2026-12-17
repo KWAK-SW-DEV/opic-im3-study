@@ -5594,7 +5594,7 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
   }
   function newCycle(){
     const previous=variants;
-    variants=groups.map((group,i)=>group.pairs.length<2?0:(previous[i]+1+Math.floor(Math.random()*(group.pairs.length-1)))%group.pairs.length);
+    variants=groups.map((group,i)=>group.pairs.length<2?0:((previous[i]??-1)+1+Math.floor(Math.random()*(group.pairs.length-1)))%group.pairs.length);
     order=shuffle(groups.map((_,i)=>i));index=0;lastShuffle=Date.now();render();
   }
   function move(step){
