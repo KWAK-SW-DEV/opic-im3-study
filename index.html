@@ -628,7 +628,7 @@ body:has(#studyView:not([hidden])) .topbar,body:has(#studyView:not([hidden])) .f
           <div class="shortterm-meta"><strong id="shorttermTitle"></strong><span id="shorttermCount" aria-live="polite"></span></div>
           <button class="shortterm-card" id="shorttermCard" type="button" aria-expanded="false" aria-label="영어 정답 보기"><span class="shortterm-hint">한국어를 보고 영어로 말하기 · 탭하여 정답 확인</span><span class="shortterm-ko" id="shorttermKorean" lang="ko"></span><span class="shortterm-en" id="shorttermEnglish" lang="en" hidden></span></button>
           <div class="shortterm-controls"><button id="shorttermPrev" type="button" aria-label="이전 카드">❮ <span>이전</span></button><button id="shorttermListen" type="button" aria-label="카드마다 3회씩 연속 듣기">▶ 3회씩 듣기</button><button id="shorttermNext" type="button" aria-label="다음 카드"><span>다음</span> ❯</button></div>
-          <p id="shorttermStatus" role="status" aria-live="polite">한국어 → 6초 대기 → 영어를 3회 듣고 다음 카드로 넘어가.</p>
+          <p id="shorttermStatus" role="status" aria-live="polite">한국어 → 6초 대기 → 영어를 3회 듣고, 다음 카드에서도 6초 쉰 뒤 시작해.</p>
         </div>
       </section>
 
@@ -5619,7 +5619,13 @@ window.OPIC_ROLEPLAY_QUESTIONS=[
     utterance.onend=()=>{
       if(run!==token||!playing)return;
       if(lang==='ko'){$('shorttermStatus').textContent=`${repeats+1}/3회 · 6초 뒤 영어`;timer=setTimeout(()=>{timer=null;if(run===token&&playing)speak('en')},6000)}
-      else {repeats++;if(repeats===3)advance();speak('ko')}
+      else {
+        repeats++;
+        if(repeats===3){
+          advance();$('shorttermStatus').textContent='다음 카드 · 6초 뒤 한국어';
+          timer=setTimeout(()=>{timer=null;if(run===token&&playing)speak('ko')},6000);
+        }else speak('ko');
+      }
     };
     utterance.onerror=()=>{if(run===token){stop();$('shorttermStatus').textContent='음성을 읽을 수 없어. 다시 눌러 줘.'}};
     window.speechSynthesis.speak(utterance);
