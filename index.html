@@ -832,11 +832,11 @@ window.OPIC_PATTERNS = [
   },
   {
     id:'p29',cat:'roleplay',ko:'안녕하세요, 영업시간을 문의하려고 전화했어요.',en:'Hi, I am calling to ask about your opening hours.',
-    variations:[['식당','안녕하세요, 예약하려고 전화했어요.','Hi, I am calling to make a reservation.'],['호텔','안녕하세요, 객실에 대해 문의하려고 전화했어요.','Hi, I am calling to ask about your rooms.']]
+    variations:[['식당','안녕하세요, 테이블을 예약하려고 전화했어요.','Hi, I am calling to book a table.'],['호텔','안녕하세요, 객실에 대해 문의하려고 전화했어요.','Hi, I am calling to ask about your rooms.']]
   },
   {
-    id:'p30',cat:'roleplay',ko:'내일 예약할 수 있을까요?',en:'Is it possible to make a reservation for tomorrow?',
-    variations:[['식당','두 명 자리로 예약할 수 있을까요?','Can I make a reservation for two people?'],['호텔','이번 토요일에 방을 예약할 수 있을까요?','Can I book a room for this Saturday?']]
+    id:'p30',cat:'roleplay',ko:'내일 테이블을 예약할 수 있을까요?',en:'Can I book a table for tomorrow?',
+    variations:[['식당','두 명 자리로 예약할 수 있을까요?','Can I book a table for two?'],['호텔','이번 토요일에 방을 예약할 수 있을까요?','Can I book a room for this Saturday?']]
   },
   {
     id:'p31',cat:'roleplay',ko:'가격이 얼마인가요?',en:'How much does it cost?',
@@ -1230,7 +1230,7 @@ window.OPIC_PATTERNS.push(
   },
   {
     id:'p100',cat:'lecture',origin:'lecture-adapted',source:'26강 · Unit 38 · 11쪽',fit:'survey',
-    ko:'이번 주말에 좌석 두 개를 예약할 수 있을까요?',en:'Can I reserve two seats for this weekend?',
+    ko:'이번 주말에 좌석 두 개를 예약할 수 있을까요?',en:'Can I book two seats for this weekend?',
     variations:[['호텔','다음 주말에 객실 하나를 예약할 수 있을까요?','Can I book a room for next weekend?'],['카페','토요일에 두 명 자리를 예약할 수 있을까요?','Can I book a table for two on Saturday?']]
   },
   {
@@ -1274,9 +1274,9 @@ window.OPIC_PATTERNS.push(
     variations:[['호텔','추가 침대 비용이 얼마나 들까요?','How much will the extra bed cost?'],['여행','택시를 타면 비용이 얼마나 들까요?','How much will the taxi cost?']]
   },
   {
-    id:'p109',cat:'lecture',origin:'lecture-exact',source:'29강 · Unit 41·42 · 10쪽',fit:'survey',
-    ko:'객실을 예약하고 싶어요.',en:"I'd like to make a reservation for a room.",
-    variations:[['카페','토요일에 두 명 자리를 예약하고 싶어요.',"I'd like to make a reservation for two on Saturday."],['여행','다음 주말에 객실을 예약하고 싶어요.',"I'd like to book a room for next weekend."]]
+    id:'p109',cat:'lecture',origin:'lecture-adapted',source:'29강 · Unit 41·42 · 10쪽',fit:'survey',
+    ko:'객실을 예약하고 싶어요.',en:"I'd like to book a room.",
+    variations:[['카페','토요일에 두 명 자리를 예약하고 싶어요.',"I'd like to book a table for two on Saturday."],['여행','다음 주말에 객실을 예약하고 싶어요.',"I'd like to book a room for next weekend."]]
   },
   {
     id:'p110',cat:'lecture',origin:'lecture-exact',source:'29강 · Unit 41·42 · 11쪽',fit:'survey',
@@ -1644,11 +1644,11 @@ window.OPIC_CARD_TOPIC_MAP = {
       ['overseas','투어','투어에 대해 몇 가지 알려 주실 수 있나요?','Could you give me some information about the tour?'],
       ['music','공연','공연에 대해 몇 가지 알려 주실 수 있나요?','Could you give me some information about the concert?'],
       ['optional','휴대폰 요금제','휴대폰 요금제에 대해 몇 가지 알려 주실 수 있나요?','Could you give me some information about phone plans?']]),
-    T(48,"I'd like to make a reservation for [~].",'~을 예약하고 싶어요.',[
+    T(48,"I'd like to book [~].",'~을 예약하고 싶어요.',[
       ['music','콘서트','콘서트 표 두 장을 예약하고 싶어요.',"I'd like to book two tickets for the concert."],
-      ['overseas','투어','투어를 예약하고 싶어요.',"I'd like to make a reservation for a tour."],
-      ['optional','등산 투어','등산 투어를 예약하고 싶어요.',"I'd like to make a reservation for a hiking tour."]],
-      '콘서트 표는 make a reservation for tickets보다 book tickets가 자연스러워 첫 예시를 다듬었어.'),
+      ['overseas','투어','투어를 예약하고 싶어요.',"I'd like to book a tour."],
+      ['optional','등산 투어','등산 투어를 예약하고 싶어요.',"I'd like to book a hiking tour."]],
+      'book 다음에 예약할 대상(표·투어·객실)을 바로 말해.'),
     T(49,"I'd like to change my reservation for [~].",'~ 예약을 변경하고 싶어요.',[
       ['overseas','투어','투어 예약을 변경하고 싶어요.',"I'd like to change my reservation for the tour."],
       ['music','콘서트','콘서트 예약을 변경하고 싶어요.',"I'd like to change my reservation for the concert."],
@@ -1670,11 +1670,11 @@ window.OPIC_CARD_TOPIC_MAP = {
       ['overseas','투어 날짜','투어 날짜를 바꿀 수 있을까요?','Is it possible to change the tour date?'],
       ['music','공연 날짜','공연 날짜를 바꿀 수 있을까요?','Is it possible to change the concert date?'],
       ['optional','수리 시간','수리 시간을 바꿀 수 있을까요?','Is it possible to change the repair time?']]),
-    T(54,'Could I make a reservation for [~] tomorrow?','내일 ~을 예약할 수 있을까요?',[
-      ['overseas','투어','내일 투어를 예약할 수 있을까요?','Could I make a reservation for the tour tomorrow?'],
+    T(54,'Could I book [~] for tomorrow?','내일 ~을 예약할 수 있을까요?',[
+      ['overseas','투어','내일 투어를 예약할 수 있을까요?','Could I book the tour for tomorrow?'],
       ['music','공연 표','내일 공연 표를 예약할 수 있을까요?','Could I book tickets for tomorrow?'],
       ['optional','배송','내일 배송 일정을 예약할 수 있을까요?','Could I schedule a delivery for tomorrow?']],
-      'tickets/delivery는 book tickets, schedule a delivery가 더 자연스러워 조정했어.'),
+      '표와 투어는 book, 배송 일정은 schedule a delivery를 써.'),
     T(55,'What time does [~] start?','~은 몇 시에 시작해요?',[
       ['music','공연','공연은 몇 시에 시작하나요?','What time does the concert start?'],
       ['overseas','투어','투어는 몇 시에 시작하나요?','What time does the tour start?'],
@@ -2794,7 +2794,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     ['cafe','그 카페는 아늑해서 쉬기 좋아요.','The cafe is cozy, so it is a nice place to relax.','040035'],
     ['cafe','저는 카페에서 커피를 마시며 친구를 기다려요.','I drink coffee and wait for my friend at a cafe.','040039'],
     ['cafe','창가 자리에 앉고 싶어요.','I would like a table by the window.','035835'],
-    ['cafe','목요일 저녁 여섯 시 반에 예약하고 싶어요.','I would like to make a reservation for Thursday at six thirty.','035844'],
+    ['cafe','목요일 저녁 여섯 시 반에 테이블을 예약하고 싶어요.','I would like to book a table for Thursday at six thirty.','035844'],
     ['music','저는 케이팝을 가장 좋아해요.','I like Korean pop music the best.','040050'],
     ['music','그 노래는 마음을 편하게 해 줘요.','That song helps me relax.','040050'],
     ['music','음악은 힘든 시간을 견디는 데 도움이 됐어요.','Music helped me get through a difficult time.','040102'],
@@ -2860,7 +2860,11 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     card.en=consistent(card.en);
     for(const variation of card.variations||[])variation[2]=consistent(variation[2]);
   }
-  for(const card of window.OPIC_PDF_CARDS||[])card.en=consistent(card.en);
+  for(const card of window.OPIC_PDF_CARDS||[]){
+    const bookingPhrase=/\breserve tickets\b/i.test(card.en);
+    card.en=consistent(card.en).replace(/\breserve tickets\b/gi,'book tickets');
+    if(bookingPhrase)card.source+=' · 학습 표현 통일';
+  }
 })();
 </script>
 <script>
@@ -2873,7 +2877,7 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     ['정보 문의','주차할 수 있나요?','Is parking available?'],
     ['정보 문의','입장료는 얼마인가요?','How much is the admission fee?'],
     ['정보 문의','가는 방법을 알려 주실 수 있나요?','Could you tell me how to get there?'],
-    ['예약·변경','이번 주 토요일에 예약할 수 있나요?','Can I make a reservation for this Saturday?'],
+    ['예약·변경','이번 주 토요일에 테이블을 예약할 수 있나요?','Can I book a table for this Saturday?'],
     ['예약·변경','예약을 다음 주로 바꿀 수 있을까요?','Could I change my reservation to next week?'],
     ['예약·변경','예약을 취소할 수 있을까요?','Could I cancel my reservation?'],
     ['문제 설명','제가 주문한 음료와 다른 것 같아요.','I think this is different from what I ordered.'],
@@ -2883,8 +2887,8 @@ window.OPIC_PDF_SCRIPTS=[{"id":"script-11367-003-01","category":"intro","source"
     ['문제 해결','다른 방으로 바꿔 주실 수 있나요?','Could you move me to another room?'],
     ['대안 제안','대신 다른 영화를 볼까요?','How about watching another movie instead?'],
     ['대안 제안','다음 주말에 가는 건 어때요?','How about going next weekend?']
-    ,['예약·변경','예약할 수 있을까요?','Can I make a reservation?']
-    ,['예약·변경','예약하고 싶습니다.',"I'd like to make a reservation."]
+    ,['예약·변경','테이블을 예약할 수 있을까요?','Can I book a table?']
+    ,['예약·변경','테이블을 예약하고 싶습니다.',"I'd like to book a table."]
     ,['예약·변경','예약을 변경할 수 있을까요?','Can I change my reservation?']
     ,['예약·변경','예약을 확인할 수 있을까요?','Can I check my reservation?']
     ,['문제 해결','다시 확인해 주시겠어요?','Could you check it again?']
